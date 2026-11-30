@@ -9,6 +9,9 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  # The shared workflow asks for it as well; a called workflow may not request more than its caller grants,
+  # and a mismatch fails the whole run before any job starts.
+  packages: read
 
 concurrency:
   group: pages
