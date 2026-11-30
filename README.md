@@ -64,16 +64,16 @@ Write it as `&lt;T&gt;` outside code; inside backticks or a code fence it is lef
 
 ## Search engines
 
-`docs:build` writes two files for crawlers, both built from `site.url` in `site.config.mjs`:
+`docs:build` writes `sitemap.xml` from `site.url` in `site.config.mjs`: every page of every language, with `lastmod`
+from the commit that last touched it and an `xhtml:link` alternate per translation, so one page in four languages is
+not read as four unrelated pages. The site root is left out because it only redirects to the default language.
 
-- `sitemap.xml` lists every page of every language, with `lastmod` from the commit that last touched it and an
-  `xhtml:link` alternate per translation, so one page in four languages is not read as four unrelated pages. The site
-  root is left out because it only redirects to the default language.
-- `robots.txt` allows everything and points at that sitemap.
+There is no `robots.txt` here. GitHub Pages serves this repository under `/VPM-Docs/`, and crawlers read the host-level
+file only, so the sitemap is announced from the
+[`T2PeNBiX99wcoxKv3A4g.github.io`](https://github.com/T2PeNBiX99wcoxKv3A4g/T2PeNBiX99wcoxKv3A4g.github.io) repository
+that owns the domain root. Adding a language or a page needs no change there; a new site under the domain does.
 
-VitePress writes the sitemap and a small plugin in `docs/.vitepress/config.mts` writes `robots.txt`, so adding a page
-or a language needs no change here. Neither file exists on the dev server; look at `docs/.vitepress/dist` or the
-published site.
+Neither file exists on the dev server; look at `docs/.vitepress/dist` or the published site.
 
 ## Deployment
 

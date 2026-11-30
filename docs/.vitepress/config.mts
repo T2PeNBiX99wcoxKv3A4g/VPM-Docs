@@ -74,24 +74,6 @@ function defaultLanguageRedirects() {
     };
 }
 
-/**
- * `sitemap.xml` is written by VitePress, `robots.txt` points search engines at it. Both addresses come from
- * `site.url`, so moving the site is one edit and no page has to know about the crawler.
- */
-function robots() {
-    return {
-        name: "vpm-docs-robots",
-
-        generateBundle() {
-            this.emitFile({
-                type: "asset",
-                fileName: "robots.txt",
-                source: `User-agent: *\nAllow: /\n\nSitemap: ${new URL("sitemap.xml", site.url).href}\n`,
-            });
-        },
-    };
-}
-
 /** Sidebar text comes from the page heading, so a page is written once and its title is not repeated here. */
 function titleOf(language, project, slug) {
     const path = join(docsRoot, prefixOf(language), project, `${slug}.md`);
@@ -178,7 +160,7 @@ export default defineConfig({
         ["link", {rel: "icon", sizes: "any", href: `${base}favicon.ico`}],
     ],
     vite: {
-        plugins: [defaultLanguageRedirects(), robots()],
+        plugins: [defaultLanguageRedirects()],
     },
     themeConfig: {
         logo: {src: "/logo.svg", alt: "VPM Documentation", width: 28, height: 28},
