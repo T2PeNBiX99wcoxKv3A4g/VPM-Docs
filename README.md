@@ -62,6 +62,19 @@ npm run docs:preview   # serves that build, http://localhost:4173/VPM-Docs/
 The pages are compiled as Vue templates, so a generic written in prose (`Task<T>`) would be read as an HTML tag.
 Write it as `&lt;T&gt;` outside code; inside backticks or a code fence it is left alone.
 
+## Search engines
+
+`docs:build` writes two files for crawlers, both built from `site.url` in `site.config.mjs`:
+
+- `sitemap.xml` lists every page of every language, with `lastmod` from the commit that last touched it and an
+  `xhtml:link` alternate per translation, so one page in four languages is not read as four unrelated pages. The site
+  root is left out because it only redirects to the default language.
+- `robots.txt` allows everything and points at that sitemap.
+
+VitePress writes the sitemap and a small plugin in `docs/.vitepress/config.mts` writes `robots.txt`, so adding a page
+or a language needs no change here. Neither file exists on the dev server; look at `docs/.vitepress/dist` or the
+published site.
+
 ## Deployment
 
 `.github/workflows/pages.yml` calls the shared

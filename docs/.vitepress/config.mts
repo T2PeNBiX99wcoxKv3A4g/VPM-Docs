@@ -74,6 +74,24 @@ function defaultLanguageRedirects() {
     };
 }
 
+/**
+ * `sitemap.xml` is written by VitePress, `robots.txt` points search engines at it. Both addresses come from
+ * `site.url`, so moving the site is one edit and no page has to know about the crawler.
+ */
+function robots() {
+    return {
+        name: "vpm-docs-robots",
+
+        generateBundle() {
+            this.emitFile({
+                type: "asset",
+                fileName: "robots.txt",
+                source: `User-agent: *\nAllow: /\n\nSitemap: ${new URL("sitemap.xml", site.url).href}\n`,
+            });
+        },
+    };
+}
+
 /** Sidebar text comes from the page heading, so a page is written once and its title is not repeated here. */
 function titleOf(language, project, slug) {
     const path = join(docsRoot, prefixOf(language), project, `${slug}.md`);
@@ -142,6 +160,16 @@ export default defineConfig({
     base,
     title: site.name,
     description: site.description,
+    // Every page of every language in one file; a page that exists in several languages is listed as an alternate.
+    sitemap: {
+        hostname: site.url,
+        // The site root only sends the reader to the default language, so it is no page of its own: leave it out,
+        // including as an alternate of that language's home page, which would otherwise list `en-US` twice.
+        transformItems: (items) =>
+            items
+                .filter((item) => item.url !== "")
+                .map((item) => (item.links ? {...item, links: item.links.filter((link) => link.url !== "")} : item)),
+    },
     // "Last updated" comes from the commit that touched the page; the deploy workflow checks out the full history.
     lastUpdated: true,
     cleanUrls: false,
@@ -150,7 +178,7 @@ export default defineConfig({
         ["link", {rel: "icon", sizes: "any", href: `${base}favicon.ico`}],
     ],
     vite: {
-        plugins: [defaultLanguageRedirects()],
+        plugins: [defaultLanguageRedirects(), robots()],
     },
     themeConfig: {
         logo: {src: "/logo.svg", alt: "VPM Documentation", width: 28, height: 28},
