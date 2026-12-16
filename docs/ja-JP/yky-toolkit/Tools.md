@@ -47,11 +47,19 @@
 テンポラリアロケーターです。各カウンターは現在の値を表示し、ツールチップが何を測っているかを説明します。テスト中は
 開いたままにしておいてください。
 
+![Unity Resource Monitor ウィンドウ](/yky-toolkit/resource-monitor.png)
+
 ## Discord Rich Presence
 
 Discord SDK の操作（**Initialize / Restart / Shutdown**）は任意のエディタ rich presence
 を制御します。エディタのステータスにプロジェクトと現在のシーンが表示されます。SDK はエディタ専用で、ビルドには一切含まれません。[環境設定](./Preferences.md)
 の **Discord リッチプレゼンスを有効にする** で接続を完全に切れます。
+
+## アセットツール
+
+- [**フォルダアイコン**](./Folder-Icons.md): フォルダ内に `FolderIcon.asset` と `FolderIcon.<ext>` として保存されるカスタムのプロジェクトウィンドウアイコンを割り当て、外部画像をインポートし、専用のインスペクターからアイコンを編集します。
+- [**テクスチャコンテナ**](./Texture-Containers.md): レイヤーや詰め込んだマスクチャンネルから `Texture2D` を生成する `.ykytexcontainer` と `.ykymaskcontainer` アセットを作成します。テクスチャの全オプションとプラットフォームごとの上書きに対応します。
+- [**Animator パラメーターカーブ**](./Animator-Parameter-Curves.md): ルートの Animator パラメーターカーブを編集し、フレームにキーを追加・更新し、キーの値をインラインで変更します。
 
 ## 設定
 

@@ -13,6 +13,12 @@
   复制；记录数量可配置。
 - [**Unity 资源监视器**](./Tools.md) —— 七个实时计数，每 100 毫秒刷新一次。
 - [**Transform 表达式**](./Transform-Inspector.md) —— 每个表达式的可搜索速查表，示例点击即可复制。
+- [**文件夹图标**](./Folder-Icons.md) —— 为每个文件夹指定存储在文件夹内的 `FolderIcon.asset` 与
+  `FolderIcon.<ext>` 中的 Project 窗口图标，支持导入外部图片和自定义资源检视器。
+- [**贴图容器**](./Texture-Containers.md) —— `.ykytexcontainer` 和 `.ykymaskcontainer` 资源，从图层或打包的遮罩
+  通道生成 `Texture2D`，支持高级贴图选项和按平台覆盖。
+- [**Animator 参数曲线**](./Animator-Parameter-Curves.md) —— 编辑根 Animator 参数曲线，在指定帧添加关键帧，并可就地
+  修改关键帧数值，支持实时刷新。
 - [**首选项**](./Preferences.md) —— 语言、主题色、常规开关、删除保护以及两个历史记录的上限。
 
 ## 工具菜单
@@ -29,6 +35,16 @@
 - **Asset Backup** —— 把选中的资源复制到一个带时间戳的备份文件夹。
 - **Asset GUID Copy** —— 复制选中资源的 GUID。
 - **Delete Selected** —— 通过确认对话框删除，并把路径记录到删除历史中。
+
+## Create 菜单
+
+- **Texture Container** 和 **Mask Texture Container** 在 `Assets > Create > YKYToolkit` 下创建 `.ykytexcontainer` /
+  `.ykymaskcontainer` 资源。
+
+## Animator 参数曲线
+
+`Animator Parameter Curves` 可从 `Tools > YKYToolkit`、`Assets > YKYToolkit` 以及 Animation 窗口选项卡的右键菜单
+（`YKY Toolkit > Animator Parameter Curves...`）打开。
 
 ## GameObject 与组件菜单
 
@@ -61,6 +77,8 @@
 - 导入的资源会被高亮颜色覆盖一小段时间，然后淡出。
 - 每个文件扩展名可以有自己的颜色，在图标视图中显示为边框，在列表视图中显示为下划线。
 - 接收到文件的文件夹也会被高亮。
+- 文件夹可以拥有自定义图标，存储在文件夹内的 `FolderIcon.asset` 和 `FolderIcon.<ext>` 中；参见
+  [文件夹图标](./Folder-Icons.md)。
 
 ## 编辑器行为
 

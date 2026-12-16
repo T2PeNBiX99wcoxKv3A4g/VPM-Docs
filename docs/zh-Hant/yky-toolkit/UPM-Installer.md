@@ -2,6 +2,8 @@
 
 **Tools &gt; YKYToolkit &gt; UPM Installer** 可在不離開編輯器的情況下安裝、移除與更新 UPM 套件。
 
+![UPM 安裝器視窗](/yky-toolkit/upm-installer.png)
+
 ## 左右兩欄
 
 左欄是目前操作的套件清單；右欄存放已儲存的套件清單與產生器。

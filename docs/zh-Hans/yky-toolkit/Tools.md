@@ -45,10 +45,18 @@
 保留内存、已分配内存、图形内存、空闲的保留内存以及临时分配器。每个计数显示当前值，提示信息会说明它衡量的内容。
 测试期间建议一直开着。
 
+![Unity 资源监视器窗口](/yky-toolkit/resource-monitor.png)
+
 ## Discord Rich Presence
 
 Discord SDK 的相关操作（**Initialize / Restart / Shutdown**）控制可选的编辑器 Rich Presence：编辑器状态会显示当前项目与场景。SDK
 仅在编辑器中提供，永远不会进入构建；[首选项](./Preferences.md) 中的 **启用 Discord Rich Presence** 可以完全关闭该连接。
+
+## 资源工具
+
+- [**文件夹图标**](./Folder-Icons.md)：为文件夹指定自定义的 Project 窗口图标，存储在文件夹内的 `FolderIcon.asset` 与 `FolderIcon.<ext>` 中；支持导入外部图片，并可在其自定义检视器中编辑图标。
+- [**贴图容器**](./Texture-Containers.md)：创建 `.ykytexcontainer` 和 `.ykymaskcontainer` 资源，从图层或打包的遮罩通道生成 `Texture2D`，提供完整的贴图选项和按平台覆盖。
+- [**Animator 参数曲线**](./Animator-Parameter-Curves.md)：编辑根 Animator 参数曲线，在指定帧添加或更新关键帧，并可就地修改关键帧数值。
 
 ## 设置
 

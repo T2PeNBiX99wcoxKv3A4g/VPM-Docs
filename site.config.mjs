@@ -131,7 +131,18 @@ export const site = {
             // Sidebar order of the pages under docs/yky-toolkit/<language>/.
             groups: [
                 {id: "starting", docs: ["Overview", "Installation"]},
-                {id: "guide", docs: ["UPM-Installer", "Import-Watcher", "Tools", "Preferences"]},
+                {
+                    id: "guide",
+                    docs: [
+                        "UPM-Installer",
+                        "Import-Watcher",
+                        "Folder-Icons",
+                        "Texture-Containers",
+                        "Animator-Parameter-Curves",
+                        "Tools",
+                        "Preferences",
+                    ],
+                },
                 {id: "reference", docs: ["Features", "Transform-Inspector"]},
             ],
         },

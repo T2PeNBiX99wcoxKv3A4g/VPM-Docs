@@ -12,11 +12,13 @@
 - Delete History
 - Unity Resource Monitor
 - Transform Expression Help
+- Animator Parameter Curves
+- Folder Icon
 - Preferences
 - Clear Shader Cache, Force Clear Temp Files, Clear Empty Folder, Allow Async Compilation
 - Discord SDK Initialize / Restart / Shutdown
 
-右鍵動作會加入 **GameObject &gt; YKYToolkit**、**Assets &gt; YKYToolkit** 與組件選單。
+右鍵動作會加入 **GameObject &gt; YKYToolkit**、**Assets &gt; YKYToolkit** 與組件選單，而 **Assets &gt; Create &gt; YKYToolkit** 會加入 Texture Container 與 Mask Texture Container 資產。參見[資料夾圖示](./Folder-Icons.md)、[貼圖容器](./Texture-Containers.md) 與 [Animator 參數曲線](./Animator-Parameter-Curves.md)。
 
 ## 選用：lilEditorToolbox
 

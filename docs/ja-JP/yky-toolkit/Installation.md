@@ -12,11 +12,13 @@
 - Delete History
 - Unity Resource Monitor
 - Transform Expression Help
+- Animator Parameter Curves
+- Folder Icon
 - Preferences
 - Clear Shader Cache、Force Clear Temp Files、Clear Empty Folder、Allow Async Compilation
 - Discord SDK Initialize / Restart / Shutdown
 
-コンテキスト操作は **GameObject &gt; YKYToolkit**、**Assets &gt; YKYToolkit**、およびコンポーネントメニューに追加されます。
+コンテキスト操作は **GameObject &gt; YKYToolkit**、**Assets &gt; YKYToolkit**、およびコンポーネントメニューに追加されます。また **Assets &gt; Create &gt; YKYToolkit** は Texture Container と Mask Texture Container アセットを追加します。[フォルダアイコン](./Folder-Icons.md)、[テクスチャコンテナ](./Texture-Containers.md)、[Animator パラメーターカーブ](./Animator-Parameter-Curves.md) を参照してください。
 
 ## 任意: lilEditorToolbox
 

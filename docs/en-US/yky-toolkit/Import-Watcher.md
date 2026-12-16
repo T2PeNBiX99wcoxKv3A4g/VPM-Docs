@@ -8,6 +8,8 @@ run, grouped by date and time.
 The left column lists the dates of the session, the middle one the import times, and the selected time shows its assets
 in a tree on the right.
 
+![Import Watcher window](/yky-toolkit/import-watcher.png)
+
 - **Search** filters the log by name or path.
 - **Refresh** re-reads the current session.
 - **Clear** empties the import log after a confirmation.
@@ -36,6 +38,8 @@ Folders that received files are highlighted too, and the wash fades out instead 
 **Tools &gt; YKYToolkit &gt; Import Watcher Settings** opens a small window with these settings; the same values are in
 **Edit &gt; Preferences &gt; YKY Toolkit &gt; Import Watcher**.
 
+![Import Watcher Settings window](/yky-toolkit/import-watcher-settings.png)
+
 | Setting                              | Effect                                                               |
 |--------------------------------------|----------------------------------------------------------------------|
 | Highlight Color                      | Colour painted over an imported asset in the Project window.         |
@@ -51,3 +55,5 @@ so it is not committed.
 Unity deletes assets without telling anyone. The Delete History window lists paths that were deleted (or deleted and
 recreated) during the session, so a deleted `.meta` or a moved folder can be found again. **Tools &gt; YKYToolkit &gt;
 Delete History** opens it; **Max Records** in [Preferences](./Preferences.md) caps how many entries are kept.
+
+![Delete History window](/yky-toolkit/delete-history.png)

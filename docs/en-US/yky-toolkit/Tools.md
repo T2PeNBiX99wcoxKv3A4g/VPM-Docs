@@ -46,11 +46,19 @@ Both actions are undoable and keep the constraint settings.
 managed heap used, reserved memory, allocated memory, graphics memory, free reserved memory and the temp allocator.
 Each counter shows the current value and the tooltip explains what it measures. Keep it open while testing.
 
+![Unity Resource Monitor window](/yky-toolkit/resource-monitor.png)
+
 ## Discord Rich Presence
 
 The Discord SDK actions (**Initialize / Restart / Shutdown**) control the optional editor rich presence: the editor
 status shows the project and the current scene. The SDK is shipped editor-only and never enters a build, and
 **Enable Discord Rich Presence** in [Preferences](./Preferences.md) turns the connection off entirely.
+
+## Asset tools
+
+- [**Folder Icons**](./Folder-Icons.md): assign a custom Project-window icon stored inside a folder as `FolderIcon.asset` and `FolderIcon.<ext>`, import external images, and edit the icon from its custom Inspector.
+- [**Texture Containers**](./Texture-Containers.md): create `.ykytexcontainer` and `.ykymaskcontainer` assets that generate a `Texture2D` from layers or packed mask channels, with the full texture option set and platform overrides.
+- [**Animator Parameter Curves**](./Animator-Parameter-Curves.md): edit root Animator parameter curves, add or update keys at a frame, and change key values inline.
 
 ## Settings
 

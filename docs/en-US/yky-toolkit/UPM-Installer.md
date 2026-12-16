@@ -2,6 +2,8 @@
 
 **Tools &gt; YKYToolkit &gt; UPM Installer** installs, removes and updates UPM packages without leaving the editor.
 
+![UPM Installer window](/yky-toolkit/upm-installer.png)
+
 ## The two columns
 
 The left column is the package list of the current operation; the right column holds the saved package lists and the

@@ -3,6 +3,8 @@
 The toolkit replaces the default Transform inspector with one that can do arithmetic, align objects and lock a
 transform. Every value still goes through `Undo`, so `Ctrl+Z` restores the previous transform.
 
+![Enhanced Transform Inspector](/yky-toolkit/transform-inspector.png)
+
 ## Local and world space
 
 Two cards, **Local Space** and **World Space**, show position, rotation and scale in that space. Each card carries copy,
@@ -30,6 +32,8 @@ still moves between fields.
 **Tools &gt; YKYToolkit &gt; Transform Expression Help** opens the cheat sheet with every expression, its signature and
 an example, grouped into basic arithmetic, ordering across a multi-selection and random values. The search box filters
 by syntax, alias or description, and clicking a row copies its example to the clipboard.
+
+![Transform Expression Help window](/yky-toolkit/transform-expression-help.png)
 
 ## Clipboard
 

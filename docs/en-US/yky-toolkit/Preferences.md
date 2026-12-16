@@ -4,6 +4,8 @@
 YKY Toolkit**. They are stored per user in `EditorPrefs`, so they follow the Unity installation rather than the project
 and are not committed.
 
+![Preferences - YKY Toolkit](/yky-toolkit/preferences.png)
+
 ## Language
 
 The picker at the top switches the language of the toolkit windows: English, Japanese, Simplified Chinese or Traditional
@@ -25,8 +27,10 @@ The reset button in the section header restores the shipped accent colour.
 | Allow Async Compilation            | Lets Unity compile shaders in the background while the editor keeps running. On by default. |
 | Warning Window for Delete Selected | Shows the confirmation dialog before **Delete Selected** removes assets.                    |
 | Enable Discord Rich Presence       | Shows the project and the current scene in the Discord status. On by default.               |
+| Enhanced Transform Inspector       | Replaces Unity's Transform inspector with the enhanced one. See [Transform Inspector](./Transform-Inspector.md). |
+| Show VRChat Component Icons in the Inspector | Shows VRChat component icons in the Inspector.                                   |
 
-The reset button restores all three toggles.
+The reset button restores all five toggles.
 
 ## Delete protection
 

@@ -13,6 +13,9 @@ YKYToolkit** and the component context menu. [Features](./Features.md) lists all
 |-------------------------------------------------|-----------------------------------------------------------------------------------------|
 | [UPM Installer](./UPM-Installer.md)             | Install, remove and update UPM packages, and keep reusable package lists.               |
 | [Import Watcher](./Import-Watcher.md)           | Records what was imported, when and from where, and highlights new assets per extension. |
+| [Folder Icons](./Folder-Icons.md)               | Assigns per-folder icons stored inside the folder as `FolderIcon.asset` and texture.     |
+| [Texture Containers](./Texture-Containers.md)   | Generates `Texture2D` assets from composited layers or packed mask channels.             |
+| [Animator Parameter Curves](./Animator-Parameter-Curves.md) | Edits root Animator parameter curves, keys and values directly.              |
 | Delete History                                  | Lists deleted and recreated assets for the session.                                     |
 | Unity Resource Monitor                          | Live memory and CPU counters for the editor process.                                     |
 | [Tools](./Tools.md)                             | Cache cleanup, asset backup, GUID copy, constraint conversion and component copy/paste. |

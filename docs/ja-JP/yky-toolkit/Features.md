@@ -15,6 +15,13 @@
 - [**Unity Resource Monitor**](./Tools.md) — 100 ms ごとに更新される 7 つのカウンター。
 - [**Transform Expression Help**](./Transform-Inspector.md) — すべての式を検索できるチートシート。クリックで
   コピーできる例付き。
+- [**フォルダアイコン**](./Folder-Icons.md) — フォルダごとのプロジェクトウィンドウアイコンを、そのフォルダ内に
+  `FolderIcon.asset` と `FolderIcon.<ext>` として保存して割り当てます。外部画像のインポートと専用のアセット
+  インスペクター付き。
+- [**テクスチャコンテナ**](./Texture-Containers.md) — レイヤーや詰め込んだマスクチャンネルから `Texture2D` を生成する
+  `.ykytexcontainer` と `.ykymaskcontainer` アセット。高度なテクスチャ設定とプラットフォームごとの上書き付き。
+- [**Animator パラメーターカーブ**](./Animator-Parameter-Curves.md) — ルートの Animator パラメーターカーブを編集し、
+  フレームにキーを追加し、キーの値をインラインで変更します。ライブ更新付き。
 - [**環境設定**](./Preferences.md) — 言語、アクセントカラー、一般のトグル、削除保護、2 つの履歴の上限。
 
 ## Tools メニュー
@@ -31,6 +38,16 @@
 - **Asset Backup** — 選択中のアセットをタイムスタンプ付きのバックアップフォルダにコピーします。
 - **Asset GUID Copy** — 選択中のアセットの GUID をコピーします。
 - **Delete Selected** — 確認ダイアログを経て削除し、パスを削除履歴に記録します。
+
+## Create メニュー
+
+- **Texture Container** と **Mask Texture Container** は `Assets > Create > YKYToolkit` の下に
+  `.ykytexcontainer` / `.ykymaskcontainer` アセットを作成します。
+
+## Animator パラメーターカーブ
+
+`Animator Parameter Curves` は `Tools > YKYToolkit`、`Assets > YKYToolkit`、および Animation ウィンドウのタブの
+コンテキストメニュー（`YKY Toolkit > Animator Parameter Curves...`）から利用できます。
 
 ## GameObject とコンポーネントのメニュー
 
@@ -68,6 +85,8 @@
 - インポートされたアセットはハイライト色で一瞬塗られ、フェードアウトします。
 - ファイル拡張子ごとに色を設定でき、アイコン表示ではアイコンの枠として、リスト表示では下線として表示されます。
 - ファイルを受け取ったフォルダも強調表示されます。
+- フォルダには、そのフォルダ内に `FolderIcon.asset` と `FolderIcon.<ext>` として保存されるカスタムアイコンを
+  付けられます。[フォルダアイコン](./Folder-Icons.md) を参照してください。
 
 ## エディタの動作
 

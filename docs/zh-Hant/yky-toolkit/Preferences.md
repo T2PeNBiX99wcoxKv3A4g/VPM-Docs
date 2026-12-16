@@ -3,6 +3,8 @@
 **Tools &gt; YKYToolkit &gt; Preferences** 會開啟工具組設定，這些設定也位於 **Edit &gt; Preferences &gt; YKY Toolkit**。
 設定以使用者為單位存放在 `EditorPrefs`，因此會跟著 Unity 安裝而不是專案，也不會被提交。
 
+![偏好設定 - YKY Toolkit](/yky-toolkit/preferences.png)
+
 ## 語言
 
 頂端的選擇器可切換工具組視窗的語言：英文、日文、簡體中文或繁體中文。每個視窗內的文字會立即跟著改變；**Tools &gt; YKYToolkit**
@@ -23,8 +25,10 @@
 | 允許非同步編譯                   | 讓 Unity 在編輯器繼續運作時於背景編譯著色器。預設為開啟。                   |
 | 刪除選取項目時的警告視窗         | 在 **Delete Selected** 移除資產之前顯示確認對話框。                         |
 | 啟用 Discord Rich Presence       | 在 Discord 狀態中顯示專案與目前的場景。預設為開啟。                         |
+| 強化版 Transform 檢視器            | 以強化版取代 Unity 的 Transform 檢視器。參見 [Transform 檢視器](./Transform-Inspector.md)。 |
+| 在檢視器中顯示 VRChat 組件圖示      | 在檢視器中顯示 VRChat 的組件圖示。                                           |
 
-重設按鈕會把這三個開關全部還原。
+重設按鈕會把這五個開關全部還原。
 
 ## 刪除保護
 

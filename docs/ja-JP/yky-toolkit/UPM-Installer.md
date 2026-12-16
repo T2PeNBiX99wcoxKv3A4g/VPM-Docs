@@ -2,6 +2,8 @@
 
 **Tools &gt; YKYToolkit &gt; UPM Installer** は、エディタを離れずに UPM パッケージのインストール、削除、更新を行います。
 
+![UPM インストーラーウィンドウ](/yky-toolkit/upm-installer.png)
+
 ## 2 つの列
 
 左の列は現在の操作対象のパッケージリスト、右の列は保存済みのパッケージリストとリストメーカーです。

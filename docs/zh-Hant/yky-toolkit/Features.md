@@ -13,6 +13,12 @@
   可複製任一值；可設定的記錄上限。
 - [**Unity 資源監視器**](./Tools.md) — 七個即時計數，每 100 毫秒重新整理。
 - [**Transform Expression Help**](./Transform-Inspector.md) — 可搜尋的表達式速查表，範例可點擊複製。
+- [**資料夾圖示**](./Folder-Icons.md) — 指派儲存在資料夾內為 `FolderIcon.asset` 與 `FolderIcon.<ext>` 的個別資料夾
+  Project 視窗圖示，並可匯入外部圖片與使用自訂資產檢視器。
+- [**貼圖容器**](./Texture-Containers.md) — `.ykytexcontainer` 與 `.ykymaskcontainer` 資產，可從圖層或打包的遮罩
+  色版產生 `Texture2D`，並具備進階貼圖選項與各平台覆寫。
+- [**Animator 參數曲線**](./Animator-Parameter-Curves.md) — 編輯根 Animator 參數曲線、在影格加入關鍵影格，並直接
+  變更關鍵影格的值即時重新整理。
 - [**偏好設定**](./Preferences.md) — 語言、主題色、一般開關、刪除保護，以及兩份歷史的上限。
 
 ## Tools 選單
@@ -29,6 +35,15 @@
 - **Asset Backup** — 把選取的資產複製到帶時間戳記的備份資料夾。
 - **Asset GUID Copy** — 複製選取資產的 GUID。
 - **Delete Selected** — 透過確認對話框刪除，並把路徑記錄到刪除歷史。
+
+## Create 選單
+
+- **Texture Container** 與 **Mask Texture Container** 會在 `Assets > Create > YKYToolkit` 下建立 `.ykytexcontainer` / `.ykymaskcontainer` 資產。
+
+## Animator 參數曲線
+
+`Animator Parameter Curves` 可從 `Tools > YKYToolkit`、`Assets > YKYToolkit` 與 Animation 視窗分頁右鍵選單
+（`YKY Toolkit > Animator Parameter Curves...`）使用。
 
 ## GameObject 與組件選單
 
@@ -62,6 +77,7 @@
 - 匯入的資產會以醒目提示顏色上色片刻後淡出。
 - 每個副檔名可以有自己的顏色，在圖示檢視中顯示為外框，在清單檢視中顯示為底線。
 - 收到檔案的資料夾也會一併醒目提示。
+- 資料夾可以有儲存在資料夾內為 `FolderIcon.asset` 與 `FolderIcon.<ext>` 的自訂圖示；參見[資料夾圖示](./Folder-Icons.md)。
 
 ## 編輯器行為
 

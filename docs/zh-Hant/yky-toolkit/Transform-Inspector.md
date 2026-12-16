@@ -3,6 +3,8 @@
 工具組會用一個能做算術、對齊物件與鎖定 transform 的檢視器取代預設的 Transform 檢視器。所有數值仍然會經過 `Undo`，因此
 `Ctrl+Z` 可以還原先前的 transform。
 
+![強化版 Transform 檢視器](/yky-toolkit/transform-inspector.png)
+
 ## 局部空間與世界空間
 
 **局部空間** 與 **世界空間** 兩張卡片會以該空間顯示位置、旋轉與縮放。每張卡片都有作用於整張卡片的複製、貼上、隨機與重設按鈕，
@@ -27,6 +29,8 @@
 
 **Tools &gt; YKYToolkit &gt; Transform Expression Help** 會開啟速查表，包含每個表達式、其寫法與範例，並分為基本算術、多選時的
 排列與隨機值三組。搜尋框可依語法、別名或說明篩選，點擊資料列即把它的範例複製到剪貼簿。
+
+![Transform Expression Help 視窗](/yky-toolkit/transform-expression-help.png)
 
 ## 剪貼簿
 

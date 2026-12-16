@@ -17,7 +17,7 @@ export const labels = {
                     "Editor localization for VPM packages: translation assets, a language picker and UI Toolkit helpers.",
                 utils: "Shared editor helpers used by the other packages.",
                 "yky-toolkit":
-                    "Editor windows for package management, import tracking and the Unity resource monitor.",
+                    "Editor windows for package management, import tracking, folder icons, texture containers, animator curves and the Unity resource monitor.",
             },
             notes: {
                 localization:
@@ -64,7 +64,7 @@ export const labels = {
                 localization:
                     "VPM パッケージ向けのエディタ localization。翻訳アセット、言語選択、UI Toolkit ヘルパー。",
                 utils: "他のパッケージが使う共有エディタヘルパー。",
-                "yky-toolkit": "パッケージ管理・インポート追跡・Unity リソースモニターのエディタウィンドウ。",
+                "yky-toolkit": "パッケージ管理、インポート追跡、フォルダーアイコン、テクスチャコンテナー、Animator カーブ、Unity リソースモニターのエディターウィンドウ。",
             },
             notes: {
                 localization:
@@ -117,7 +117,7 @@ export const labels = {
             features: {
                 localization: "给 VPM 包用的编辑器本地化：翻译资源、语言选择器与 UI Toolkit 辅助方法。",
                 utils: "其他包共用的编辑器工具。",
-                "yky-toolkit": "包管理、导入追踪与 Unity 资源监控等编辑器窗口。",
+                "yky-toolkit": "包管理、导入追踪、文件夹图标、纹理容器、Animator 曲线与 Unity 资源监控等编辑器窗口。",
             },
             notes: {
                 localization:
@@ -170,7 +170,7 @@ export const labels = {
             features: {
                 localization: "給 VPM 套件用的編輯器在地化：翻譯資產、語言選擇器與 UI Toolkit 輔助方法。",
                 utils: "其他套件共用的編輯器工具。",
-                "yky-toolkit": "套件管理、匯入追蹤與 Unity 資源監控等編輯器視窗。",
+                "yky-toolkit": "套件管理、匯入追蹤、資料夾圖示、貼圖容器、Animator 曲線與 Unity 資源監控等編輯器視窗。",
             },
             notes: {
                 localization:

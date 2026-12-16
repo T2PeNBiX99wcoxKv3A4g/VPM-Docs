@@ -12,11 +12,13 @@ The windows appear under **Tools &gt; YKYToolkit**:
 - Delete History
 - Unity Resource Monitor
 - Transform Expression Help
+- Animator Parameter Curves
+- Folder Icon
 - Preferences
 - Clear Shader Cache, Force Clear Temp Files, Clear Empty Folder, Allow Async Compilation
 - Discord SDK Initialize / Restart / Shutdown
 
-Context actions are added to **GameObject &gt; YKYToolkit**, **Assets &gt; YKYToolkit** and the component menu.
+Context actions are added to **GameObject &gt; YKYToolkit**, **Assets &gt; YKYToolkit** and the component menu, and **Assets &gt; Create &gt; YKYToolkit** adds Texture Container and Mask Texture Container assets. See [Folder Icons](./Folder-Icons.md), [Texture Containers](./Texture-Containers.md) and [Animator Parameter Curves](./Animator-Parameter-Curves.md).
 
 ## Optional: lilEditorToolbox
 

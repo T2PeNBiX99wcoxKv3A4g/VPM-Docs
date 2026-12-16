@@ -6,6 +6,8 @@
 
 左の列にはセッションの日付、中央の列にはインポート時刻が並び、選択した時刻のアセットが右側にツリーで表示されます。
 
+![インポートウォッチャーウィンドウ](/yky-toolkit/import-watcher.png)
+
 - **検索** は名前またはパスでログを絞り込みます。
 - **再読み込み** は現在のセッションを読み直します。
 - **クリア** は確認のあとインポートログを空にします。
@@ -29,6 +31,8 @@
 **Tools &gt; YKYToolkit &gt; Import Watcher Settings** を開くと、これらの設定を集めた小さなウィンドウが開きます。同じ値は
 **Edit &gt; Preferences &gt; YKY Toolkit &gt; Import Watcher** にもあります。
 
+![Import Watcher Settings ウィンドウ](/yky-toolkit/import-watcher-settings.png)
+
 | 設定 | 効果 |
 |------|------|
 | ハイライト色 | プロジェクトウィンドウでインポートされたアセットに重ねて描かれる色。 |
@@ -43,3 +47,5 @@
 Unity はアセットを誰にも告げずに削除します。Delete History ウィンドウは、セッション中に削除された（または削除されて再作成された）パスを一覧するので、消えた
 `.meta` や移動したフォルダを見つけ直せます。**Tools &gt; YKYToolkit &gt; Delete History** で開きます。[環境設定](./Preferences.md)
 の **最大記録数** が保持する項目数の上限です。
+
+![Delete History ウィンドウ](/yky-toolkit/delete-history.png)

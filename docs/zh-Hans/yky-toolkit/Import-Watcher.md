@@ -6,6 +6,8 @@
 
 左栏列出该会话的日期，中间一栏列出导入时间，选中时间后右侧以树形显示对应的资源。
 
+![导入监视器窗口](/yky-toolkit/import-watcher.png)
+
 - **搜索** 按名称或路径过滤日志。
 - **刷新** 重新读取当前会话。
 - **清除** 在确认后清空导入日志。
@@ -30,6 +32,8 @@
 **Tools &gt; YKYToolkit &gt; Import Watcher Settings** 会打开一个包含这些设置的小窗口；相同的值也位于
 **Edit &gt; Preferences &gt; YKY Toolkit &gt; Import Watcher**。
 
+![导入监视器设置窗口](/yky-toolkit/import-watcher-settings.png)
+
 | 设置                     | 作用                                                   |
 |--------------------------|--------------------------------------------------------|
 | 高亮颜色                 | 在 Project 窗口中覆盖在导入资源上的颜色。               |
@@ -44,3 +48,5 @@
 Unity 删除资源时不会有任何提示。删除历史窗口会列出本次会话中被删除（或删除后又重新创建）的路径，以便找回被删掉的 `.meta`
 文件或整个被移动的文件夹。通过 **Tools &gt; YKYToolkit &gt; Delete History** 打开它；[首选项](./Preferences.md) 中的
 **最大记录数** 会限制保留的条目数量。
+
+![删除历史窗口](/yky-toolkit/delete-history.png)

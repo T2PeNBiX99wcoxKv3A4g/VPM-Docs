@@ -2,6 +2,8 @@
 
 **Tools &gt; YKYToolkit &gt; UPM Installer** 可以在不离开编辑器的情况下安装、删除和更新 UPM 包。
 
+![UPM 安装器窗口](/yky-toolkit/upm-installer.png)
+
 ## 两栏布局
 
 左栏是当前操作使用的包列表；右栏存放已保存的包列表以及列表生成器。

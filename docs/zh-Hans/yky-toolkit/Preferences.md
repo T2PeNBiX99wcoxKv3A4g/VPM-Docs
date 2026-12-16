@@ -3,6 +3,8 @@
 **Tools &gt; YKYToolkit &gt; Preferences** 会打开工具包设置，它们也位于 **Edit &gt; Preferences &gt; YKY Toolkit** 下。设置按用户存储在
 `EditorPrefs` 中，因此跟随 Unity 安装而不是项目，并且不会被提交。
 
+![首选项 - YKY Toolkit](/yky-toolkit/preferences.png)
+
 ## 语言
 
 顶部的选择器用于切换工具包窗口的语言：英语、日语、简体中文或繁体中文。每个窗口内的文字会立即跟随变化；
@@ -23,8 +25,10 @@
 | 允许异步编译               | 让 Unity 在编辑器继续运行时于后台编译着色器。默认开启。 |
 | 删除所选时的警告窗口       | 在 **删除所选** 移除资源前显示确认对话框。              |
 | 启用 Discord Rich Presence | 在 Discord 状态中显示当前项目与场景。默认开启。         |
+| 增强的 Transform 检视器 | 用增强版替换 Unity 的 Transform 检视器。参见 [Transform 检视器](./Transform-Inspector.md)。 |
+| 在检视器中显示 VRChat 组件图标 | 在检视器中显示 VRChat 组件的图标。 |
 
-重置按钮会把这三个开关全部恢复默认。
+重置按钮会把所有五个开关恢复默认。
 
 ## 删除保护
 

@@ -15,6 +15,12 @@ Everything the toolkit adds, grouped by where it appears. The linked pages docum
 - [**Unity Resource Monitor**](./Tools.md) — seven live counters, refreshed every 100 ms.
 - [**Transform Expression Help**](./Transform-Inspector.md) — searchable cheat sheet of every expression, with
   click-to-copy examples.
+- [**Folder Icons**](./Folder-Icons.md) — assigns a per-folder Project-window icon stored inside the folder as
+  `FolderIcon.asset` and `FolderIcon.<ext>`, with external image import and a custom asset Inspector.
+- [**Texture Containers**](./Texture-Containers.md) — `.ykytexcontainer` and `.ykymaskcontainer` assets that generate a
+  `Texture2D` from layers or packed mask channels, with advanced texture options and per-platform overrides.
+- [**Animator Parameter Curves**](./Animator-Parameter-Curves.md) — edits root Animator parameter curves, adds keys at
+  frames and changes key values inline with live refresh.
 - [**Preferences**](./Preferences.md) — language, accent colour, the general toggles, delete protection and the
   limits of both histories.
 
@@ -32,6 +38,16 @@ Everything the toolkit adds, grouped by where it appears. The linked pages docum
 - **Asset Backup** — copies the selected assets to a timestamped backup folder.
 - **Asset GUID Copy** — copies the GUIDs of the selected assets.
 - **Delete Selected** — deletes through the confirmation dialog and records the paths in the delete history.
+
+## Create menu
+
+- **Texture Container** and **Mask Texture Container** create `.ykytexcontainer` / `.ykymaskcontainer` assets under
+  `Assets > Create > YKYToolkit`.
+
+## Animator parameter curves
+
+`Animator Parameter Curves` is available under `Tools > YKYToolkit`, `Assets > YKYToolkit` and the Animation window tab
+context menu (`YKY Toolkit > Animator Parameter Curves...`).
 
 ## GameObject and component menu
 
@@ -67,6 +83,9 @@ The default Transform inspector is replaced by an enhanced one:
 - Each file extension can have its own colour, shown as a frame in the icon view and as an underline in the list
   view.
 - Folders that received files are highlighted too.
+- Folders can have a custom icon stored inside the folder as `FolderIcon.asset` and `FolderIcon.<ext>`; see
+  [Folder Icons](./Folder-Icons.md).
+
 
 ## Editor behaviour
 

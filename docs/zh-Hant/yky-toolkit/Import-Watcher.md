@@ -6,6 +6,8 @@
 
 左欄列出工作階段的日期，中欄是匯入時間，選取時間後右側以樹狀顯示對應的資產。
 
+![匯入監看器視窗](/yky-toolkit/import-watcher.png)
+
 - **搜尋** 會依名稱或路徑篩選記錄。
 - **重新整理** 會重新讀取目前的工作階段。
 - **清除** 會在確認後清空匯入記錄。
@@ -28,6 +30,8 @@
 
 **Tools &gt; YKYToolkit &gt; Import Watcher Settings** 會開啟一個含有這些設定的小視窗；相同的值也位於 **Edit &gt; Preferences &gt; YKY Toolkit &gt; Import Watcher**。
 
+![Import Watcher Settings 視窗](/yky-toolkit/import-watcher-settings.png)
+
 | 設定                     | 效果                                             |
 |--------------------------|--------------------------------------------------|
 | 醒目提示顏色             | 在 Project 視窗中覆蓋於匯入資產上的顏色。         |
@@ -42,3 +46,5 @@
 Unity 刪除資產時不會通知任何人。刪除歷史視窗會列出本次工作階段中被刪除（或刪除後又重新建立）的路徑，讓被刪掉的 `.meta`
 或搬移過的資料夾能夠找回來。**Tools &gt; YKYToolkit &gt; Delete History** 可開啟它；[偏好設定](./Preferences.md)中的
 **最大記錄數** 會限制保留多少筆項目。
+
+![刪除歷史視窗](/yky-toolkit/delete-history.png)

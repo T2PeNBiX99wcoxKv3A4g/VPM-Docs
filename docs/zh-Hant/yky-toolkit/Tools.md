@@ -45,10 +45,18 @@
 已用受控堆積、保留記憶體、已配置記憶體、圖形記憶體、可用保留記憶體與暫存配置器。每個計數都會顯示目前的值，
 工具提示則說明它測量什麼。測試時建議保持開啟。
 
+![Unity 資源監視器視窗](/yky-toolkit/resource-monitor.png)
+
 ## Discord Rich Presence
 
 Discord SDK 動作（**Initialize / Restart / Shutdown**）控制選用的編輯器 rich presence：編輯器狀態會顯示專案與目前的場景。SDK
 僅以編輯器形式提供，永遠不會進入建置；[偏好設定](./Preferences.md)中的 **啟用 Discord Rich Presence** 可以完全關閉連線。
+
+## 資產工具
+
+- [**資料夾圖示**](./Folder-Icons.md)：指派儲存在資料夾內為 `FolderIcon.asset` 與 `FolderIcon.<ext>` 的自訂 Project 視窗圖示、匯入外部圖片，並從其自訂檢視器編輯圖示。
+- [**貼圖容器**](./Texture-Containers.md)：建立 `.ykytexcontainer` 與 `.ykymaskcontainer` 資產，從圖層或打包的遮罩色版產生 `Texture2D`，具備完整的貼圖選項組合與平台覆寫。
+- [**Animator 參數曲線**](./Animator-Parameter-Curves.md)：編輯根 Animator 參數曲線、在影格加入或更新關鍵影格，並直接修改關鍵影格的值。
 
 ## 設定
 
