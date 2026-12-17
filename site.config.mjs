@@ -140,6 +140,8 @@ export const site = {
                         "Texture-Containers",
                         "Animator-Parameter-Curves",
                         "Event-Leak-Detector",
+                        "Performance-Diagnostics",
+                        "Script-Browser",
                         "Tools",
                         "Preferences",
                     ],

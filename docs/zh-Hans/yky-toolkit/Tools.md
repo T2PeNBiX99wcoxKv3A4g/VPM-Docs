@@ -56,6 +56,14 @@ Discord SDK 的相关操作（**Initialize / Restart / Shutdown**）控制可选
 
 **Tools &gt; YKYToolkit &gt; Event Leak Detector** 会扫描已打开场景、选中资源和项目预制体中序列化的 `UnityEvent` 持久调用，查找目标缺失、方法缺失、签名不匹配、重复监听器和无法解析的目标类型。参见 [事件泄漏检测器](./Event-Leak-Detector.md)。
 
+## 性能诊断
+
+**Tools &gt; YKYToolkit &gt; Performance Diagnostics** 打开一个用于排查大型项目中编辑器卡顿原因的编辑器窗口。**概览** 选项卡显示实时指标和主线程停顿监视器；**场景复杂度** 与 **项目资源** 则按需扫描已打开的场景和项目，并显示可取消的进度条。参见 [性能诊断](./Performance-Diagnostics.md)。
+
+## 脚本浏览器
+
+**Tools &gt; YKYToolkit &gt; Script Browser** 分别扫描 `Assets/` 和 `Packages/` 下的 `.cs` 脚本，可在文件夹树中浏览、跨元数据与源代码搜索，并在脚本编辑器中打开脚本。参见 [脚本浏览器](./Script-Browser.md)。
+
 ## 资源工具
 
 - [**文件夹图标**](./Folder-Icons.md)：为文件夹指定自定义的 Project 窗口图标，存储在文件夹内的 `FolderIcon.asset` 与 `FolderIcon.<ext>` 中；支持导入外部图片，并可在其自定义检视器中编辑图标。

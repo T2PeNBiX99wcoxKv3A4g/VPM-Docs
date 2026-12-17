@@ -14,6 +14,8 @@
 - Transform Expression Help
 - Animator Parameter Curves
 - Event Leak Detector
+- Performance Diagnostics
+- Script Browser
 - Folder Icon
 - Preferences
 - Clear Shader Cache, Force Clear Temp Files, Clear Empty Folder, Allow Async Compilation

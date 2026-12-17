@@ -17,6 +17,8 @@ YKYToolkit** and the component context menu. [Features](./Features.md) lists all
 | [Texture Containers](./Texture-Containers.md)   | Generates `Texture2D` assets from composited layers or packed mask channels.             |
 | [Animator Parameter Curves](./Animator-Parameter-Curves.md) | Edits root Animator parameter curves, keys and values directly.              |
 | [Event Leak Detector](./Event-Leak-Detector.md) | Finds missing, stale, mismatched and duplicate UnityEvent persistent listeners. |
+| [Performance Diagnostics](./Performance-Diagnostics.md) | Live editor metrics, main-thread stall monitoring, and scene and project asset scans. |
+| [Script Browser](./Script-Browser.md)           | Browsable, searchable view of C# scripts in Assets and Packages.                       |
 | Delete History                                  | Lists deleted and recreated assets for the session.                                     |
 | Unity Resource Monitor                          | Live memory and CPU counters for the editor process.                                     |
 | [Tools](./Tools.md)                             | Cache cleanup, asset backup, GUID copy, constraint conversion and component copy/paste. |

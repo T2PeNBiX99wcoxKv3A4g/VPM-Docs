@@ -60,6 +60,19 @@ status shows the project and the current scene. The SDK is shipped editor-only a
 assets and project prefabs for missing targets, missing methods, signature mismatches, duplicate listeners and
 unresolved target types. See [Event Leak Detector](./Event-Leak-Detector.md).
 
+## Performance Diagnostics
+
+**Tools &gt; YKYToolkit &gt; Performance Diagnostics** opens an editor window for diagnosing editor lag in large
+projects. The **Overview** tab shows live metrics and a main-thread stall monitor, while **Scene Complexity** and
+**Project Assets** scan open scenes and the project on demand with cancelable progress bars. See
+[Performance Diagnostics](./Performance-Diagnostics.md).
+
+## Script Browser
+
+**Tools &gt; YKYToolkit &gt; Script Browser** scans `.cs` scripts under `Assets/` and `Packages/` separately, lets you
+browse them in a folder tree and search across metadata and source code, and opens a script in the script editor. See
+[Script Browser](./Script-Browser.md).
+
 ## Asset tools
 
 - [**Folder Icons**](./Folder-Icons.md): assign a custom Project-window icon stored inside a folder as `FolderIcon.asset` and `FolderIcon.<ext>`, import external images, and edit the icon from its custom Inspector.

@@ -24,6 +24,10 @@ Everything the toolkit adds, grouped by where it appears. The linked pages docum
 - [**Event Leak Detector**](./Event-Leak-Detector.md) — audits serialized UnityEvent persistent listeners in open
   scenes, selected assets and prefabs for missing targets, missing methods, signature mismatches, duplicates and
   unresolved target types.
+- [**Performance Diagnostics**](./Performance-Diagnostics.md) — editor lag diagnostics: live metrics, a main-thread
+  stall monitor, and on-demand scene complexity and project asset scans.
+- [**Script Browser**](./Script-Browser.md) — scans `.cs` scripts under `Assets/` and `Packages/` separately, with a
+  folder tree, metadata and source search, and a details pane.
 - [**Preferences**](./Preferences.md) — language, accent colour, the general toggles, delete protection and the
   limits of both histories.
 

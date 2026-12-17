@@ -56,6 +56,14 @@ Discord SDK 動作（**Initialize / Restart / Shutdown**）控制選用的編輯
 
 **Tools &gt; YKYToolkit &gt; Event Leak Detector** 會掃描已開啟場景、選取資產與專案預製體中序列化的 `UnityEvent` 持久呼叫，尋找目標遺失、方法遺失、簽章不符、重複監聽器與無法解析的目標類型。參見[事件洩漏偵測器](./Event-Leak-Detector.md)。
 
+## 效能診斷
+
+**Tools &gt; YKYToolkit &gt; Performance Diagnostics** 會開啟一個用來排查大型專案中編輯器卡頓原因的編輯器視窗。**概觀** 分頁顯示即時指標與主執行緒停頓監視器；**場景複雜度** 與 **專案資產** 則依需求掃描已開啟的場景與專案，並顯示可取消的進度列。參見[效能診斷](./Performance-Diagnostics.md)。
+
+## 指令碼瀏覽器
+
+**Tools &gt; YKYToolkit &gt; Script Browser** 會分別掃描 `Assets/` 與 `Packages/` 下的 `.cs` 指令碼，可在資料夾樹中瀏覽、跨中繼資料與原始碼搜尋，並在指令碼編輯器中開啟指令碼。參見[指令碼瀏覽器](./Script-Browser.md)。
+
 ## 資產工具
 
 - [**資料夾圖示**](./Folder-Icons.md)：指派儲存在資料夾內為 `FolderIcon.asset` 與 `FolderIcon.<ext>` 的自訂 Project 視窗圖示、匯入外部圖片，並從其自訂檢視器編輯圖示。

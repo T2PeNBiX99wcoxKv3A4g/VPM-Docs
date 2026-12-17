@@ -16,6 +16,8 @@ YKY Toolkit は、日常の Unity 作業のためのエディタウィンドウ�
 | [テクスチャコンテナ](./Texture-Containers.md) | 合成したレイヤーや詰め込んだマスクチャンネルから `Texture2D` アセットを生成します。 |
 | [Animator パラメーターカーブ](./Animator-Parameter-Curves.md) | ルートの Animator パラメーターカーブ、キー、値を直接編集します。 |
 | [イベントリーク検出](./Event-Leak-Detector.md) | 欠落・古い・不一致・重複した UnityEvent パーシスタントリスナーを見つけます。 |
+| [パフォーマンス診断](./Performance-Diagnostics.md) | エディタのリアルタイム指標、メインスレッド停止の監視、シーンとプロジェクトアセットのスキャン。 |
+| [スクリプトブラウザー](./Script-Browser.md) | Assets と Packages の C# スクリプトを閲覧・検索します。 |
 | Delete History | セッション中に削除・再作成されたアセットを一覧します。 |
 | Unity Resource Monitor | エディタプロセスのメモリと CPU をリアルタイム表示します。 |
 | [ツール](./Tools.md) | キャッシュの掃除、アセットのバックアップ、GUID のコピー、コンストレイントの変換、コンポーネントのコピー/貼り付け。 |
