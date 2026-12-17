@@ -25,6 +25,8 @@
   場景複雜度與專案資產掃描。
 - [**指令碼瀏覽器**](./Script-Browser.md) — 分別掃描 `Assets/` 與 `Packages/` 下的 `.cs` 指令碼，提供資料夾樹、
   中繼資料與原始碼搜尋以及詳細資料窗格。
+- [**虛擬形象批次上傳器**](./Avatar-Batch-Uploader.md) — 在僅限編輯器的 Avatar Upload Settings 元件中儲存
+  每個虛擬形象的上傳中繼資料，以專案標籤跨場景與預製體建立索引，並附進度與結果地批次上傳到 Windows、Android 與 iOS。
 - [**偏好設定**](./Preferences.md) — 語言、主題色、一般開關、刪除保護，以及兩份歷史的上限。
 
 ## Tools 選單

@@ -16,12 +16,15 @@
 - Event Leak Detector
 - Performance Diagnostics
 - Script Browser
+- Avatar Batch Uploader（VRChat Avatars SDK が必要）
 - Folder Icon
 - Preferences
 - Clear Shader Cache、Force Clear Temp Files、Clear Empty Folder、Allow Async Compilation
 - Discord SDK Initialize / Restart / Shutdown
 
 コンテキスト操作は **GameObject &gt; YKYToolkit**、**Assets &gt; YKYToolkit**、およびコンポーネントメニューに追加されます。また **Assets &gt; Create &gt; YKYToolkit** は Texture Container と Mask Texture Container アセットを追加します。[フォルダアイコン](./Folder-Icons.md)、[テクスチャコンテナ](./Texture-Containers.md)、[Animator パラメーターカーブ](./Animator-Parameter-Curves.md) を参照してください。
+
+[アバター一括アップローダー](./Avatar-Batch-Uploader.md) は VRChat Avatars SDK（`com.vrchat.avatars`）がインストールされている場合にのみ表示されます。ツールキットはこれに依存しておらず、なくても動作します。
 
 ## 任意: lilEditorToolbox
 

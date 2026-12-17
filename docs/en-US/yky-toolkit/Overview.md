@@ -19,6 +19,7 @@ YKYToolkit** and the component context menu. [Features](./Features.md) lists all
 | [Event Leak Detector](./Event-Leak-Detector.md) | Finds missing, stale, mismatched and duplicate UnityEvent persistent listeners. |
 | [Performance Diagnostics](./Performance-Diagnostics.md) | Live editor metrics, main-thread stall monitoring, and scene and project asset scans. |
 | [Script Browser](./Script-Browser.md)           | Browsable, searchable view of C# scripts in Assets and Packages.                       |
+| [Avatar Batch Uploader](./Avatar-Batch-Uploader.md) | Stores avatar upload metadata, indexes avatars across scenes and prefabs, and batch uploads them for Windows, Android and iOS. |
 | Delete History                                  | Lists deleted and recreated assets for the session.                                     |
 | Unity Resource Monitor                          | Live memory and CPU counters for the editor process.                                     |
 | [Tools](./Tools.md)                             | Cache cleanup, asset backup, GUID copy, constraint conversion and component copy/paste. |
@@ -35,7 +36,7 @@ The window text is translated; the language picker is the first card of the [Pre
 | `io.github.ykysnk.utils`        | Inspector base class, GUI helpers and the UPM client. |
 | `io.github.ykysnk.localization` | The editor strings; the windows are translated.       |
 
-Both are VPM dependencies and are resolved automatically. `jp.lilxyzw.editortoolbox` is optional only for `.unitypackage`
+Both are VPM dependencies and are resolved automatically. The VRChat Avatars SDK (`com.vrchat.avatars`) is optional and is only required by the [Avatar Batch Uploader](./Avatar-Batch-Uploader.md); it is not installed automatically. `jp.lilxyzw.editortoolbox` is optional only for `.unitypackage`
 importing: when present, the toolkit uses its package importer for `.unitypackage` files, otherwise it falls back to
 Unity's own importer. The CC0 VRChat component icons provided by lilxyzw are bundled with the toolkit, so icon replacement
 and the [Component Icons](./Preferences.md) mapping work without it.

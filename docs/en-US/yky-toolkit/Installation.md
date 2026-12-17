@@ -16,12 +16,15 @@ The windows appear under **Tools &gt; YKYToolkit**:
 - Event Leak Detector
 - Performance Diagnostics
 - Script Browser
+- Avatar Batch Uploader (requires the VRChat Avatars SDK)
 - Folder Icon
 - Preferences
 - Clear Shader Cache, Force Clear Temp Files, Clear Empty Folder, Allow Async Compilation
 - Discord SDK Initialize / Restart / Shutdown
 
 Context actions are added to **GameObject &gt; YKYToolkit**, **Assets &gt; YKYToolkit** and the component menu, and **Assets &gt; Create &gt; YKYToolkit** adds Texture Container and Mask Texture Container assets. See [Folder Icons](./Folder-Icons.md), [Texture Containers](./Texture-Containers.md) and [Animator Parameter Curves](./Animator-Parameter-Curves.md).
+
+The [Avatar Batch Uploader](./Avatar-Batch-Uploader.md) is available only when the VRChat Avatars SDK (`com.vrchat.avatars`) is installed; the toolkit does not depend on it and works without it.
 
 ## Optional: lilEditorToolbox
 

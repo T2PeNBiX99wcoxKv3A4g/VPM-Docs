@@ -67,6 +67,10 @@ Discord SDK の操作（**Initialize / Restart / Shutdown**）は任意のエデ
 
 **Tools &gt; YKYToolkit &gt; Script Browser** は `Assets/` と `Packages/` の下にある `.cs` スクリプトを別々にスキャンし、フォルダーツリーで閲覧したり、メタデータとソースコードをまたいで検索したり、スクリプトをスクリプトエディターで開いたりできます。詳しくは [スクリプトブラウザー](./Script-Browser.md) を参照してください。
 
+## アバター一括アップローダー
+
+**Tools &gt; YKYToolkit &gt; Avatar Batch Uploader** は、Avatar Upload Settings コンポーネントを持つアバターをシーンとプレハブをまたいで一覧化し、プロジェクトタグと検索で絞り込み、Windows、Android、iOS 向けに一括アップロードします。進行状況、結果、コピーできるログも表示します。詳しくは [アバター一括アップローダー](./Avatar-Batch-Uploader.md) を参照してください。
+
 ## アセットツール
 
 - [**フォルダアイコン**](./Folder-Icons.md): フォルダ内に `FolderIcon.asset` と `FolderIcon.<ext>` として保存されるカスタムのプロジェクトウィンドウアイコンを割り当て、外部画像をインポートし、専用のインスペクターからアイコンを編集します。

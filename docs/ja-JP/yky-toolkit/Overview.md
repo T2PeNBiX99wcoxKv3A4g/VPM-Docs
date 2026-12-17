@@ -18,6 +18,7 @@ YKY Toolkit は、日常の Unity 作業のためのエディタウィンドウ�
 | [イベントリーク検出](./Event-Leak-Detector.md) | 欠落・古い・不一致・重複した UnityEvent パーシスタントリスナーを見つけます。 |
 | [パフォーマンス診断](./Performance-Diagnostics.md) | エディタのリアルタイム指標、メインスレッド停止の監視、シーンとプロジェクトアセットのスキャン。 |
 | [スクリプトブラウザー](./Script-Browser.md) | Assets と Packages の C# スクリプトを閲覧・検索します。 |
+| [アバター一括アップローダー](./Avatar-Batch-Uploader.md) | アバターのアップロード用メタデータを保存し、シーンとプレハブをまたいで一覧化して Windows、Android、iOS 向けに一括アップロードします。 |
 | Delete History | セッション中に削除・再作成されたアセットを一覧します。 |
 | Unity Resource Monitor | エディタプロセスのメモリと CPU をリアルタイム表示します。 |
 | [ツール](./Tools.md) | キャッシュの掃除、アセットのバックアップ、GUID のコピー、コンストレイントの変換、コンポーネントのコピー/貼り付け。 |
@@ -34,7 +35,7 @@ YKY Toolkit は、日常の Unity 作業のためのエディタウィンドウ�
 | `io.github.ykysnk.utils` | インスペクターの基底クラス、GUI ヘルパー、UPM クライアント。 |
 | `io.github.ykysnk.localization` | エディタの文字列。ウィンドウは翻訳されています。 |
 
-どちらも VPM 依存で、自動的に解決されます。`jp.lilxyzw.editortoolbox` は `.unitypackage` のインポートにのみ任意です。
+どちらも VPM 依存で、自動的に解決されます。VRChat Avatars SDK（`com.vrchat.avatars`）は任意で、[アバター一括アップローダー](./Avatar-Batch-Uploader.md) を使う場合にのみ必要です（自動ではインストールされません）。`jp.lilxyzw.editortoolbox` は `.unitypackage` のインポートにのみ任意です。
 入っている場合は `.unitypackage` ファイルのインポートにそのパッケージインポーターを使い、ない場合は Unity 標準の
 インポーターにフォールバックします。CC0 VRChat コンポーネントアイコン（lilxyzw 提供）はツールキットに同梱されている
 ため、アイコンの置き換えと [コンポーネントアイコン](./Preferences.md) のマッピングはなしでも動作します。

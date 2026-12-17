@@ -142,6 +142,7 @@ export const site = {
                         "Event-Leak-Detector",
                         "Performance-Diagnostics",
                         "Script-Browser",
+                        "Avatar-Batch-Uploader",
                         "Tools",
                         "Preferences",
                     ],

@@ -64,6 +64,10 @@ Discord SDK 的相关操作（**Initialize / Restart / Shutdown**）控制可选
 
 **Tools &gt; YKYToolkit &gt; Script Browser** 分别扫描 `Assets/` 和 `Packages/` 下的 `.cs` 脚本，可在文件夹树中浏览、跨元数据与源代码搜索，并在脚本编辑器中打开脚本。参见 [脚本浏览器](./Script-Browser.md)。
 
+## 虚拟形象批量上传器
+
+**Tools &gt; YKYToolkit &gt; Avatar Batch Uploader** 跨场景与预制体列出带有 Avatar Upload Settings 组件的虚拟形象，按项目标签和搜索筛选，并批量上传到 Windows、Android 和 iOS，显示进度、结果以及可复制的日志。参见 [虚拟形象批量上传器](./Avatar-Batch-Uploader.md)。
+
 ## 资源工具
 
 - [**文件夹图标**](./Folder-Icons.md)：为文件夹指定自定义的 Project 窗口图标，存储在文件夹内的 `FolderIcon.asset` 与 `FolderIcon.<ext>` 中；支持导入外部图片，并可在其自定义检视器中编辑图标。

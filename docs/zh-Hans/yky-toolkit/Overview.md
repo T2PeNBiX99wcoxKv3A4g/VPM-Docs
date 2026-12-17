@@ -17,6 +17,7 @@ YKY Toolkit 是一组面向日常 Unity 工作的编辑器窗口与右键菜单�
 | [事件泄漏检测器](./Event-Leak-Detector.md) | 查找缺失、失效、不匹配和重复的 UnityEvent 持久监听器。             |
 | [性能诊断](./Performance-Diagnostics.md)     | 编辑器实时指标、主线程停顿监视，以及场景和项目资源扫描。                   |
 | [脚本浏览器](./Script-Browser.md)            | 可浏览、可搜索的 Assets 与 Packages C# 脚本视图。                         |
+| [虚拟形象批量上传器](./Avatar-Batch-Uploader.md) | 保存虚拟形象上传元数据，跨场景与预制体建立索引，并批量上传到 Windows、Android 和 iOS。 |
 | 删除历史                                     | 列出本次会话中被删除以及被重新创建的资源。                                 |
 | Unity 资源监视器                             | 编辑器进程的实时内存与 CPU 计数。                                          |
 | [工具](./Tools.md)                           | 缓存清理、资源备份、GUID 复制、约束转换以及组件复制/粘贴。                 |
@@ -33,6 +34,6 @@ YKY Toolkit 是一组面向日常 Unity 工作的编辑器窗口与右键菜单�
 | `io.github.ykysnk.utils`        | 检视器基类、GUI 辅助工具和 UPM 客户端。 |
 | `io.github.ykysnk.localization` | 编辑器文案；各窗口均已翻译。            |
 
-两者都是 VPM 依赖，会被自动解析。`jp.lilxyzw.editortoolbox` 仅在导入 `.unitypackage` 时为可选项：安装后，工具包
+两者都是 VPM 依赖，会被自动解析。VRChat Avatars SDK（`com.vrchat.avatars`）是可选的，只有[虚拟形象批量上传器](./Avatar-Batch-Uploader.md)需要它，不会自动安装。`jp.lilxyzw.editortoolbox` 仅在导入 `.unitypackage` 时为可选项：安装后，工具包
 会使用它的包导入器处理 `.unitypackage` 文件，否则回退到 Unity 自带的导入器。CC0 VRChat 组件图标（由 lilxyzw 提供）
 已随工具包附带，因此图标替换和[组件图标](./Preferences.md)映射无需它即可使用。

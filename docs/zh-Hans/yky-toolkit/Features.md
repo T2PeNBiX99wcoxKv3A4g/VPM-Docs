@@ -25,6 +25,8 @@
   场景复杂度与项目资源扫描。
 - [**脚本浏览器**](./Script-Browser.md) —— 分别扫描 `Assets/` 和 `Packages/` 下的 `.cs` 脚本，提供文件夹树、
   元数据与源代码搜索以及详细信息窗格。
+- [**虚拟形象批量上传器**](./Avatar-Batch-Uploader.md) —— 在仅限编辑器的 Avatar Upload Settings 组件中保存
+  每个虚拟形象的上传元数据，用项目标签跨场景与预制体建立索引，并带进度和结果地批量上传到 Windows、Android 和 iOS。
 - [**首选项**](./Preferences.md) —— 语言、主题色、常规开关、删除保护以及两个历史记录的上限。
 
 ## 工具菜单

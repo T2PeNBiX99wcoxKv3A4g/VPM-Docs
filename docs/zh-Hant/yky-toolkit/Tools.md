@@ -64,6 +64,10 @@ Discord SDK 動作（**Initialize / Restart / Shutdown**）控制選用的編輯
 
 **Tools &gt; YKYToolkit &gt; Script Browser** 會分別掃描 `Assets/` 與 `Packages/` 下的 `.cs` 指令碼，可在資料夾樹中瀏覽、跨中繼資料與原始碼搜尋，並在指令碼編輯器中開啟指令碼。參見[指令碼瀏覽器](./Script-Browser.md)。
 
+## 虛擬形象批次上傳器
+
+**Tools &gt; YKYToolkit &gt; Avatar Batch Uploader** 會跨場景與預製體列出帶有 Avatar Upload Settings 元件的虛擬形象，依專案標籤與搜尋篩選，並批次上傳到 Windows、Android 與 iOS，顯示進度、結果以及可複製的記錄。參見[虛擬形象批次上傳器](./Avatar-Batch-Uploader.md)。
+
 ## 資產工具
 
 - [**資料夾圖示**](./Folder-Icons.md)：指派儲存在資料夾內為 `FolderIcon.asset` 與 `FolderIcon.<ext>` 的自訂 Project 視窗圖示、匯入外部圖片，並從其自訂檢視器編輯圖示。

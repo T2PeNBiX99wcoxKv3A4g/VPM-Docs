@@ -73,6 +73,12 @@ projects. The **Overview** tab shows live metrics and a main-thread stall monito
 browse them in a folder tree and search across metadata and source code, and opens a script in the script editor. See
 [Script Browser](./Script-Browser.md).
 
+## Avatar Batch Uploader
+
+**Tools &gt; YKYToolkit &gt; Avatar Batch Uploader** lists avatars with the Avatar Upload Settings component across
+scenes and prefabs, filters them by project tag and search, and batch uploads them for Windows, Android and iOS with
+progress, results and a copyable log. See [Avatar Batch Uploader](./Avatar-Batch-Uploader.md).
+
 ## Asset tools
 
 - [**Folder Icons**](./Folder-Icons.md): assign a custom Project-window icon stored inside a folder as `FolderIcon.asset` and `FolderIcon.<ext>`, import external images, and edit the icon from its custom Inspector.
