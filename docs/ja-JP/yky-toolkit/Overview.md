@@ -15,6 +15,7 @@ YKY Toolkit は、日常の Unity 作業のためのエディタウィンドウ�
 | [フォルダアイコン](./Folder-Icons.md) | フォルダごとに、そのフォルダ内へ `FolderIcon.asset` とテクスチャとして保存されるアイコンを割り当てます。 |
 | [テクスチャコンテナ](./Texture-Containers.md) | 合成したレイヤーや詰め込んだマスクチャンネルから `Texture2D` アセットを生成します。 |
 | [Animator パラメーターカーブ](./Animator-Parameter-Curves.md) | ルートの Animator パラメーターカーブ、キー、値を直接編集します。 |
+| [イベントリーク検出](./Event-Leak-Detector.md) | 欠落・古い・不一致・重複した UnityEvent パーシスタントリスナーを見つけます。 |
 | Delete History | セッション中に削除・再作成されたアセットを一覧します。 |
 | Unity Resource Monitor | エディタプロセスのメモリと CPU をリアルタイム表示します。 |
 | [ツール](./Tools.md) | キャッシュの掃除、アセットのバックアップ、GUID のコピー、コンストレイントの変換、コンポーネントのコピー/貼り付け。 |
@@ -32,4 +33,6 @@ YKY Toolkit は、日常の Unity 作業のためのエディタウィンドウ�
 | `io.github.ykysnk.localization` | エディタの文字列。ウィンドウは翻訳されています。 |
 
 どちらも VPM 依存で、自動的に解決されます。`jp.lilxyzw.editortoolbox` は任意です。入っている場合、ツールキットは
-`.unitypackage` ファイルのインポートにそのパッケージインポーターを使います。
+`.unitypackage` ファイルのインポートにそのパッケージインポーターを使い、同梱の CC0 VRChat アイコンで Inspector の
+コンポーネントアイコンを置き換えられます。[コンポーネントアイコン](./Preferences.md) のマッピングリストは
+lilEditorToolbox なしでも動作します。

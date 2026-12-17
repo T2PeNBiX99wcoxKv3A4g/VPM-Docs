@@ -54,6 +54,12 @@ The Discord SDK actions (**Initialize / Restart / Shutdown**) control the option
 status shows the project and the current scene. The SDK is shipped editor-only and never enters a build, and
 **Enable Discord Rich Presence** in [Preferences](./Preferences.md) turns the connection off entirely.
 
+## Event Leak Detector
+
+**Tools &gt; YKYToolkit &gt; Event Leak Detector** scans serialized `UnityEvent` persistent calls in open scenes, selected
+assets and project prefabs for missing targets, missing methods, signature mismatches, duplicate listeners and
+unresolved target types. See [Event Leak Detector](./Event-Leak-Detector.md).
+
 ## Asset tools
 
 - [**Folder Icons**](./Folder-Icons.md): assign a custom Project-window icon stored inside a folder as `FolderIcon.asset` and `FolderIcon.<ext>`, import external images, and edit the icon from its custom Inspector.

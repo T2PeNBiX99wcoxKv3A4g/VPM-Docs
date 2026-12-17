@@ -52,6 +52,10 @@
 Discord SDK 動作（**Initialize / Restart / Shutdown**）控制選用的編輯器 rich presence：編輯器狀態會顯示專案與目前的場景。SDK
 僅以編輯器形式提供，永遠不會進入建置；[偏好設定](./Preferences.md)中的 **啟用 Discord Rich Presence** 可以完全關閉連線。
 
+## 事件洩漏偵測器
+
+**Tools &gt; YKYToolkit &gt; Event Leak Detector** 會掃描已開啟場景、選取資產與專案預製體中序列化的 `UnityEvent` 持久呼叫，尋找目標遺失、方法遺失、簽章不符、重複監聽器與無法解析的目標類型。參見[事件洩漏偵測器](./Event-Leak-Detector.md)。
+
 ## 資產工具
 
 - [**資料夾圖示**](./Folder-Icons.md)：指派儲存在資料夾內為 `FolderIcon.asset` 與 `FolderIcon.<ext>` 的自訂 Project 視窗圖示、匯入外部圖片，並從其自訂檢視器編輯圖示。

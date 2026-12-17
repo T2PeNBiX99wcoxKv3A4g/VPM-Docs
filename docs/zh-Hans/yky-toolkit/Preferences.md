@@ -26,9 +26,18 @@
 | 删除所选时的警告窗口       | 在 **删除所选** 移除资源前显示确认对话框。              |
 | 启用 Discord Rich Presence | 在 Discord 状态中显示当前项目与场景。默认开启。         |
 | 增强的 Transform 检视器 | 用增强版替换 Unity 的 Transform 检视器。参见 [Transform 检视器](./Transform-Inspector.md)。 |
-| 在检视器中显示 VRChat 组件图标 | 在检视器中显示 VRChat 组件的图标。 |
+| 使用 lilEditorToolbox 图标替换 VRChat 组件图标 | 使用 lilEditorToolbox 附带的 CC0 图标替换检视器中的组件图标。需要安装 lilEditorToolbox。未安装 lilEditorToolbox 时此开关会隐藏。 |
 
-重置按钮会把所有五个开关恢复默认。
+重置按钮会恢复全部五个开关，并清空下方的组件图标列表。
+
+## 组件图标
+
+**组件图标** 可以为每种组件类型替换 Unity 显示的图标。**图标替换** 列表中的每一行把完整类型名（例如 `UnityEngine.Camera`）与项目中的 `Texture2D` 配对；类型字段和贴图字段的提示会说明应有的格式。派生组件会继承映射，除非它有自己的行。
+
+- 这里的条目会覆盖 lilEditorToolbox 的内置 VRChat 图标。列表本身无需 lilEditorToolbox 即可使用，只有**常规**中的 VRChat 图标预设开关需要它。
+- 映射按图标的资源 GUID 存储在 `EditorPrefs` 中，因此在项目内移动贴图后映射仍然有效。
+- 列表底部用于添加和移除条目（可一次移除所有选中的行），它的重置按钮会清空列表。右键单击某一行可以复制类型名或移除该条目。
+- **常规**中的重置按钮也会清空此列表。
 
 ## 删除保护
 

@@ -16,6 +16,7 @@ YKYToolkit** and the component context menu. [Features](./Features.md) lists all
 | [Folder Icons](./Folder-Icons.md)               | Assigns per-folder icons stored inside the folder as `FolderIcon.asset` and texture.     |
 | [Texture Containers](./Texture-Containers.md)   | Generates `Texture2D` assets from composited layers or packed mask channels.             |
 | [Animator Parameter Curves](./Animator-Parameter-Curves.md) | Edits root Animator parameter curves, keys and values directly.              |
+| [Event Leak Detector](./Event-Leak-Detector.md) | Finds missing, stale, mismatched and duplicate UnityEvent persistent listeners. |
 | Delete History                                  | Lists deleted and recreated assets for the session.                                     |
 | Unity Resource Monitor                          | Live memory and CPU counters for the editor process.                                     |
 | [Tools](./Tools.md)                             | Cache cleanup, asset backup, GUID copy, constraint conversion and component copy/paste. |
@@ -33,4 +34,5 @@ The window text is translated; the language picker is the first card of the [Pre
 | `io.github.ykysnk.localization` | The editor strings; the windows are translated.       |
 
 Both are VPM dependencies and are resolved automatically. `jp.lilxyzw.editortoolbox` is optional: when it is present,
-the toolkit uses its package importer for `.unitypackage` files.
+the toolkit uses its package importer for `.unitypackage` files and can replace Inspector component icons with the
+CC0 VRChat icons it ships. The [Component Icons](./Preferences.md) mapping list works without it.

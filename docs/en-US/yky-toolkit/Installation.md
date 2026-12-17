@@ -13,6 +13,7 @@ The windows appear under **Tools &gt; YKYToolkit**:
 - Unity Resource Monitor
 - Transform Expression Help
 - Animator Parameter Curves
+- Event Leak Detector
 - Folder Icon
 - Preferences
 - Clear Shader Cache, Force Clear Temp Files, Clear Empty Folder, Allow Async Compilation
@@ -22,5 +23,6 @@ Context actions are added to **GameObject &gt; YKYToolkit**, **Assets &gt; YKYTo
 
 ## Optional: lilEditorToolbox
 
-When `jp.lilxyzw.editortoolbox` is installed, the toolkit imports `.unitypackage` files through it. Without it the
-toolkit falls back to Unity's own importer; nothing else changes.
+When `jp.lilxyzw.editortoolbox` is installed, the toolkit imports `.unitypackage` files through it and the General
+preferences toggle can replace Inspector component icons with its CC0 VRChat icons. Without it the toolkit falls back
+to Unity's own importer, that toggle is hidden, and the Component Icons mapping list still works.

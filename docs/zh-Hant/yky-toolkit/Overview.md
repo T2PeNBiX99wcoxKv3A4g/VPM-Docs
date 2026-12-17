@@ -14,6 +14,7 @@ YKY Toolkit 是一組編輯器視窗與右鍵選單動作，用於日常 Unity �
 | [資料夾圖示](./Folder-Icons.md)              | 指派儲存在資料夾內為 `FolderIcon.asset` 與貼圖的個別資料夾圖示。 |
 | [貼圖容器](./Texture-Containers.md)          | 從合成的圖層或打包的遮罩色版產生 `Texture2D` 資產。            |
 | [Animator 參數曲線](./Animator-Parameter-Curves.md) | 直接編輯根 Animator 參數曲線、關鍵影格與值。           |
+| [事件洩漏偵測器](./Event-Leak-Detector.md) | 找出遺失、失效、不符與重複的 UnityEvent 持久監聽器。           |
 | 刪除歷史                                     | 列出本次工作階段中被刪除與重新建立的資產。                    |
 | Unity 資源監視器                             | 編輯器程序的即時記憶體與 CPU 計數。                           |
 | [工具](./Tools.md)                           | 快取清理、資產備份、GUID 複製、約束轉換與組件複製／貼上。     |
@@ -31,4 +32,5 @@ YKY Toolkit 是一組編輯器視窗與右鍵選單動作，用於日常 Unity �
 | `io.github.ykysnk.localization` | 編輯器字串；這些視窗都有翻譯。              |
 
 兩者都是 VPM 相依套件並會自動解析。`jp.lilxyzw.editortoolbox` 是選用的：安裝之後，工具組會用它的套件匯入器處理
-`.unitypackage` 檔案。
+`.unitypackage` 檔案，並可用其隨附的 CC0 VRChat 圖示取代 Inspector 元件圖示。[元件圖示](./Preferences.md)
+的對應清單無需它即可使用。

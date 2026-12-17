@@ -14,6 +14,7 @@ YKY Toolkit 是一组面向日常 Unity 工作的编辑器窗口与右键菜单�
 | [文件夹图标](./Folder-Icons.md)              | 为每个文件夹指定存储在文件夹内的 `FolderIcon.asset` 与贴图图标。           |
 | [贴图容器](./Texture-Containers.md)          | 从合成图层或打包的遮罩通道生成 `Texture2D` 资源。                          |
 | [Animator 参数曲线](./Animator-Parameter-Curves.md) | 直接编辑根 Animator 参数曲线、关键帧和数值。                        |
+| [事件泄漏检测器](./Event-Leak-Detector.md) | 查找缺失、失效、不匹配和重复的 UnityEvent 持久监听器。             |
 | 删除历史                                     | 列出本次会话中被删除以及被重新创建的资源。                                 |
 | Unity 资源监视器                             | 编辑器进程的实时内存与 CPU 计数。                                          |
 | [工具](./Tools.md)                           | 缓存清理、资源备份、GUID 复制、约束转换以及组件复制/粘贴。                 |
@@ -30,5 +31,6 @@ YKY Toolkit 是一组面向日常 Unity 工作的编辑器窗口与右键菜单�
 | `io.github.ykysnk.utils`        | 检视器基类、GUI 辅助工具和 UPM 客户端。 |
 | `io.github.ykysnk.localization` | 编辑器文案；各窗口均已翻译。            |
 
-两者都是 VPM 依赖，会被自动解析。`jp.lilxyzw.editortoolbox` 是可选的：安装后，工具包会使用它的包导入器来处理 `.unitypackage`
-文件。
+两者都是 VPM 依赖，会被自动解析。`jp.lilxyzw.editortoolbox` 是可选的：安装后，工具包会使用它的包导入器来处理
+`.unitypackage` 文件，并可用其附带的 CC0 VRChat 图标替换 Inspector 组件图标。[组件图标](./Preferences.md)
+映射列表无需它即可使用。

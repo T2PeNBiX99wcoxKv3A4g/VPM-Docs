@@ -52,6 +52,10 @@
 Discord SDK 的相关操作（**Initialize / Restart / Shutdown**）控制可选的编辑器 Rich Presence：编辑器状态会显示当前项目与场景。SDK
 仅在编辑器中提供，永远不会进入构建；[首选项](./Preferences.md) 中的 **启用 Discord Rich Presence** 可以完全关闭该连接。
 
+## 事件泄漏检测器
+
+**Tools &gt; YKYToolkit &gt; Event Leak Detector** 会扫描已打开场景、选中资源和项目预制体中序列化的 `UnityEvent` 持久调用，查找目标缺失、方法缺失、签名不匹配、重复监听器和无法解析的目标类型。参见 [事件泄漏检测器](./Event-Leak-Detector.md)。
+
 ## 资源工具
 
 - [**文件夹图标**](./Folder-Icons.md)：为文件夹指定自定义的 Project 窗口图标，存储在文件夹内的 `FolderIcon.asset` 与 `FolderIcon.<ext>` 中；支持导入外部图片，并可在其自定义检视器中编辑图标。

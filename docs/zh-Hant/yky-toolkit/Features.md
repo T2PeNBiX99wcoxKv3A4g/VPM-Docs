@@ -19,6 +19,8 @@
   色版產生 `Texture2D`，並具備進階貼圖選項與各平台覆寫。
 - [**Animator 參數曲線**](./Animator-Parameter-Curves.md) — 編輯根 Animator 參數曲線、在影格加入關鍵影格，並直接
   變更關鍵影格的值即時重新整理。
+- [**事件洩漏偵測器**](./Event-Leak-Detector.md) — 檢查已開啟場景、選取資產與預製體中序列化的 UnityEvent 持久
+  監聽器，找出目標遺失、方法遺失、簽章不符、重複與無法解析的目標類型。
 - [**偏好設定**](./Preferences.md) — 語言、主題色、一般開關、刪除保護，以及兩份歷史的上限。
 
 ## Tools 選單

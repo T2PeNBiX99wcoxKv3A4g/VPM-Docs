@@ -21,6 +21,9 @@ Everything the toolkit adds, grouped by where it appears. The linked pages docum
   `Texture2D` from layers or packed mask channels, with advanced texture options and per-platform overrides.
 - [**Animator Parameter Curves**](./Animator-Parameter-Curves.md) — edits root Animator parameter curves, adds keys at
   frames and changes key values inline with live refresh.
+- [**Event Leak Detector**](./Event-Leak-Detector.md) — audits serialized UnityEvent persistent listeners in open
+  scenes, selected assets and prefabs for missing targets, missing methods, signature mismatches, duplicates and
+  unresolved target types.
 - [**Preferences**](./Preferences.md) — language, accent colour, the general toggles, delete protection and the
   limits of both histories.
 

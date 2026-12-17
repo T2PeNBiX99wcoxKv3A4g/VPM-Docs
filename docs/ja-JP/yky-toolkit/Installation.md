@@ -13,6 +13,7 @@
 - Unity Resource Monitor
 - Transform Expression Help
 - Animator Parameter Curves
+- Event Leak Detector
 - Folder Icon
 - Preferences
 - Clear Shader Cache、Force Clear Temp Files、Clear Empty Folder、Allow Async Compilation
@@ -22,5 +23,4 @@
 
 ## 任意: lilEditorToolbox
 
-`jp.lilxyzw.editortoolbox` がインストールされている場合、ツールキットは `.unitypackage` ファイルをそれ経由でインポートします。ない場合は
-Unity 標準のインポーターにフォールバックし、それ以外は変わりません。
+`jp.lilxyzw.editortoolbox` がインストールされている場合、ツールキットは `.unitypackage` ファイルをそれ経由でインポートし、環境設定の一般トグルで Inspector のコンポーネントアイコンを同梱の CC0 VRChat アイコンに置き換えられます。ない場合は Unity 標準のインポーターにフォールバックし、そのトグルは表示されませんが、コンポーネントアイコンのマッピングリストは引き続き動作します。

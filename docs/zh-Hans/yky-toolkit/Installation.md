@@ -13,6 +13,7 @@
 - Unity Resource Monitor
 - Transform Expression Help
 - Animator Parameter Curves
+- Event Leak Detector
 - Folder Icon
 - Preferences
 - Clear Shader Cache、Force Clear Temp Files、Clear Empty Folder、Allow Async Compilation
@@ -22,4 +23,4 @@
 
 ## 可选：lilEditorToolbox
 
-安装 `jp.lilxyzw.editortoolbox` 后，工具包会通过它导入 `.unitypackage` 文件。未安装时，工具包会回退到 Unity 自带的导入器，其他行为不变。
+安装 `jp.lilxyzw.editortoolbox` 后，工具包会通过它导入 `.unitypackage` 文件，首选项中的常规开关可用其附带的 CC0 VRChat 图标替换 Inspector 组件图标。未安装时，工具包会回退到 Unity 自带的导入器，该开关会隐藏，但组件图标映射列表仍可使用。

@@ -139,6 +139,7 @@ export const site = {
                         "Folder-Icons",
                         "Texture-Containers",
                         "Animator-Parameter-Curves",
+                        "Event-Leak-Detector",
                         "Tools",
                         "Preferences",
                     ],

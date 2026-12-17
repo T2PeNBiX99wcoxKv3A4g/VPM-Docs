@@ -28,9 +28,23 @@ The reset button in the section header restores the shipped accent colour.
 | Warning Window for Delete Selected | Shows the confirmation dialog before **Delete Selected** removes assets.                    |
 | Enable Discord Rich Presence       | Shows the project and the current scene in the Discord status. On by default.               |
 | Enhanced Transform Inspector       | Replaces Unity's Transform inspector with the enhanced one. See [Transform Inspector](./Transform-Inspector.md). |
-| Show VRChat Component Icons in the Inspector | Shows VRChat component icons in the Inspector.                                   |
+| Replace VRChat component icons with lilEditorToolbox icons | Replaces Inspector component icons using the CC0 icons shipped with lilEditorToolbox. Requires lilEditorToolbox. Hidden when lilEditorToolbox is not installed. |
 
-The reset button restores all five toggles.
+The reset button restores all five toggles and clears the Component Icons list below.
+
+## Component Icons
+
+**Component Icons** replaces the icon Unity shows for a component type. Each row in **Icon replacements** pairs a full type
+name (for example `UnityEngine.Camera`) with a project `Texture2D`; the tooltips on the type and texture fields explain
+the expected format. Derived components inherit a mapping unless they have their own row.
+
+- Entries here override the built-in VRChat icons from lilEditorToolbox. The list itself works without lilEditorToolbox;
+  only the VRChat icon preset toggle in **General** requires it.
+- Mappings are stored in `EditorPrefs` by the icon's asset GUID, so moving the texture within the project keeps the
+  mapping working.
+- The list footer adds and removes entries (removing all selected rows at once) and its reset button clears the list.
+  Right-click a row to copy the type name or remove that entry.
+- The reset button in **General** also clears this list.
 
 ## Delete protection
 
