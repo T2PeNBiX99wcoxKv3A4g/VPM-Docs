@@ -31,6 +31,6 @@ YKY Toolkit 是一組編輯器視窗與右鍵選單動作，用於日常 Unity �
 | `io.github.ykysnk.utils`        | 檢視器基底類別、GUI 輔助工具與 UPM 用戶端。 |
 | `io.github.ykysnk.localization` | 編輯器字串；這些視窗都有翻譯。              |
 
-兩者都是 VPM 相依套件並會自動解析。`jp.lilxyzw.editortoolbox` 是選用的：安裝之後，工具組會用它的套件匯入器處理
-`.unitypackage` 檔案，並可用其隨附的 CC0 VRChat 圖示取代 Inspector 元件圖示。[元件圖示](./Preferences.md)
-的對應清單無需它即可使用。
+兩者都是 VPM 相依套件並會自動解析。`jp.lilxyzw.editortoolbox` 僅在 `.unitypackage` 匯入時為選用：安裝之後，工具組
+會用它的套件匯入器處理 `.unitypackage` 檔案，否則退回 Unity 自己的匯入器。CC0 VRChat 元件圖示（由 lilxyzw 提供）
+已隨工具組內建，因此圖示取代與[元件圖示](./Preferences.md)對應無需它即可使用。

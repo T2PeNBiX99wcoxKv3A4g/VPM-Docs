@@ -32,7 +32,7 @@ YKY Toolkit は、日常の Unity 作業のためのエディタウィンドウ�
 | `io.github.ykysnk.utils` | インスペクターの基底クラス、GUI ヘルパー、UPM クライアント。 |
 | `io.github.ykysnk.localization` | エディタの文字列。ウィンドウは翻訳されています。 |
 
-どちらも VPM 依存で、自動的に解決されます。`jp.lilxyzw.editortoolbox` は任意です。入っている場合、ツールキットは
-`.unitypackage` ファイルのインポートにそのパッケージインポーターを使い、同梱の CC0 VRChat アイコンで Inspector の
-コンポーネントアイコンを置き換えられます。[コンポーネントアイコン](./Preferences.md) のマッピングリストは
-lilEditorToolbox なしでも動作します。
+どちらも VPM 依存で、自動的に解決されます。`jp.lilxyzw.editortoolbox` は `.unitypackage` のインポートにのみ任意です。
+入っている場合は `.unitypackage` ファイルのインポートにそのパッケージインポーターを使い、ない場合は Unity 標準の
+インポーターにフォールバックします。CC0 VRChat コンポーネントアイコン（lilxyzw 提供）はツールキットに同梱されている
+ため、アイコンの置き換えと [コンポーネントアイコン](./Preferences.md) のマッピングはなしでも動作します。

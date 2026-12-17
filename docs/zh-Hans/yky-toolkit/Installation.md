@@ -23,4 +23,4 @@
 
 ## 可选：lilEditorToolbox
 
-安装 `jp.lilxyzw.editortoolbox` 后，工具包会通过它导入 `.unitypackage` 文件，首选项中的常规开关可用其附带的 CC0 VRChat 图标替换 Inspector 组件图标。未安装时，工具包会回退到 Unity 自带的导入器，该开关会隐藏，但组件图标映射列表仍可使用。
+`jp.lilxyzw.editortoolbox` 仅在导入 `.unitypackage` 文件时为可选项：安装后，工具包会通过它导入 `.unitypackage` 文件，否则回退到 Unity 自带的导入器。VRChat 组件图标和[组件图标](./Preferences.md)映射无需它即可使用。

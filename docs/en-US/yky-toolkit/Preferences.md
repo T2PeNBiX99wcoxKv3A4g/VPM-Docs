@@ -28,7 +28,7 @@ The reset button in the section header restores the shipped accent colour.
 | Warning Window for Delete Selected | Shows the confirmation dialog before **Delete Selected** removes assets.                    |
 | Enable Discord Rich Presence       | Shows the project and the current scene in the Discord status. On by default.               |
 | Enhanced Transform Inspector       | Replaces Unity's Transform inspector with the enhanced one. See [Transform Inspector](./Transform-Inspector.md). |
-| Replace VRChat component icons with lilEditorToolbox icons | Replaces Inspector component icons using the CC0 icons shipped with lilEditorToolbox. Requires lilEditorToolbox. Hidden when lilEditorToolbox is not installed. |
+| Replace VRChat component icons | Replaces Inspector component icons using bundled CC0 VRChat icons provided by lilxyzw (from lilEditorToolbox). On by default. When enabled, also disables lilEditorToolbox's duplicate icon patch if that package is installed. |
 
 The reset button restores all five toggles and clears the Component Icons list below.
 
@@ -38,8 +38,8 @@ The reset button restores all five toggles and clears the Component Icons list b
 name (for example `UnityEngine.Camera`) with a project `Texture2D`; the tooltips on the type and texture fields explain
 the expected format. Derived components inherit a mapping unless they have their own row.
 
-- Entries here override the built-in VRChat icons from lilEditorToolbox. The list itself works without lilEditorToolbox;
-  only the VRChat icon preset toggle in **General** requires it.
+- Entries here override the bundled VRChat component icons (CC0 icons provided by lilxyzw). The whole feature, including
+  this list and the toggle in **General**, works without lilEditorToolbox installed.
 - Mappings are stored in `EditorPrefs` by the icon's asset GUID, so moving the texture within the project keeps the
   mapping working.
 - The list footer adds and removes entries (removing all selected rows at once) and its reset button clears the list.

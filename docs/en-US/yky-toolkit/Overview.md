@@ -33,6 +33,7 @@ The window text is translated; the language picker is the first card of the [Pre
 | `io.github.ykysnk.utils`        | Inspector base class, GUI helpers and the UPM client. |
 | `io.github.ykysnk.localization` | The editor strings; the windows are translated.       |
 
-Both are VPM dependencies and are resolved automatically. `jp.lilxyzw.editortoolbox` is optional: when it is present,
-the toolkit uses its package importer for `.unitypackage` files and can replace Inspector component icons with the
-CC0 VRChat icons it ships. The [Component Icons](./Preferences.md) mapping list works without it.
+Both are VPM dependencies and are resolved automatically. `jp.lilxyzw.editortoolbox` is optional only for `.unitypackage`
+importing: when present, the toolkit uses its package importer for `.unitypackage` files, otherwise it falls back to
+Unity's own importer. The CC0 VRChat component icons provided by lilxyzw are bundled with the toolkit, so icon replacement
+and the [Component Icons](./Preferences.md) mapping work without it.

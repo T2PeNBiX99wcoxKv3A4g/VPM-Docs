@@ -23,4 +23,4 @@
 
 ## 選用：lilEditorToolbox
 
-安裝 `jp.lilxyzw.editortoolbox` 之後，工具組會透過它匯入 `.unitypackage` 檔案，偏好設定的一般開關可用其隨附的 CC0 VRChat 圖示取代 Inspector 元件圖示。沒有它時，工具組會退回 Unity 自己的匯入器，該開關會隱藏，但元件圖示對應清單仍可使用。
+`jp.lilxyzw.editortoolbox` 僅在匯入 `.unitypackage` 檔案時為選用：安裝後，工具組會透過它匯入 `.unitypackage` 檔案，否則退回 Unity 自己的匯入器。VRChat 元件圖示與[元件圖示](./Preferences.md)對應無需它即可使用。

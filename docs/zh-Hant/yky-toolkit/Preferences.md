@@ -26,7 +26,7 @@
 | 刪除選取項目時的警告視窗         | 在 **Delete Selected** 移除資產之前顯示確認對話框。                         |
 | 啟用 Discord Rich Presence       | 在 Discord 狀態中顯示專案與目前的場景。預設為開啟。                         |
 | 強化版 Transform 檢視器            | 以強化版取代 Unity 的 Transform 檢視器。參見 [Transform 檢視器](./Transform-Inspector.md)。 |
-| 使用 lilEditorToolbox 圖示取代 VRChat 元件圖示 | 使用 lilEditorToolbox 隨附的 CC0 圖示取代檢視器中的元件圖示。需要安裝 lilEditorToolbox。未安裝 lilEditorToolbox 時此開關會隱藏。 |
+| 取代 VRChat 元件圖示 | 使用 lilxyzw 提供的內建 CC0 VRChat 圖示（來自 lilEditorToolbox）取代檢視器中的元件圖示。預設為開啟。啟用時，若已安裝 lilEditorToolbox，也會停用其重複的圖示修補。 |
 
 重設按鈕會還原全部五個開關，並清空下方的元件圖示清單。
 
@@ -34,7 +34,7 @@
 
 **元件圖示** 可以為每種元件類型取代 Unity 顯示的圖示。**圖示取代** 清單中的每一列會將完整類型名稱（例如 `UnityEngine.Camera`）與專案中的 `Texture2D` 配對；類型欄位與貼圖欄位的工具提示會說明應有的格式。衍生元件會繼承對應，除非它有自己的列。
 
-- 此處的項目會覆寫 lilEditorToolbox 的內建 VRChat 圖示。清單本身無需 lilEditorToolbox 即可使用，只有**一般**中的 VRChat 圖示預設開關需要它。
+- 此處的項目會覆寫內建的 VRChat 元件圖示（由 lilxyzw 提供的 CC0 圖示）。整個功能（包括這份清單與**一般**中的開關）無需安裝 lilEditorToolbox 即可使用。
 - 對應會以圖示的資產 GUID 儲存在 `EditorPrefs` 中，因此在專案內移動貼圖後對應仍然有效。
 - 清單底部的頁尾可加入與移除項目（可一次移除所有選取的列），它的重設按鈕會清空清單。在某一列上按右鍵可以複製類型名稱或移除該項目。
 - **一般**中的重設按鈕也會清空這份清單。

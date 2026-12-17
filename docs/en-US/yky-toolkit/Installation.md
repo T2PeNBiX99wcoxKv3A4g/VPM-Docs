@@ -23,6 +23,6 @@ Context actions are added to **GameObject &gt; YKYToolkit**, **Assets &gt; YKYTo
 
 ## Optional: lilEditorToolbox
 
-When `jp.lilxyzw.editortoolbox` is installed, the toolkit imports `.unitypackage` files through it and the General
-preferences toggle can replace Inspector component icons with its CC0 VRChat icons. Without it the toolkit falls back
-to Unity's own importer, that toggle is hidden, and the Component Icons mapping list still works.
+`jp.lilxyzw.editortoolbox` is optional only for `.unitypackage` importing: when it is installed, the toolkit imports
+`.unitypackage` files through it; otherwise it falls back to Unity's own importer. The VRChat component icons and the
+[Component Icons](./Preferences.md) mapping work without it.

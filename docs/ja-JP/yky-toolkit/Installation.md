@@ -23,4 +23,4 @@
 
 ## 任意: lilEditorToolbox
 
-`jp.lilxyzw.editortoolbox` がインストールされている場合、ツールキットは `.unitypackage` ファイルをそれ経由でインポートし、環境設定の一般トグルで Inspector のコンポーネントアイコンを同梱の CC0 VRChat アイコンに置き換えられます。ない場合は Unity 標準のインポーターにフォールバックし、そのトグルは表示されませんが、コンポーネントアイコンのマッピングリストは引き続き動作します。
+`jp.lilxyzw.editortoolbox` は `.unitypackage` ファイルのインポートにのみ任意で必要です。インストールされている場合はそれを経由して `.unitypackage` ファイルをインポートし、ない場合は Unity 標準のインポーターにフォールバックします。VRChat コンポーネントアイコンと [コンポーネントアイコン](./Preferences.md) のマッピングはなしでも動作します。
