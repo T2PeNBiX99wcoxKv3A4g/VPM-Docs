@@ -97,9 +97,11 @@ The **Thumbnail** section shows the current preview and asset path (or **No thum
   live in the scene outside the avatar, in the avatar's scene or another loaded scene. A camera inside the avatar is
   included in the uploaded avatar; the Inspector shows a warning when the assigned camera is inside the avatar.
 - **Capture Whitelist** — a list of scene GameObjects that stay visible during capture in addition to the current
-  avatar. Pick any scene GameObject with the object field and press **Add**, or remove it with **Remove**. Use it for
+  avatar. Pick any scene GameObject with the object field and press **Add**, or remove it with **Remove**. Existing
+  entries are read-only input fields; clicking one selects and pings that GameObject in the Scene. Use it for
   background objects or props that should remain in the thumbnail; whitelisted objects keep their full hierarchy
-  visible. Prefab assets are rejected; select scene objects only.
+  visible. Prefab assets are rejected; select scene objects only. When the component is added, **Directional Light**
+  objects in the same scene are added to the whitelist automatically so scene lighting is not hidden during capture.
 - **Create Scene Capture Camera** — creates or reuses a scene-root object named `Avatar Upload Thumbnail Camera`
   with a Camera component in the avatar's scene, outside the avatar (never as a child of the avatar), assigns it and
   positions it from the `VRCAvatarDescriptor` portrait camera offsets when available (otherwise position
