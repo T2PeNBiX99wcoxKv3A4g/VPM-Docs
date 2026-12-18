@@ -242,10 +242,11 @@ Immediately** is disabled once an immediate abort has been requested.
 
 A separate floating abort window opens automatically after an upload starts and closes automatically when the batch
 finishes, is aborted or cancelled, or fails. It shows the same **Abort After Current** and **Abort Immediately**
-buttons and the current upload status, stays on top of the Unity Editor, and on Windows runs as a native always-on-top
-window on its own thread so the buttons stay visible and clickable even while Unity is blocked by the SDK asset bundle
-build. Abort requests made there are applied at the next safe checkpoint and survive the domain reload caused by a
-platform switch. The Avatar Batch Uploader window itself is unchanged.
+buttons and the current upload status and stays on top of the Unity Editor. On Windows and Linux it runs as a native
+always-on-top window (Win32 / X11) on its own thread; on macOS it uses a native system dialog hosted by `osascript` in
+a separate process. In each case the controls keep working even while Unity is blocked by the SDK asset bundle build.
+Abort requests made there are applied at the next safe checkpoint and survive the domain reload caused by a platform
+switch. The Avatar Batch Uploader window itself is unchanged.
 
 The **Results** list below shows one row per avatar and platform with a **Success**, **Failed**, **Skipped** or
 **Cancelled** badge; its detail shows the Blueprint ID and/or message. It also has a summary count and **Copy Log**,
