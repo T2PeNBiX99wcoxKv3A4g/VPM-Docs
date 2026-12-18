@@ -173,11 +173,11 @@ the upload preparation reports a sign-in error.
   scenes again with memory cleanup and GC. Deleting is disabled while an upload is running.
 - Each list row shows the thumbnail (or a placeholder), avatar name, **Scene** badge, scene asset path, hierarchy path
   and `#` project tags.
-- Selecting a row fills the detail card with the thumbnail, name, scene and location, project tags, **Ping** and
-  **Remove from List**. Double-clicking a row also runs **Ping**.
-- **Ping** reveals the scene asset in the Project window. **Remove from List** only removes the registry entry;
-  the avatar is not deleted. The entry is registered again when the component is edited or its scene is saved, or
-  when its scene is open and **Refresh** runs.
+- Selecting a row fills the detail card with the thumbnail, name, scene and location, project tags and **Ping**.
+  Double-clicking a row also runs **Ping**.
+- **Ping** reveals the scene asset in the Project window. The list is derived from scene GameObjects with
+  `AvatarUploadSettings`; entries appear and disappear automatically as components are added or removed and the scene
+  is saved, with no manual remove-from-list action.
 
 ### Upload targets and options
 
