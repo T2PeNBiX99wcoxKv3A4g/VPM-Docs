@@ -43,7 +43,7 @@ what get indexed and uploaded, not the base prefab asset.
 |-------|-------------|
 | Avatar Name | Uploaded avatar name. When empty, the GameObject name is used and the Inspector shows a hint. Adding the component fills it with the GameObject name. |
 | Visibility | **Private** (default) or **Public**; sent as the VRChat release status `private` or `public`. |
-| Upload Platforms | **Windows** (enabled by default), **Android** and **iOS** (off by default). When a batch upload includes a platform that is disabled here, this avatar's job for that platform is skipped instead of uploaded. This lets split avatars that share a Blueprint ID only upload to the platforms they support. |
+| Upload Platforms | **Windows** (enabled by default), **Android** and **iOS** (off by default). Before a batch upload starts, unsupported avatar × platform combinations are excluded from the queue: an avatar that supports none of the selected platforms is excluded, and a selected platform that no avatar supports is removed. This lets split avatars that share a Blueprint ID only upload to the platforms they support. |
 | Primary Style / Secondary Style | VRChat avatar styles fetched from the VRChat API. **Refresh Styles** reloads the list; **Not Specified** leaves the style empty. A Secondary Style can only be selected after a Primary Style, and clearing the Primary Style clears the Secondary Style. Saved IDs that are not in the fetched list appear as **(Unknown) ID**. |
 | Description | Avatar description sent to VRChat. |
 
@@ -230,7 +230,7 @@ row, to the selected platforms. While the batch is running, the button is disabl
 abort buttons in the progress area control the running upload.
 
 The progress section shows the progress bar, current message, current avatar and platform, and completed/total
-counts (avatars × platforms). During an active upload, two UI Toolkit buttons appear in the progress area:
+counts (supported avatar × platform jobs). During an active upload, two UI Toolkit buttons appear in the progress area:
 
 - **Abort After Current** — finishes the current avatar including its build and upload, then stops the batch and
   marks the remaining jobs as skipped.
@@ -250,7 +250,7 @@ a separate process. In each case the controls keep working even while Unity is b
 Abort requests made there are applied at the next safe checkpoint and survive the domain reload caused by a platform
 switch. The Avatar Batch Uploader window itself is unchanged.
 
-The **Results** list below shows one row per avatar and platform with a **Success**, **Failed**, **Skipped** or
+The **Results** list below shows one row per supported avatar and platform job with a **Success**, **Failed**, **Skipped** or
 **Cancelled** badge; its detail shows the Blueprint ID and/or message. It also has a summary count and **Copy Log**,
 which copies a timestamped log to the clipboard. Deferred retries update the existing row in place instead of adding
 another row. Related controls are disabled while an upload is running.
@@ -270,8 +270,9 @@ another row. Related controls are disabled while an upload is running.
 
 ## Upload flow
 
-When the upload starts, dirty loaded scenes (including the current scene) are saved first and the scene that was
-active at that moment is remembered. After all avatars finish, or when the batch is aborted, cancelled or fails, the
+When the upload starts, every avatar's platform support is checked first and avatars or platforms without any supported
+jobs are excluded from the queue. Then dirty loaded scenes (including the current scene) are saved and the scene that
+was active at that moment is remembered. After all avatars finish, or when the batch is aborted, cancelled or fails, the
 editor returns to that recorded scene as the active scene.
 
 1. **VRChat SDK preparation**: fails in Play Mode. It loads the VRChat remote config and cached credentials, fetches
@@ -285,9 +286,7 @@ editor returns to that recorded scene as the active scene.
    for resume with a dialog as described above. If a platform has no build support at runtime, its avatars are
    recorded as skipped.
 3. **Scene object handling**:
-   - Before preparing a platform, each avatar's **Upload Platforms** switches are checked. An avatar with that
-     platform disabled is recorded as **Skipped** with a message and is not built or uploaded. If no remaining avatar
-     supports a selected platform, that platform is skipped without switching the Unity build target.
+   - Each avatar's **Upload Platforms** switches are resolved once before the upload starts. Avatars that support none of the selected platforms and selected platforms that no avatar supports are excluded from the queue entirely; they are not built, uploaded, or recorded as **Skipped**. This check happens before scenes are saved, the SDK is prepared, or the build target is switched. If no jobs remain, the upload fails immediately with a message.
    - Only GameObjects placed in scenes are uploaded; the scene object is used in place, with no prefab clone and no
      temporary upload scene. Dirty open scenes are saved before opening or modifying scenes.
    - If the target object's scene is not loaded, the service saves dirty loaded scenes first, opens only that target
