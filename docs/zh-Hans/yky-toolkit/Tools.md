@@ -66,7 +66,7 @@ Discord SDK 的相关操作（**Initialize / Restart / Shutdown**）控制可选
 
 ## 虚拟形象批量上传器
 
-**Tools &gt; YKYToolkit &gt; Avatar Batch Uploader** 跨场景与预制体列出带有 Avatar Upload Settings 组件的虚拟形象，按项目标签和搜索筛选，并批量上传到 Windows、Android 和 iOS，显示进度、结果以及可复制的日志。参见 [虚拟形象批量上传器](./Avatar-Batch-Uploader.md)。
+**Tools &gt; YKYToolkit &gt; Avatar Batch Uploader** 列出放置在场景中且带有 Avatar Upload Settings 组件的虚拟形象，按项目标签和搜索筛选，并批量上传到 Windows、Android 和 iOS，显示进度、结果以及可复制的日志。参见 [虚拟形象批量上传器](./Avatar-Batch-Uploader.md)。
 
 ## 资源工具
 

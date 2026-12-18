@@ -18,7 +18,7 @@ YKY Toolkit は、日常の Unity 作業のためのエディタウィンドウ�
 | [イベントリーク検出](./Event-Leak-Detector.md) | 欠落・古い・不一致・重複した UnityEvent パーシスタントリスナーを見つけます。 |
 | [パフォーマンス診断](./Performance-Diagnostics.md) | エディタのリアルタイム指標、メインスレッド停止の監視、シーンとプロジェクトアセットのスキャン。 |
 | [スクリプトブラウザー](./Script-Browser.md) | Assets と Packages の C# スクリプトを閲覧・検索します。 |
-| [アバター一括アップローダー](./Avatar-Batch-Uploader.md) | アバターのアップロード用メタデータを保存し、シーンとプレハブをまたいで一覧化して Windows、Android、iOS 向けに一括アップロードします。 |
+| [アバター一括アップローダー](./Avatar-Batch-Uploader.md) | アバターのアップロード用メタデータを保存し、シーンに配置されたアバターを一覧化して Windows、Android、iOS 向けに一括アップロードします。 |
 | Delete History | セッション中に削除・再作成されたアセットを一覧します。 |
 | Unity Resource Monitor | エディタプロセスのメモリと CPU をリアルタイム表示します。 |
 | [ツール](./Tools.md) | キャッシュの掃除、アセットのバックアップ、GUID のコピー、コンストレイントの変換、コンポーネントのコピー/貼り付け。 |

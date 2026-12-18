@@ -1,7 +1,10 @@
 # Avatar Batch Uploader
 
-**Avatar Batch Uploader** stores VRChat avatar upload metadata on each avatar root, indexes avatars across scenes
-and prefabs, and uploads them in batches for Windows, Android and iOS through the VRChat SDK.
+**Avatar Batch Uploader** stores VRChat avatar upload metadata on each avatar root placed in a scene, indexes the
+avatar GameObjects placed in scenes, and uploads them in batches for Windows, Android and iOS through the VRChat
+SDK. Only GameObjects placed in scenes are indexed and uploaded. It never scans or uploads prefab assets in
+`Assets/` as avatars and never uploads a prefab asset directly; a prefab alone is not an avatar entry. Instantiate
+the prefab in a scene and configure or override the component on that scene instance.
 
 Open **Tools &gt; YKYToolkit &gt; Avatar Batch Uploader**.
 
@@ -25,6 +28,11 @@ GameObject has no `VRCAvatarDescriptor`; some upload features require the descri
 The component is stored on the avatar and implements `IUtilsEditorOnly` (VRChat SDK `IEditorOnly`), so the VRChat SDK
 strips it during a build and it is not uploaded with the avatar. Because the metadata lives on the avatar itself,
 deleting the Blueprint ID from the `PipelineManager` does not lose these settings.
+
+A scene can contain multiple avatar GameObjects with their own `AvatarUploadSettings`; their names and settings may
+differ. Prefab instances placed in scenes are supported, including components inherited from the prefab and
+per-instance overrides such as avatar name, tags and thumbnail. The values and overrides on the scene instance are
+what get indexed and uploaded, not the base prefab asset.
 
 ### Basic metadata
 
@@ -61,14 +69,13 @@ The **Thumbnail** section shows the current preview and asset path (or **No thum
 - **Select Image...** — choose a PNG, JPG or JPEG file. The image is converted to PNG and copied to
   `Assets/YKYToolkit/AvatarUploader/Thumbnails/<avatar>_<id>.png`; the previous thumbnail in that folder is deleted.
 - **Capture In Scene** — renders the assigned **Capture Camera** to a 1200×900 PNG and saves it in the same folder.
-  It works in a scene and on prefab assets (the prefab is loaded into a temporary preview scene; the camera must be a
-  child of the prefab root).
+  It works on a scene avatar object.
 - **Clear** — unassigns the thumbnail and deletes the previous PNG if it is inside the Thumbnails folder.
 - **Capture Camera** — the camera used by **Capture In Scene**.
 - **Create Camera Under Avatar** — creates or reuses a child named `Avatar Upload Thumbnail Camera` with a Camera
   component, assigns it and positions it from the `VRCAvatarDescriptor` portrait camera offsets when available
-  (otherwise local position `(0, 1.3, 1.2)` and rotation `(0, 180, 0)`). On a persistent prefab asset, open the
-  prefab in Prefab Mode first.
+  (otherwise local position `(0, 1.3, 1.2)` and rotation `(0, 180, 0)`). On a prefab instance placed in a scene,
+  the camera and its assignment are stored as overrides on that scene instance.
 
 The capture options below the section are saved on the component:
 
@@ -83,18 +90,24 @@ VRChat avatar record has to be created. For an existing record, the image is upd
 
 ## Registry and project tags
 
-Settings are registered automatically when the component is enabled or edited. The project registry is created on
-demand at `Assets/YKYToolkit/AvatarUploader/AvatarUploadRegistry.asset` inside the project's `Assets` folder, so
-project tags and the avatar index stay with the project. It stores the project-wide tag list and one entry per avatar:
+Settings are registered automatically when the component is enabled or edited on a scene object. The project
+registry is created on demand at `Assets/YKYToolkit/AvatarUploader/AvatarUploadRegistry.asset` inside the project's
+`Assets` folder, so project tags and the avatar index stay with the project. It stores the project-wide tag list and
+one entry per scene avatar GameObject. Entries are scene-based:
 
-- Prefab assets are referenced by prefab path.
-- Scene objects are referenced by scene path and GlobalObjectId, with the hierarchy path as a fallback.
+- Each entry is referenced by scene asset path and object hierarchy path, plus a GlobalObjectId and unique uploader
+  ID.
 - The entry also caches the avatar name, project tags and thumbnail path, so the window can list and filter avatars
   without opening scenes.
+- There are no prefab-asset entries. Each prefab instance placed in a scene is registered as its own scene entry,
+  and each scene instance gets a unique uploader ID override in the scene as needed.
 
-The window's **Refresh** scans all prefabs and all saved scenes (`.unity`) under `Assets/`, updates entries and removes stale ones. Scenes that are not currently open are opened additively one at a time, scanned, and closed again without changes unless the component needed its missing uploader ID or normalized project tags saved.
-A project tag still assigned on a component is registered again on the next refresh, even after it was removed from
-the registry with **Remove Tag**. To remove a tag from one avatar, use **Remove** in its Inspector.
+The window's **Refresh** scans all saved `.unity` scenes under `Assets/`, including currently closed scenes, updates
+entries and removes stale ones. Closed scenes are opened additively one at a time, scanned, and closed again; changes
+are saved when needed, such as a newly assigned uploader ID override or normalized project tags. Components inherited
+from prefab instances are no longer skipped: each scene instance is registered separately and has its own entry. A
+project tag still assigned on a component is registered again on the next refresh, even after it was removed from the
+registry with **Remove Tag**. To remove a tag from one avatar, use **Remove** in its Inspector.
 
 If another asset already exists at the registry path, the registry cannot be saved; the toolkit logs an error and uses
 a temporary in-memory registry until that asset is moved or removed.
@@ -111,14 +124,14 @@ sign-in error.
 ### Filter and list
 
 - The **Tag** dropdown switches between **All Avatars (N)** and each project tag with its avatar count.
-- The search box matches avatar name, asset path, hierarchy path, registry ID and project tags, ignoring case.
+- The search box matches avatar name, scene asset path, hierarchy path, registry ID and project tags, ignoring case.
 - The tag text field with **Add Tag** and **Remove Tag** adds and removes project tags in the registry.
-- Each list row shows the thumbnail (or a placeholder), avatar name, **Prefab** or **Scene** badge, asset path (scene
-  objects also show their hierarchy path) and `#` project tags.
-- Selecting a row fills the detail card with the thumbnail, name, source and location, project tags, **Ping** and
+- Each list row shows the thumbnail (or a placeholder), avatar name, **Scene** badge, scene asset path, hierarchy path
+  and `#` project tags.
+- Selecting a row fills the detail card with the thumbnail, name, scene and location, project tags, **Ping** and
   **Remove from List**. Double-clicking a row also runs **Ping**.
-- **Ping** selects and reveals the asset in the Project window. **Remove from List** only removes the registry entry;
-  the asset is not deleted and **Refresh** finds it again while the component exists.
+- **Ping** reveals the scene asset in the Project window. **Remove from List** only removes the registry entry;
+  the avatar is not deleted and **Refresh** finds it again while the component exists.
 
 ### Upload targets and options
 
@@ -152,21 +165,22 @@ upload is running.
    build target differs, it is switched asynchronously. The batch state is saved in SessionState and resumes
    automatically after a domain reload caused by the switch; pending state older than 12 hours is discarded. If a
    platform has no build support at runtime, its avatars are recorded as skipped.
-3. **Scene and prefab handling**:
-   - Prefab assets: a clone is instantiated in a temporary additive scene saved as
-     `Assets/YKYToolkit/AvatarUploader/Temp/upload-<guid>.unity`. `AvatarUploadSettings` is removed from the clone
-     before building because the VRChat SDK rejects custom MonoBehaviours. The temporary scene and asset are cleaned
-     up after each avatar, and orphaned temporary scenes are cleaned up on start and resume.
-   - Scene objects: the source scene object is used in place. If its scene is not loaded, it is opened additively and
-     closed afterwards. Inactive hierarchy objects are temporarily activated and restored. `AvatarUploadSettings` is
-     left on the object because it implements `IEditorOnly` and is stripped by the SDK build. A missing
-     `PipelineManager` is added when needed.
+3. **Scene object handling**:
+   - Only GameObjects placed in scenes are uploaded; the scene object is used in place, with no prefab clone and no
+     temporary upload scene. Existing scene edits are saved before scene modifications or scene switching.
+   - If the target object's scene is not loaded, the service saves dirty loaded scenes first, opens the target scene
+     additively, and closes it afterwards. Inactive hierarchy objects are temporarily activated and restored, and the
+     temporary active states are restored before the scene is saved. `AvatarUploadSettings` is left on the object
+     because it implements `IEditorOnly` and is stripped by the SDK build. A missing `PipelineManager` is added when
+     needed.
+   - Unused assets and garbage collection are released on scene and platform switches to limit batch memory growth.
 4. **VRChat record creation and update**:
    - Empty Blueprint ID: creates a new VRChat avatar record from the component values (avatar name, description,
      content warnings and author tags, visibility). A thumbnail is required. The returned Blueprint ID is written
-     back to the source `PipelineManager` and the registry (the prefab is saved; the scene is marked dirty and saved
-     when it has a path). Deleting the Blueprint ID later does not lose the component settings; the next upload
-     creates a new record from them.
+     back to that scene object's `PipelineManager` (as a prefab-instance override when the object is a prefab
+     instance) and to the registry. The scene is saved after the temporary active states are restored and before a
+     scene opened by the service is closed. Deleting the Blueprint ID later does not lose the component settings;
+     the next upload creates a new record from them.
    - Existing Blueprint ID: fetches the current record. If it belongs to another VRChat user the upload fails with a
      message suggesting clearing the Blueprint ID in `PipelineManager` to upload it as a new avatar. If the record is
      not found (HTTP 404), a new record is created from the component values (a thumbnail is required) and the new ID
@@ -188,6 +202,8 @@ upload is running.
 - If the window or menu is missing, check that the VRChat Avatars SDK (`com.vrchat.avatars`) is installed. Without
   the SDK the runtime data types still exist, but the uploader UI and service are compiled out.
 - Uploading is not possible in Play Mode. Exit Play Mode first.
+- Prefab assets are not indexed or uploaded directly. Instantiate the prefab in a scene and configure or override
+  `AvatarUploadSettings` on that scene instance; the scene instance values are uploaded, not the base prefab asset.
 - A thumbnail is required to upload a new avatar. Check the error message and set one with **Select Image...** or
   **Capture In Scene**.
 - A Blueprint ID owned by another VRChat user fails. Clear the Blueprint ID in `PipelineManager` to create a new

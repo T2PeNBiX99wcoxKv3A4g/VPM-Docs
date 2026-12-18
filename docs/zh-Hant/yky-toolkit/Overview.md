@@ -17,7 +17,7 @@ YKY Toolkit 是一組編輯器視窗與右鍵選單動作，用於日常 Unity �
 | [事件洩漏偵測器](./Event-Leak-Detector.md) | 找出遺失、失效、不符與重複的 UnityEvent 持久監聽器。           |
 | [效能診斷](./Performance-Diagnostics.md)     | 編輯器即時指標、主執行緒停頓監視，以及場景與專案資產掃描。         |
 | [指令碼瀏覽器](./Script-Browser.md)          | 可瀏覽、可搜尋的 Assets 與 Packages C# 指令碼檢視。              |
-| [虛擬形象批次上傳器](./Avatar-Batch-Uploader.md) | 儲存虛擬形象上傳中繼資料，跨場景與預製體建立索引，並批次上傳到 Windows、Android 與 iOS。 |
+| [虛擬形象批次上傳器](./Avatar-Batch-Uploader.md) | 儲存虛擬形象上傳中繼資料，為放置在場景中的虛擬形象建立索引，並批次上傳到 Windows、Android 與 iOS。 |
 | 刪除歷史                                     | 列出本次工作階段中被刪除與重新建立的資產。                    |
 | Unity 資源監視器                             | 編輯器程序的即時記憶體與 CPU 計數。                           |
 | [工具](./Tools.md)                           | 快取清理、資產備份、GUID 複製、約束轉換與組件複製／貼上。     |

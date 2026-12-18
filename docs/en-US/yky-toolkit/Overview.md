@@ -19,7 +19,7 @@ YKYToolkit** and the component context menu. [Features](./Features.md) lists all
 | [Event Leak Detector](./Event-Leak-Detector.md) | Finds missing, stale, mismatched and duplicate UnityEvent persistent listeners. |
 | [Performance Diagnostics](./Performance-Diagnostics.md) | Live editor metrics, main-thread stall monitoring, and scene and project asset scans. |
 | [Script Browser](./Script-Browser.md)           | Browsable, searchable view of C# scripts in Assets and Packages.                       |
-| [Avatar Batch Uploader](./Avatar-Batch-Uploader.md) | Stores avatar upload metadata, indexes avatars across scenes and prefabs, and batch uploads them for Windows, Android and iOS. |
+| [Avatar Batch Uploader](./Avatar-Batch-Uploader.md) | Stores avatar upload metadata, indexes avatar GameObjects placed in scenes, and batch uploads them for Windows, Android and iOS. |
 | Delete History                                  | Lists deleted and recreated assets for the session.                                     |
 | Unity Resource Monitor                          | Live memory and CPU counters for the editor process.                                     |
 | [Tools](./Tools.md)                             | Cache cleanup, asset backup, GUID copy, constraint conversion and component copy/paste. |
