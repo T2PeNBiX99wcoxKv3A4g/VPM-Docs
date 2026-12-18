@@ -13,7 +13,7 @@
 
 ## Avatar Upload Settings 组件
 
-在带有 `VRCAvatarDescriptor` 的虚拟形象根对象上，通过 **Add Component &gt; YKY Toolkit &gt; Avatar Upload Settings** 添加组件。如果同一 GameObject 上没有 `VRCAvatarDescriptor`，检视器会显示警告；部分上传功能需要该描述符位于同一 GameObject 上。
+在带有 `VRCAvatarDescriptor` 的虚拟形象根对象上，通过 **Add Component &gt; YKY Toolkit &gt; Avatar Upload Settings** 添加组件，或使用 **GameObject &gt; YKYToolkit &gt; Add Avatar Upload Settings** 为选中的场景 GameObject 添加。如果同一 GameObject 上没有 `VRCAvatarDescriptor`，检视器会显示警告；部分上传功能需要该描述符位于同一 GameObject 上。GameObject 菜单会在 VPM.Utils 自定义对话框中列出没有 `VRCAvatarDescriptor` 的选中 GameObject，并不会为它们添加组件。
 
 组件保存在虚拟形象上，并实现 `IUtilsEditorOnly`（VRChat SDK 的 `IEditorOnly`），因此 VRChat SDK 在构建时会将其剥离，不会随虚拟形象一起上传。元数据保存在虚拟形象本身，所以删除 `PipelineManager` 中的 Blueprint ID 不会丢失这些设置。
 
@@ -71,6 +71,8 @@
 - 每个条目保存场景资源路径、对象层级路径、GlobalObjectId、唯一的 uploader ID 和最后注册时间。注册表资源没有格式版本字段；条目将场景路径保存在现有的 `assetPath` 字段中。
 - 条目还会缓存虚拟形象名称、项目标签和缩略图资源路径，在注册时立即写入，并会由缩略图操作（**选择图片...**、**在场景中拍摄**、**清除**）以及元数据或项目标签编辑自动更新。保存场景还会触发其组件的注册表同步。因此窗口无需打开场景，就能根据缓存元数据列出、筛选和预览虚拟形象。
 - 不存在预制体资源条目或 source-kind 字段。放置在场景中的每个预制体实例都作为独立的场景条目注册，每个场景实例都会在需要时于场景中获得唯一的 uploader ID 覆盖。指向预制体资源的旧条目会在加载注册表时自动删除。
+
+`AvatarUploadRegistry` 资源也有 UI Toolkit 检视器。它会显示项目标签及其虚拟形象数量、**删除** 按钮，可以添加新的项目标签，并根据缓存数据列出所有已注册的场景虚拟形象及其缩略图、名称、场景路径、层级路径和项目标签。**重新扫描项目** 会执行与批量上传器窗口中 **刷新** 相同的完整扫描，**Ping** 会选择并定位虚拟形象 GameObject（场景未打开时则定位场景资源）。在此检视器中删除标签会像批量上传器窗口一样，从注册表以及所有已保存场景中的所有虚拟形象中删除该标签。
 
 批量上传器窗口中的 **管理项目标签 (N)** 列出每个项目标签及其虚拟形象数量和 **删除** 按钮。**删除** 会从项目注册表和缓存条目中移除该标签，并扫描所有已保存的场景：先保存已修改的打开场景，再逐一以附加方式打开 `Assets/` 下其他已保存的 `.unity` 场景，从找到的每个 `AvatarUploadSettings` 组件中移除该标签，保存修改过的场景，然后关闭每个已关闭的场景，同时释放未使用资源并执行 GC。项目标签列表仍保存在注册表资源中，仅属于当前项目。
 

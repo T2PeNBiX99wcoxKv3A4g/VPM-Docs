@@ -13,7 +13,7 @@
 
 ## Avatar Upload Settings 元件
 
-在帶有 `VRCAvatarDescriptor` 的虛擬形象根物件上，透過 **Add Component &gt; YKY Toolkit &gt; Avatar Upload Settings** 新增元件。如果同一 GameObject 上沒有 `VRCAvatarDescriptor`，檢視器會顯示警告；部分上傳功能要求該描述元位於同一 GameObject 上。
+在帶有 `VRCAvatarDescriptor` 的虛擬形象根物件上，透過 **Add Component &gt; YKY Toolkit &gt; Avatar Upload Settings** 新增元件，或使用 **GameObject &gt; YKYToolkit &gt; Add Avatar Upload Settings** 為選取中的場景 GameObject 新增。如果同一 GameObject 上沒有 `VRCAvatarDescriptor`，檢視器會顯示警告；部分上傳功能要求該描述元位於同一 GameObject 上。GameObject 選單會在 VPM.Utils 自訂對話框中列出沒有 `VRCAvatarDescriptor` 的選取 GameObject，並不會為它們新增元件。
 
 元件儲存在虛擬形象上，並實作 `IUtilsEditorOnly`（VRChat SDK 的 `IEditorOnly`），因此 VRChat SDK 在建置時會將其剝離，不會隨虛擬形象一起上傳。中繼資料保存在虛擬形象本身，所以刪除 `PipelineManager` 中的 Blueprint ID 不會遺失這些設定。
 
@@ -71,6 +71,8 @@
 - 每個項目儲存場景資產路徑、物件階層路徑、GlobalObjectId、唯一的 uploader ID 與最後登錄時間。登錄資產沒有格式版本欄位；項目將場景路徑保存在既有的 `assetPath` 欄位中。
 - 項目也會快取虛擬形象名稱、專案標籤與縮圖資產路徑，在登錄時立即寫入，並由縮圖操作（**選擇圖片...**、**在場景中擷取**、**清除**）以及中繼資料或專案標籤編輯自動更新。儲存場景也會觸發其元件的登錄同步。因此視窗不需要開啟場景，就能用快取的中繼資料列出、篩選與預覽虛擬形象。
 - 不存在預製體資產項目或 source-kind 欄位。放置在場景中的每個預製體實例都作為獨立的場景項目登錄，每個場景實例都會在需要時於場景中取得唯一的 uploader ID 覆寫。指向預製體資產的舊項目會在載入登錄時自動刪除。
+
+`AvatarUploadRegistry` 資產也有 UI Toolkit 檢視器。它會顯示專案標籤及其虛擬形象數量、**刪除** 按鈕，可以新增新的專案標籤，並根據快取資料列出所有已登錄的場景虛擬形象及其縮圖、名稱、場景路徑、階層路徑與專案標籤。**重新掃描專案** 會執行與批次上傳器視窗中 **重新整理** 相同的完整掃描，**Ping** 會選取並定位虛擬形象 GameObject（場景未開啟時則定位場景資產）。在此檢視器中刪除標籤會像批次上傳器視窗一樣，從登錄以及所有已儲存場景中的所有虛擬形象中刪除該標籤。
 
 批次上傳器視窗中的 **管理專案標籤 (N)** 列出每個專案標籤及其虛擬形象數量與 **刪除** 按鈕。**刪除** 會從專案登錄與快取項目中移除該標籤，並掃描所有已儲存的場景：先儲存已修改的開啟場景，再逐一以附加方式開啟 `Assets/` 下其他已儲存的 `.unity` 場景，從找到的每個 `AvatarUploadSettings` 元件中移除該標籤，儲存修改過的場景，然後關閉每個已關閉的場景，同時釋放未使用資產並執行 GC。專案標籤清單仍保存在登錄資產中，僅屬於目前的專案。
 

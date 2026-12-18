@@ -22,8 +22,11 @@ Open **Tools &gt; YKYToolkit &gt; Avatar Batch Uploader**.
 ## Avatar Upload Settings component
 
 Add the component to the avatar root that has a `VRCAvatarDescriptor` through
-**Add Component &gt; YKY Toolkit &gt; Avatar Upload Settings**. A warning is shown in the Inspector when the
-GameObject has no `VRCAvatarDescriptor`; some upload features require the descriptor on the same GameObject.
+**Add Component &gt; YKY Toolkit &gt; Avatar Upload Settings**, or add it to the selected scene GameObjects with
+**GameObject &gt; YKYToolkit &gt; Add Avatar Upload Settings**. A warning is shown in the Inspector when the
+GameObject has no `VRCAvatarDescriptor`; some upload features require the descriptor on the same GameObject. The
+GameObject menu lists selected GameObjects without a `VRCAvatarDescriptor` in a VPM.Utils custom dialog and does not
+add the component to them.
 
 The component is stored on the avatar and implements `IUtilsEditorOnly` (VRChat SDK `IEditorOnly`), so the VRChat SDK
 strips it during a build and it is not uploaded with the avatar. Because the metadata lives on the avatar itself,
@@ -128,6 +131,13 @@ one scene-only entry per scene avatar GameObject:
 - There are no prefab-asset entries or source-kind fields. Each prefab instance placed in a scene is registered as its
   own scene entry, and each scene instance gets a unique uploader ID override in the scene as needed. Legacy entries
   pointing to prefab assets are removed automatically when the registry is loaded.
+
+The `AvatarUploadRegistry` asset also has a UI Toolkit Inspector. It shows the project tags with their avatar counts
+and **Delete** buttons, lets you add a project tag, and lists every registered scene avatar from the cached data with
+its thumbnail, name, scene path, hierarchy path and project tags. **Rescan Project** runs the same exhaustive scan as
+**Refresh** in the batch uploader window, and **Ping** selects and reveals the avatar GameObject (or its scene asset
+when the scene is closed). Deleting a tag from this Inspector removes it from the registry and from every avatar in
+all saved scenes, just like the batch uploader window.
 
 **Manage Project Tags (N)** in the batch uploader window lists every project tag with its avatar count and a
 **Delete** button. **Delete** removes the tag from the project registry and cached entries and scans every saved
