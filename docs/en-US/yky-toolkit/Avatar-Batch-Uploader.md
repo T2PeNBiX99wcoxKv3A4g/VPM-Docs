@@ -82,12 +82,24 @@ The **Thumbnail** section shows the current preview and asset path (or **No thum
 - **Capture In Scene** — renders the assigned **Capture Camera** to a 1200×900 PNG and saves it to the same
   per-avatar file. The capture camera can be a scene camera outside the avatar, in the target scene or another
   loaded scene. A disabled camera component or an inactive GameObject hierarchy is enabled temporarily for the
-  capture and restored afterwards.
+  capture and restored afterwards. The Camera transform is never moved, and its position, rotation and other
+  settings are restored after the capture.
+- **Capture isolation** — during **Capture In Scene** and auto capture, objects outside the current avatar are
+  temporarily hidden and restored after the render, so other avatars, props, lights and scene visuals do not end up
+  in the thumbnail. Objects that VRChat/NDMF strips or hides are respected inside the avatar as well: objects tagged
+  `EditorOnly` are hidden, and Modular Avatar reactive visibility rules (such as Object Toggle components, evaluated
+  by Modular Avatar's reactive analyzer) hide the objects NDMF would hide in its preview even when the GameObject is
+  active. NDMF's scene-view preview hooks are disabled during the capture so the one-shot render is not affected by
+  asynchronous preview proxies.
 - **Clear** — unassigns the thumbnail and deletes only the avatar's own unique PNG; shared assets are left
   untouched.
 - **Capture Camera** — the camera used by **Capture In Scene** and by **Auto capture thumbnail on upload**. It may
   live in the scene outside the avatar, in the avatar's scene or another loaded scene. A camera inside the avatar is
   included in the uploaded avatar; the Inspector shows a warning when the assigned camera is inside the avatar.
+- **Capture Whitelist** — a list of scene GameObjects that stay visible during capture in addition to the current
+  avatar. Pick any scene GameObject with the object field and press **Add**, or remove it with **Remove**. Use it for
+  background objects or props that should remain in the thumbnail; whitelisted objects keep their full hierarchy
+  visible. Prefab assets are rejected; select scene objects only.
 - **Create Scene Capture Camera** — creates or reuses a scene-root object named `Avatar Upload Thumbnail Camera`
   with a Camera component in the avatar's scene, outside the avatar (never as a child of the avatar), assigns it and
   positions it from the `VRCAvatarDescriptor` portrait camera offsets when available (otherwise position
@@ -209,7 +221,7 @@ selected.
 | Retry count | 2 (0–10) | With **Defer failed avatars to retry pass** on, the number of deferred retry rounds for failed avatars. With it off, the number of retries for failed upload API operations (thumbnail, bundle, metadata). |
 | Delay (s) | 1 (0–60) | Delay in seconds between uploads and retries. |
 | Defer failed avatars to retry pass | On | The first pass attempts every avatar × platform job once; a failed job is recorded immediately and skipped for now. After all jobs finish, a retry phase retries only failed jobs in rounds up to **Retry count**. In each retry round a failed job is attempted once and waits for the next round if it fails again; results are updated in place, not duplicated. When off, the previous immediate API retry behavior is used. |
-| Auto capture thumbnail on upload | On | When the avatar has a **Capture Camera** assigned, upload automatically captures a fresh 1200×900 thumbnail from that scene camera using **Fill Background**, **Background Color** and **Use Post Processing**, saves it to the avatar's unique path, marks the scene for saving and crops it to 800×600 for upload. If capture fails, a warning is logged and upload continues with the existing thumbnail. If no camera is assigned, the existing thumbnail is used. When off, the existing thumbnail is used; the unique copy is still ensured. |
+| Auto capture thumbnail on upload | On | When the avatar has a **Capture Camera** assigned, the thumbnail is captured once for that avatar before its upload preparation starts (not repeated for each platform or retry), using the same capture isolation, whitelist and capture options, saved to the avatar's unique path, marks the scene for saving and is cropped to 800×600 for upload. The Capture Camera transform is never changed. If capture fails, a warning is logged and upload continues with the existing thumbnail. If no camera is assigned, the existing thumbnail is used. When off, the existing thumbnail is used; the unique copy is still ensured. |
 
 The **Upload N Avatars · platforms** button uploads every avatar matching the current filter, not only the selected
 row, to the selected platforms. While the batch is running, the button is disabled and shows **Uploading...**; the
@@ -227,6 +239,13 @@ counts (avatars × platforms). During an active upload, two UI Toolkit buttons a
 These buttons do not replace Unity's blocking progress bar; work that is already running still finishes before the
 abort takes effect. **Abort After Current** is disabled once either abort has been requested, and **Abort
 Immediately** is disabled once an immediate abort has been requested.
+
+A separate floating abort window opens automatically after an upload starts and closes automatically when the batch
+finishes, is aborted or cancelled, or fails. It shows the same **Abort After Current** and **Abort Immediately**
+buttons and the current upload status, stays on top of the Unity Editor, and on Windows runs as a native always-on-top
+window on its own thread so the buttons stay visible and clickable even while Unity is blocked by the SDK asset bundle
+build. Abort requests made there are applied at the next safe checkpoint and survive the domain reload caused by a
+platform switch. The Avatar Batch Uploader window itself is unchanged.
 
 The **Results** list below shows one row per avatar and platform with a **Success**, **Failed**, **Skipped** or
 **Cancelled** badge; its detail shows the Blueprint ID and/or message. It also has a summary count and **Copy Log**,
@@ -247,6 +266,10 @@ another row. Related controls are disabled while an upload is running.
   pending files are discarded with a warning in the Console.
 
 ## Upload flow
+
+When the upload starts, dirty loaded scenes (including the current scene) are saved first and the scene that was
+active at that moment is remembered. After all avatars finish, or when the batch is aborted, cancelled or fails, the
+editor returns to that recorded scene as the active scene.
 
 1. **VRChat SDK preparation**: fails in Play Mode. It loads the VRChat remote config and cached credentials, fetches
    the current user and checks the `canPublishAvatars` permission. It opens the VRChat SDK control panel when needed
@@ -271,9 +294,11 @@ another row. Related controls are disabled while an upload is running.
      `IEditorOnly` and is stripped by the SDK build. A missing `PipelineManager` is added when needed.
    - Unused assets and garbage collection are released on scene and platform switches to limit batch memory growth.
 4. **Thumbnail preparation**: when **Auto capture thumbnail on upload** is on and the avatar has a **Capture
-   Camera** assigned, a fresh 1200×900 thumbnail is captured from that scene camera using the capture options, saved
-   to the avatar's unique path and the scene is marked for saving before upload; a capture failure logs a warning and
-   upload continues with the existing thumbnail. When the option is off, the existing thumbnail is used. If the
+   Camera** assigned, a fresh 1200×900 thumbnail is captured once for that avatar before its upload preparation
+   starts using the capture isolation, whitelist and capture options, saved to the avatar's unique path and the scene
+   is marked for saving before upload; the Camera transform is never changed and later platforms or retries reuse the
+   captured thumbnail. A capture failure logs a warning and upload continues with the existing thumbnail. When the
+   option is off, the existing thumbnail is used. If the
    avatar's thumbnail is shared, inherited or not yet at its own unique path, it is copied to
    `<sanitized avatar name>_<uploaderId>.png` under `Assets/YKYToolkit/AvatarUploader/Thumbnails/` before upload. The
    thumbnail is center-cropped to a 4:3 800×600 PNG. A thumbnail is required when a new VRChat avatar record has to
