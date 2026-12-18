@@ -98,7 +98,7 @@ The **Thumbnail** section shows the current preview and asset path (or **No thum
   included in the uploaded avatar; the Inspector shows a warning when the assigned camera is inside the avatar.
 - **Capture Whitelist** — a list of scene GameObjects that stay visible during capture in addition to the current
   avatar. Pick any scene GameObject with the object field and press **Add**, or remove it with **Remove**. Existing
-  entries are read-only input fields; clicking one selects and pings that GameObject in the Scene. Use it for
+  entries are read-only object fields; clicking one selects and pings that GameObject in the Scene. Use it for
   background objects or props that should remain in the thumbnail; whitelisted objects keep their full hierarchy
   visible. Prefab assets are rejected; select scene objects only. When the component is added, **Directional Light**
   objects in the same scene are added to the whitelist automatically so scene lighting is not hidden during capture.
