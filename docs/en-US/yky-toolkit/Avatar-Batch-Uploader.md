@@ -43,6 +43,7 @@ what get indexed and uploaded, not the base prefab asset.
 |-------|-------------|
 | Avatar Name | Uploaded avatar name. When empty, the GameObject name is used and the Inspector shows a hint. Adding the component fills it with the GameObject name. |
 | Visibility | **Private** (default) or **Public**; sent as the VRChat release status `private` or `public`. |
+| Upload Platforms | **Windows** (enabled by default), **Android** and **iOS** (off by default). When a batch upload includes a platform that is disabled here, this avatar's job for that platform is skipped instead of uploaded. This lets split avatars that share a Blueprint ID only upload to the platforms they support. |
 | Primary Style / Secondary Style | VRChat avatar styles fetched from the VRChat API. **Refresh Styles** reloads the list; **Not Specified** leaves the style empty. A Secondary Style can only be selected after a Primary Style, and clearing the Primary Style clears the Secondary Style. Saved IDs that are not in the fetched list appear as **(Unknown) ID**. |
 | Description | Avatar description sent to VRChat. |
 
@@ -170,7 +171,10 @@ panel is open, plus warnings when you are not signed in, no build support is ins
 unsupported. The window polls login, control panel and build target state periodically while idle, so signing in
 through the control panel updates the header without reopening the window. Saved VRChat SDK credentials also count as
 signed in until the current user is fetched. You can still start an upload while signed out; if sign-in is required,
-the upload preparation reports a sign-in error.
+the upload preparation reports a sign-in error. The header also has **Add Settings to Selected**, which adds
+`AvatarUploadSettings` to the selected Scene GameObjects (including prefab instances) and selects the new component in
+the Inspector. Selected GameObjects without a `VRCAvatarDescriptor` are listed in a VPM.Utils custom dialog and
+skipped.
 
 ### Filter and list
 
@@ -255,6 +259,9 @@ another row. Related controls are disabled while an upload is running.
    for resume with a dialog as described above. If a platform has no build support at runtime, its avatars are
    recorded as skipped.
 3. **Scene object handling**:
+   - Before preparing a platform, each avatar's **Upload Platforms** switches are checked. An avatar with that
+     platform disabled is recorded as **Skipped** with a message and is not built or uploaded. If no remaining avatar
+     supports a selected platform, that platform is skipped without switching the Unity build target.
    - Only GameObjects placed in scenes are uploaded; the scene object is used in place, with no prefab clone and no
      temporary upload scene. Dirty open scenes are saved before opening or modifying scenes.
    - If the target object's scene is not loaded, the service saves dirty loaded scenes first, opens only that target
