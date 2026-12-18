@@ -77,7 +77,8 @@ browse them in a folder tree and search across metadata and source code, and ope
 
 **Tools &gt; YKYToolkit &gt; Avatar Batch Uploader** lists avatar GameObjects placed in scenes with the Avatar Upload
 Settings component, filters them by project tag and search, and batch uploads them for Windows, Android and iOS with
-progress, results and a copyable log. See [Avatar Batch Uploader](./Avatar-Batch-Uploader.md).
+automatic thumbnails, deferred retries, abort controls, crash recovery, progress, results and a copyable log. See
+[Avatar Batch Uploader](./Avatar-Batch-Uploader.md).
 
 ## Asset tools
 

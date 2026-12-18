@@ -30,7 +30,8 @@ Everything the toolkit adds, grouped by where it appears. The linked pages docum
   folder tree, metadata and source search, and a details pane.
 - [**Avatar Batch Uploader**](./Avatar-Batch-Uploader.md) — stores per-avatar upload metadata in the editor-only
   Avatar Upload Settings component, indexes avatar GameObjects placed in scenes with project tags, and batch
-  uploads them for Windows, Android and iOS with progress and results.
+  uploads them for Windows, Android and iOS with automatic thumbnails, deferred retries, abort controls, crash
+  recovery, progress and results.
 - [**Preferences**](./Preferences.md) — language, accent colour, the general toggles, delete protection and the
   limits of both histories.
 

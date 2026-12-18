@@ -45,10 +45,11 @@ what get indexed and uploaded, not the base prefab asset.
 
 ### Content warnings and tags
 
-- **Content Warnings** — five checkboxes with a `x/5 Selected` counter: Sexually Suggestive (`content_sex`),
+- **Content Warnings** — a collapsed-by-default foldout whose header shows the selection count, for example
+  `Content Warnings 0/5 Selected`. Expand it to edit the five checkboxes: Sexually Suggestive (`content_sex`),
   Adult Language and Themes (`content_adult`), Graphic Violence (`content_violence`), Excessive Gore
-  (`content_gore`) and Extreme Horror (`content_horror`). Selected warnings are uploaded to VRChat as tags together
-  with the metadata.
+  (`content_gore`) and Extreme Horror (`content_horror`). The collapsed default reduces accidental clicks. Selected
+  warnings are uploaded to VRChat as tags together with the metadata.
 - **VRChat Tags** — VRChat author tags. Enter a tag and press **Add** (or Enter) to add it; **Remove** deletes one.
   Tags are displayed without the prefix and uploaded as `author_tag_<name>`. Input is trimmed, lowercased and spaces
   become underscores. Duplicates are ignored ignoring case.
@@ -56,32 +57,49 @@ what get indexed and uploaded, not the base prefab asset.
 ### Project tags
 
 Project tags are local categories stored in the project registry. They only filter the batch uploader and are never
-uploaded to VRChat.
+uploaded to VRChat. They stay project-local inside the registry asset.
 
-- **Tags on this avatar** lists the tags assigned to this component; **Remove** removes one from this avatar.
+- **Tags on this avatar** lists the tags assigned to this component; **Remove** removes one from this avatar only.
 - **Project tags** lists the project-wide tags that are not assigned yet; **Add** assigns one to this avatar.
 - **Add Project Tag** adds a new tag to the project registry and assigns it to this avatar.
 
-Project-tag changes on the component update the registry cache automatically.
+Project-tag changes on the component update the registry cache automatically. Removing a tag from one avatar does
+not delete it from the registry; to delete a project tag everywhere, use **Delete** under
+**Manage Project Tags (N)** in the batch uploader window.
 
 ### Thumbnail
 
 The **Thumbnail** section shows the current preview and asset path (or **No thumbnail**) and offers:
 
-- **Select Image...** — choose a PNG, JPG or JPEG file. The image is converted to PNG and copied to
-  `Assets/YKYToolkit/AvatarUploader/Thumbnails/<avatar>_<id>.png`; the previous thumbnail in that folder is deleted.
-- **Capture In Scene** — renders the assigned **Capture Camera** to a 1200×900 PNG and saves it in the same folder.
-  It works on a scene avatar object.
-- **Clear** — unassigns the thumbnail and deletes the previous PNG if it is inside the Thumbnails folder.
-- **Capture Camera** — the camera used by **Capture In Scene**.
-- **Create Camera Under Avatar** — creates or reuses a child named `Avatar Upload Thumbnail Camera` with a Camera
-  component, assigns it and positions it from the `VRCAvatarDescriptor` portrait camera offsets when available
-  (otherwise local position `(0, 1.3, 1.2)` and rotation `(0, 180, 0)`). On a prefab instance placed in a scene,
-  the camera and its assignment are stored as overrides on that scene instance.
+- **Select Image...** — choose a PNG, JPG or JPEG file. The image is converted to PNG and saved to this avatar's own
+  thumbnail file `Assets/YKYToolkit/AvatarUploader/Thumbnails/<avatar>_<id>.png`, where `<avatar>` is the sanitized
+  avatar name and `<id>` is the avatar's uploader ID. Replacing a thumbnail only deletes the avatar's own previous
+  file; shared or inherited assets are never deleted.
+- **Capture In Scene** — renders the assigned **Capture Camera** to a 1200×900 PNG and saves it to the same
+  per-avatar file. The capture camera can be a scene camera outside the avatar, in the target scene or another
+  loaded scene. A disabled camera component or an inactive GameObject hierarchy is enabled temporarily for the
+  capture and restored afterwards.
+- **Clear** — unassigns the thumbnail and deletes only the avatar's own unique PNG; shared assets are left
+  untouched.
+- **Capture Camera** — the camera used by **Capture In Scene** and by **Auto capture thumbnail on upload**. It may
+  live in the scene outside the avatar, in the avatar's scene or another loaded scene. A camera inside the avatar is
+  included in the uploaded avatar; the Inspector shows a warning when the assigned camera is inside the avatar.
+- **Create Scene Capture Camera** — creates or reuses a scene-root object named `Avatar Upload Thumbnail Camera`
+  with a Camera component in the avatar's scene, outside the avatar (never as a child of the avatar), assigns it and
+  positions it from the `VRCAvatarDescriptor` portrait camera offsets when available (otherwise position
+  `(0, 1.3, 1.2)` and rotation `(0, 180, 0)` relative to the avatar root). On a prefab instance placed in a scene,
+  the camera assignment is stored as an override on that scene instance. Selecting a prefab asset shows a warning
+  instead of creating a camera.
+
+Every avatar gets its own unique thumbnail asset `<sanitized avatar name>_<uploaderId>.png` under
+`Assets/YKYToolkit/AvatarUploader/Thumbnails/`. Assigning a shared or inherited thumbnail, or uploading one, copies
+it to the avatar's unique path before upload; clearing or replacing a thumbnail only deletes that avatar's own file
+and never touches shared assets.
 
 **Select Image...**, **Capture In Scene** and **Clear** update the registry cache automatically.
 
-The capture options below the section are saved on the component:
+The capture options below the section are saved on the component and used by both **Capture In Scene** and
+**Auto capture thumbnail on upload**:
 
 - **Fill Background** — fills the capture with **Background Color** instead of the camera's own clear settings.
   **Background Color** is shown when enabled and is always opaque.
@@ -89,7 +107,7 @@ The capture options below the section are saved on the component:
   the Post Processing package; if Post Processing is not available, a warning is logged and the capture continues
   without it. The camera's `PostProcessLayer` state is restored afterwards.
 
-When uploading, the thumbnail is center-cropped to a 4:3 800×600 PNG for VRChat. A thumbnail is required when a new
+The thumbnail is center-cropped to a 4:3 800×600 PNG for VRChat when uploading. A thumbnail is required when a new
 VRChat avatar record has to be created. For an existing record, the image is updated only when a thumbnail is set.
 
 ## Registry and project tags
@@ -101,7 +119,8 @@ registry is created on demand at `Assets/YKYToolkit/AvatarUploader/AvatarUploadR
 one scene-only entry per scene avatar GameObject:
 
 - Each entry stores the scene asset path, object hierarchy path, GlobalObjectId, unique uploader ID and last
-  registered timestamp.
+  registered timestamp. The registry asset has no format version field; entries keep the scene path in the existing
+  `assetPath` field.
 - The entry also caches the avatar name, project tags and thumbnail asset path, written immediately on registration
   and updated automatically by thumbnail actions (Select Image / Capture In Scene / Clear) and by metadata or
   project-tag edits. Saving a scene also syncs the registry for its components. The window can therefore list, filter
@@ -110,6 +129,13 @@ one scene-only entry per scene avatar GameObject:
   own scene entry, and each scene instance gets a unique uploader ID override in the scene as needed. Legacy entries
   pointing to prefab assets are removed automatically when the registry is loaded.
 
+**Manage Project Tags (N)** in the batch uploader window lists every project tag with its avatar count and a
+**Delete** button. **Delete** removes the tag from the project registry and cached entries and scans every saved
+scene: dirty open scenes are saved before the change, each other saved `.unity` scene under `Assets/` is opened
+additively one at a time, the tag is removed from every `AvatarUploadSettings` component found in those scenes,
+modified scenes are saved, and each closed scene is closed again while releasing unused assets and running GC. The
+project tag list stays project-local in the registry asset.
+
 The window's **Refresh** performs an exhaustive scan: it scans currently open scenes, and opens every other saved
 `.unity` scene under `Assets/` additively one at a time, registers/updates its avatar GameObjects and cached metadata,
 then closes the scene again (releasing unused assets and running GC after closing). Closed scenes are saved when
@@ -117,9 +143,10 @@ registration had to assign a new uploader ID override or normalize project tags,
 before their changes are refreshed. It removes stale entries whose scene asset no longer exists or whose component was
 removed. In normal use you do not need Refresh to list or preview closed-scene avatars: adding or editing a component
 automatically writes its entry and cached name, thumbnail path and project tags into the registry asset, so the window
-can work from the cache without opening scenes. A project tag still assigned on a component is registered again when
-the component is updated or its scene is saved or refreshed, even after it was removed from the registry with
-**Remove Tag**. To remove a tag from one avatar, use **Remove** in its Inspector.
+can work from the cache without opening scenes. Project tags still assigned on a component are registered again when
+the component is updated or its scene is saved or refreshed. To remove a tag from a single avatar, use **Remove** in
+its Inspector; to delete a tag from the registry and from every avatar in all saved scenes, use **Delete** under
+**Manage Project Tags (N)** in the window.
 
 If another asset already exists at the registry path, the registry cannot be saved; the toolkit logs an error and uses
 a temporary in-memory registry until that asset is moved or removed.
@@ -130,14 +157,20 @@ a temporary in-memory registry until that asset is moved or removed.
 
 The header shows **Refresh**, the VRChat sign-in state, the active build target and whether the VRChat SDK control
 panel is open, plus warnings when you are not signed in, no build support is installed or the active build target is
-unsupported. You can still start an upload while signed out; if sign-in is required, the upload preparation reports a
-sign-in error.
+unsupported. The window polls login, control panel and build target state periodically while idle, so signing in
+through the control panel updates the header without reopening the window. Saved VRChat SDK credentials also count as
+signed in until the current user is fetched. You can still start an upload while signed out; if sign-in is required,
+the upload preparation reports a sign-in error.
 
 ### Filter and list
 
 - The **Tag** dropdown switches between **All Avatars (N)** and each project tag with its avatar count.
 - The search box matches avatar name, scene asset path, hierarchy path, registry ID and project tags, ignoring case.
-- The tag text field with **Add Tag** and **Remove Tag** adds and removes project tags in the registry.
+- The tag text field with **Add Tag** adds project tags to the registry.
+- The **Manage Project Tags (N)** foldout lists every project tag with its avatar count and a **Delete** button.
+  **Delete** removes the tag from the registry and cached entries and from every avatar in all saved scenes by
+  scanning open scenes and opening closed scenes additively one at a time, saving modified scenes, then closing the
+  scenes again with memory cleanup and GC. Deleting is disabled while an upload is running.
 - Each list row shows the thumbnail (or a placeholder), avatar name, **Scene** badge, scene asset path, hierarchy path
   and `#` project tags.
 - Selecting a row fills the detail card with the thumbnail, name, scene and location, project tags, **Ping** and
@@ -148,25 +181,56 @@ sign-in error.
 
 ### Upload targets and options
 
-**Upload Targets** selects Windows, Android and iOS. A platform whose Unity build support module is not installed is
-disabled. Initially Windows (when supported) and the active build platform (when supported) are selected; if neither
-is supported, the first supported platform is selected.
+**Upload Targets** are selectable buttons for Windows, Android and iOS. A selected platform uses the accent colour
+with a check mark (for example `✓ Windows`), and a summary line below shows **Selected: ...** (or
+**Selected: (none)** when nothing is selected). Clicking a button toggles it. A platform whose Unity build support
+module is not installed is disabled and shows a hint; clicks are ignored. Initially Windows (when supported) and the
+active build platform (when supported) are selected; if neither is supported, the first supported platform is
+selected.
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| Continue on error | On | Keep uploading the remaining avatars when one avatar fails. |
-| Rollback build platform | On | Restore the original active build target after the batch finishes. It tries up to two times and logs a warning if it cannot restore it. |
-| Retry count | 2 (0–10) | Retries for failed upload API operations (thumbnail, bundle, metadata). |
+| Continue on error | On | Keep uploading the remaining avatars when one avatar fails. With **Defer failed avatars to retry pass** on, the first failure skips the remaining first-pass jobs and the batch finishes as failed, but the deferred retry rounds still run for the jobs that already failed. |
+| Rollback build platform | On | Restore the original active build target after the batch finishes, is aborted or cancelled, or fails. It tries up to two times and logs a warning if it cannot restore it. |
+| Retry count | 2 (0–10) | With **Defer failed avatars to retry pass** on, the number of deferred retry rounds for failed avatars. With it off, the number of retries for failed upload API operations (thumbnail, bundle, metadata). |
 | Delay (s) | 1 (0–60) | Delay in seconds between uploads and retries. |
+| Defer failed avatars to retry pass | On | The first pass attempts every avatar × platform job once; a failed job is recorded immediately and skipped for now. After all jobs finish, a retry phase retries only failed jobs in rounds up to **Retry count**. In each retry round a failed job is attempted once and waits for the next round if it fails again; results are updated in place, not duplicated. When off, the previous immediate API retry behavior is used. |
+| Auto capture thumbnail on upload | On | When the avatar has a **Capture Camera** assigned, upload automatically captures a fresh 1200×900 thumbnail from that scene camera using **Fill Background**, **Background Color** and **Use Post Processing**, saves it to the avatar's unique path, marks the scene for saving and crops it to 800×600 for upload. If capture fails, a warning is logged and upload continues with the existing thumbnail. If no camera is assigned, the existing thumbnail is used. When off, the existing thumbnail is used; the unique copy is still ensured. |
 
 The **Upload N Avatars · platforms** button uploads every avatar matching the current filter, not only the selected
-row, to the selected platforms. **Cancel** is available while the batch is running.
+row, to the selected platforms. While the batch is running, the button is disabled and shows **Uploading...**; the
+abort buttons in the progress area control the running upload.
 
 The progress section shows the progress bar, current message, current avatar and platform, and completed/total
-counts (avatars × platforms). The **Results** list below shows one row per avatar and platform with a **Success**,
-**Failed**, **Skipped** or **Cancelled** badge; its detail shows the Blueprint ID and/or message. It also has a summary
-count and **Copy Log**, which copies a timestamped log to the clipboard. Related controls are disabled while an
-upload is running.
+counts (avatars × platforms). During an active upload, two UI Toolkit buttons appear in the progress area:
+
+- **Abort After Current** — finishes the current avatar including its build and upload, then stops the batch and
+  marks the remaining jobs as skipped.
+- **Abort Immediately** — cooperative immediate abort: stops at the next safe checkpoint after blocking SDK/API work
+  settles, never interrupting shader or build work mid-way, then cleans up and rolls back (restoring the original
+  build target when **Rollback build platform** is on). Remaining jobs are marked skipped/cancelled.
+
+These buttons do not replace Unity's blocking progress bar; work that is already running still finishes before the
+abort takes effect. **Abort After Current** is disabled once either abort has been requested, and **Abort
+Immediately** is disabled once an immediate abort has been requested.
+
+The **Results** list below shows one row per avatar and platform with a **Success**, **Failed**, **Skipped** or
+**Cancelled** badge; its detail shows the Blueprint ID and/or message. It also has a summary count and **Copy Log**,
+which copies a timestamped log to the clipboard. Deferred retries update the existing row in place instead of adding
+another row. Related controls are disabled while an upload is running.
+
+### Resume and crash recovery
+
+- Pending upload state is persisted to `Library/YKYToolkit/AvatarUploader/pending-upload.json` as well as
+  SessionState. The file is deleted when an upload completes, is aborted or cancelled, or fails normally, and when a
+  new upload starts.
+- A normal domain reload such as a platform switch resumes automatically from SessionState without prompting.
+  Pending state older than 12 hours is discarded.
+- After a Unity crash or restart, if a valid unfinished upload exists in the pending file and SessionState has no
+  active state, a VPM.Utils custom dialog (`EditorUtils` / `CustomDialogWindow` from `io.github.ykysnk.utils`) shows
+  the processed/total job count and asks **Resume** or **Discard**. **Resume** continues the persisted queue including
+  its current phase and retry rounds. **Discard** deletes the pending state. Invalid or stale (older than 12 hours)
+  pending files are discarded with a warning in the Console.
 
 ## Upload flow
 
@@ -175,9 +239,11 @@ upload is running.
    and waits up to 30 seconds for the SDK avatar builder to be available and idle (not building or uploading).
 2. **Platform order and switching**: if the active platform is selected it is processed first and the remaining
    platforms follow the selection order. Windows maps to StandaloneWindows64, plus Android and iOS. When the active
-   build target differs, it is switched asynchronously. The batch state is saved in SessionState and resumes
-   automatically after a domain reload caused by the switch; pending state older than 12 hours is discarded. If a
-   platform has no build support at runtime, its avatars are recorded as skipped.
+   build target differs, it is switched asynchronously. The batch state is saved in SessionState and in
+   `Library/YKYToolkit/AvatarUploader/pending-upload.json` and resumes automatically after a domain reload caused by
+   the switch; pending state older than 12 hours is discarded. After a crash or restart the pending file is offered
+   for resume with a dialog as described above. If a platform has no build support at runtime, its avatars are
+   recorded as skipped.
 3. **Scene object handling**:
    - Only GameObjects placed in scenes are uploaded; the scene object is used in place, with no prefab clone and no
      temporary upload scene. Dirty open scenes are saved before opening or modifying scenes.
@@ -187,13 +253,21 @@ upload is running.
      opened by the service is closed. `AvatarUploadSettings` is left on the object because it implements
      `IEditorOnly` and is stripped by the SDK build. A missing `PipelineManager` is added when needed.
    - Unused assets and garbage collection are released on scene and platform switches to limit batch memory growth.
-4. **VRChat record creation and update**:
+4. **Thumbnail preparation**: when **Auto capture thumbnail on upload** is on and the avatar has a **Capture
+   Camera** assigned, a fresh 1200×900 thumbnail is captured from that scene camera using the capture options, saved
+   to the avatar's unique path and the scene is marked for saving before upload; a capture failure logs a warning and
+   upload continues with the existing thumbnail. When the option is off, the existing thumbnail is used. If the
+   avatar's thumbnail is shared, inherited or not yet at its own unique path, it is copied to
+   `<sanitized avatar name>_<uploaderId>.png` under `Assets/YKYToolkit/AvatarUploader/Thumbnails/` before upload. The
+   thumbnail is center-cropped to a 4:3 800×600 PNG. A thumbnail is required when a new VRChat avatar record has to
+   be created; for an existing record, the image is updated only when a thumbnail is set.
+5. **VRChat record creation and update**:
    - Empty Blueprint ID: creates a new VRChat avatar record from the component values (avatar name, description,
      content warnings and author tags, visibility). A thumbnail is required. The returned Blueprint ID is written
      back to that scene object's `PipelineManager` (as a prefab-instance override when the object is a prefab
-     instance), and the registry entry is refreshed. The scene is saved after the temporary active states are restored
-     and before a scene opened by the service is closed. Deleting the Blueprint ID later does not lose the component
-     settings; the next upload creates a new record from them.
+     instance), and the registry entry is refreshed. The scene is saved after the temporary active states are
+     restored and before a scene opened by the service is closed. Deleting the Blueprint ID later does not lose the
+     component settings; the next upload creates a new record from them.
    - Existing Blueprint ID: fetches the current record. If it belongs to another VRChat user the upload fails with a
      message suggesting clearing the Blueprint ID in `PipelineManager` to upload it as a new avatar. If the record is
      not found (HTTP 404), a new record is created from the component values (a thumbnail is required) and the new ID
@@ -201,14 +275,20 @@ upload is running.
      the metadata is updated from the component.
    - Before building, the VRChat copyright upload consent (`content.copyright.owned`) is checked and recorded when
      needed.
-5. **Build and upload**: builds the avatar bundle with the VRChat SDK avatar builder in Publish mode. It uploads the
+6. **Build and upload**: builds the avatar bundle with the VRChat SDK avatar builder in Publish mode. It uploads the
    thumbnail when present (800×600), uploads the bundle, then updates the avatar info (name, description, tags,
-   visibility, primary/secondary styles). Retryable API errors are retried up to **Retry count** with **Delay (s)**
-   between uploads and retries; "This file was already uploaded" is skipped as already uploaded. When **Continue on
-   error** is off, the first failed avatar stops the batch and marks the rest skipped. **Cancel** stops the batch and
-   marks the rest skipped/cancelled.
-6. **Platform restore**: when **Rollback build platform** is on, the original build target is restored after the batch
-   completes or is cancelled. It tries up to two times and logs a warning if it cannot restore it.
+   visibility, primary/secondary styles). When **Defer failed avatars to retry pass** is on (default), each avatar ×
+   platform job is attempted once in the first pass, failed jobs are deferred, and after all first-pass jobs finish a
+   retry phase retries only failed jobs in rounds up to **Retry count**, updating each result row in place (a success
+   notes the retry round). When it is off, retryable API errors are retried immediately up to **Retry count** with
+   **Delay (s)** between uploads and retries. "This file was already uploaded" is skipped as already uploaded. When
+   **Continue on error** is off: with deferred retries on, the first failure marks the remaining first-pass jobs
+   skipped and the deferred retry rounds still run for jobs that already failed; with deferred retries off, the first
+   failed avatar stops the batch and marks the rest skipped. **Abort After Current** and **Abort Immediately** stop
+   the batch as described above and mark the remaining jobs skipped/cancelled, clean up temporary state, and restore
+   the build target when **Rollback build platform** is on.
+7. **Platform restore**: when **Rollback build platform** is on, the original build target is restored after the batch
+   completes, is aborted or cancelled, or fails. It tries up to two times and logs a warning if it cannot restore it.
 
 ## Notes and troubleshooting
 
@@ -218,16 +298,23 @@ upload is running.
 - Prefab assets are not indexed or uploaded directly. Instantiate the prefab in a scene and configure or override
   `AvatarUploadSettings` on that scene instance; the scene instance values are uploaded, not the base prefab asset.
 - A thumbnail is required to upload a new avatar. Check the error message and set one with **Select Image...** or
-  **Capture In Scene**.
+  **Capture In Scene**. If auto-capture on upload fails, a warning is logged and the existing thumbnail is used;
+  check that the Capture Camera is assigned and its scene is loaded. A warning that the camera is inside the avatar
+  means that camera will be included in the uploaded avatar.
 - A Blueprint ID owned by another VRChat user fails. Clear the Blueprint ID in `PipelineManager` to create a new
   record.
 - For sign-in or avatar publish permission errors, check the account in the VRChat SDK control panel. While another
   SDK build or upload is running, the uploader waits up to 30 seconds for the builder and then fails.
-- A disabled platform toggle means its Unity build support module is not installed for this Unity version. Install it
+- A disabled platform button means its Unity build support module is not installed for this Unity version. Install it
   from Unity Hub.
-- If a tag removed with **Remove Tag** comes back after editing, saving or **Refresh**, it is still assigned on the
-  component. Remove it in the avatar's Inspector as well.
+- **Remove** in an avatar's Inspector only removes a project tag from that avatar. To delete a project tag from the
+  registry and from every avatar in all saved scenes, use **Delete** under **Manage Project Tags (N)** in the window;
+  the scan saves dirty scenes before editing and saves modified closed scenes. Deletion is refused while an upload is
+  running, Unity is compiling or updating, or Play Mode is active.
 - The batch switches Unity's active build target. With **Rollback build platform** off, the editor stays on the last
   used platform; when it is on but cannot restore the target, a warning is logged.
 - If writing back the Blueprint ID fails, a warning is logged to the Console. The Blueprint ID is still shown in the
   results, so it can be kept with **Copy Log**.
+- If Unity crashed during an upload, the next editor start offers **Resume** or **Discard** when a valid pending file
+  exists; files older than 12 hours or invalid files are discarded with a warning. **Discard** deletes the pending
+  state and the remaining jobs are not uploaded.
