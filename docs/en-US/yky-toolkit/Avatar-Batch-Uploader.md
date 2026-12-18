@@ -92,7 +92,7 @@ project tags and the avatar index stay with the project. It stores the project-w
 - The entry also caches the avatar name, project tags and thumbnail path, so the window can list and filter avatars
   without opening scenes.
 
-The window's **Refresh** scans all prefabs under `Assets/` and the open scenes, updates entries and removes stale ones.
+The window's **Refresh** scans all prefabs and all saved scenes (`.unity`) under `Assets/`, updates entries and removes stale ones. Scenes that are not currently open are opened additively one at a time, scanned, and closed again without changes unless the component needed its missing uploader ID or normalized project tags saved.
 A project tag still assigned on a component is registered again on the next refresh, even after it was removed from
 the registry with **Remove Tag**. To remove a tag from one avatar, use **Remove** in its Inspector.
 
