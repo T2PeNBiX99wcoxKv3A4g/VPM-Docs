@@ -6,6 +6,8 @@ exist, have mismatched signatures or are duplicated on the same event.
 
 Open **Tools &gt; YKYToolkit &gt; Event Leak Detector**.
 
+![Event Leak Detector window](/yky-toolkit/event-leak-detector.png)
+
 ## Scan scope
 
 | Toggle | What it scans |

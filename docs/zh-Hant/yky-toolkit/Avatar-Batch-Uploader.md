@@ -4,6 +4,8 @@
 
 從 **Tools &gt; YKYToolkit &gt; Avatar Batch Uploader** 開啟。
 
+![虛擬形象批次上傳器視窗](/yky-toolkit/avatar-batch-uploader.png)
+
 ## 使用需求
 
 - 需要安裝 VRChat Avatars SDK（`com.vrchat.avatars`）。它是軟性相依：套件本身不依賴它。未安裝時，執行階段的型別 `AvatarUploadSettings` 與 `AvatarUploadRegistry` 仍然存在，但自訂檢視器、縮圖擷取以及批次上傳器視窗與服務會被編譯排除。Editor 組件透過 `com.vrchat.avatars` 的版本定義產生 `YKYTOOLKIT_VRC_AVATARS`，並以 `#if YKYTOOLKIT_VRC_AVATARS` 包住上傳器的 Editor 程式碼。

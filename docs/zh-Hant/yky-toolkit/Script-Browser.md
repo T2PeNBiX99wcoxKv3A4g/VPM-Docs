@@ -4,6 +4,8 @@
 
 從 **Tools &gt; YKYToolkit &gt; Script Browser** 開啟。
 
+![指令碼瀏覽器視窗](/yky-toolkit/script-browser.png)
+
 ## 來源與範圍
 
 **指令碼瀏覽器** 掃描 `Assets/` 與 `Packages/` 下的所有 `.cs` 指令碼，包含本機套件與內嵌套件。透過 Package Manager 安裝的登錄套件，指令碼會從解析後的套件快取讀取，並對應到 Unity 的 `Packages/<name>/...` 資產路徑。

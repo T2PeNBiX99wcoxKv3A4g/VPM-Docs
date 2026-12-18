@@ -4,6 +4,8 @@
 
 从 **Tools &gt; YKYToolkit &gt; Script Browser** 打开。
 
+![脚本浏览器窗口](/yky-toolkit/script-browser.png)
+
 ## 来源与范围
 
 **脚本浏览器** 扫描 `Assets/` 和 `Packages/` 下的所有 `.cs` 脚本，包括本地包和嵌入式包。对于通过 Package Manager 安装的注册表包，脚本从解析后的包缓存读取，并映射为 Unity 的 `Packages/<name>/...` 资源路径。

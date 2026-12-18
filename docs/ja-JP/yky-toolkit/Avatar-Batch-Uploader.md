@@ -4,6 +4,8 @@
 
 **Tools &gt; YKYToolkit &gt; Avatar Batch Uploader** から開きます。
 
+![アバター一括アップローダーウィンドウ](/yky-toolkit/avatar-batch-uploader.png)
+
 ## 必要な環境
 
 - VRChat Avatars SDK（`com.vrchat.avatars`）がインストールされている必要があります。これはソフト依存関係で、パッケージはこれに依存していません。SDK がなくてもランタイムの `AvatarUploadSettings` と `AvatarUploadRegistry` は存在しますが、専用インスペクター、サムネイル撮影、一括アップローダーのウィンドウとサービスはコンパイルされません。Editor アセンブリは `com.vrchat.avatars` の version define から `YKYTOOLKIT_VRC_AVATARS` を定義し、アップローダーの Editor コードを `#if YKYTOOLKIT_VRC_AVATARS` で囲んでいます。

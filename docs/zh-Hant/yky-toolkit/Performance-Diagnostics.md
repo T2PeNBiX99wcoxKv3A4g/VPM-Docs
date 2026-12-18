@@ -4,6 +4,8 @@
 
 從 **Tools &gt; YKYToolkit &gt; Performance Diagnostics** 開啟。
 
+![效能診斷視窗](/yky-toolkit/performance-diagnostics.png)
+
 視窗包含三個分頁：**概觀**、**場景複雜度** 與 **專案資產**。兩項掃描只會在按下對應按鈕時執行，並顯示可取消的進度列；開啟視窗時不會自動掃描。
 
 ## 概觀

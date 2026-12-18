@@ -5,6 +5,8 @@ the editor process, watches for main-thread stalls and scans open scenes and pro
 
 Open **Tools &gt; YKYToolkit &gt; Performance Diagnostics**.
 
+![Performance Diagnostics window](/yky-toolkit/performance-diagnostics.png)
+
 The window has three tabs: **Overview**, **Scene Complexity** and **Project Assets**. The two scans only run when you
 press their button and show a cancelable progress bar; nothing is scanned automatically when the window opens.
 

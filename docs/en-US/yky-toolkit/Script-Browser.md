@@ -5,6 +5,8 @@ search metadata and source code without leaving the window.
 
 Open **Tools &gt; YKYToolkit &gt; Script Browser**.
 
+![Script Browser window](/yky-toolkit/script-browser.png)
+
 ## Sources and scope
 
 **Script Browser** scans every `.cs` script under `Assets/` and `Packages/`, including local and embedded packages. For

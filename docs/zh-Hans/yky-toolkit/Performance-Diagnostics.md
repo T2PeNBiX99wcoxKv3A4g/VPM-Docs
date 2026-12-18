@@ -4,6 +4,8 @@
 
 从 **Tools &gt; YKYToolkit &gt; Performance Diagnostics** 打开。
 
+![性能诊断窗口](/yky-toolkit/performance-diagnostics.png)
+
 窗口包含三个选项卡：**概览**、**场景复杂度** 和 **项目资源**。两项扫描只在按下对应按钮时运行，并显示可取消的进度条；打开窗口时不会自动扫描。
 
 ## 概览

@@ -8,6 +8,8 @@ the prefab in a scene and configure or override the component on that scene inst
 
 Open **Tools &gt; YKYToolkit &gt; Avatar Batch Uploader**.
 
+![Avatar Batch Uploader window](/yky-toolkit/avatar-batch-uploader.png)
+
 ## Requirements
 
 - The VRChat Avatars SDK (`com.vrchat.avatars`) must be installed. It is a soft dependency: the package does not

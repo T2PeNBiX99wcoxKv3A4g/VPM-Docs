@@ -4,6 +4,8 @@
 
 **Tools &gt; YKYToolkit &gt; Script Browser** から開きます。
 
+![スクリプトブラウザーウィンドウ](/yky-toolkit/script-browser.png)
+
 ## 対象と範囲
 
 **スクリプトブラウザー** は `Assets/` と `Packages/` の下にあるすべての `.cs` スクリプトをスキャンします。ローカルパッケージと埋め込みパッケージも含みます。Package Manager でインストールしたレジストリパッケージのスクリプトは、解決済みのパッケージキャッシュから読み込み、Unity の `Packages/<name>/...` アセットパスに割り当てます。

@@ -4,6 +4,8 @@
 
 从 **Tools &gt; YKYToolkit &gt; Event Leak Detector** 打开。
 
+![事件泄漏检测器窗口](/yky-toolkit/event-leak-detector.png)
+
 ## 扫描范围
 
 | 开关 | 扫描内容 |

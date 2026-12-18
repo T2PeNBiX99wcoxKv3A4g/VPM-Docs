@@ -4,6 +4,8 @@
 
 **Tools &gt; YKYToolkit &gt; Event Leak Detector** から開きます。
 
+![イベントリーク検出ウィンドウ](/yky-toolkit/event-leak-detector.png)
+
 ## スキャン範囲
 
 | トグル | スキャン対象 |
