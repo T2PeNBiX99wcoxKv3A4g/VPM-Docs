@@ -106,20 +106,20 @@ one scene-only entry per scene avatar GameObject:
   and updated automatically by thumbnail actions (Select Image / Capture In Scene / Clear) and by metadata or
   project-tag edits. Saving a scene also syncs the registry for its components. The window can therefore list, filter
   and preview avatars from the cached metadata without opening their scenes.
-- There are no prefab-asset entries, enums or source-kind fields. Each prefab instance placed in a scene is registered
-  as its own scene entry, and each scene instance gets a unique uploader ID override in the scene as needed. Older
-  registry data using the former prefab-asset format is discarded and rebuilt automatically on load; project tags are
-  kept. There is no prefab-asset compatibility.
+- There are no prefab-asset entries or source-kind fields. Each prefab instance placed in a scene is registered as its
+  own scene entry, and each scene instance gets a unique uploader ID override in the scene as needed. Legacy entries
+  pointing to prefab assets are removed automatically when the registry is loaded.
 
-The window's **Refresh** no longer opens every saved `.unity` scene one by one. It scans currently open scenes, updates
-their entries and caches, and saves dirty open scenes before refreshing their changes. New uploader ID overrides or
-normalized project tags applied during registration are saved back to the open scene as needed. It removes stale
-entries whose scene asset no longer exists or, for currently open scenes, whose component was removed. Entries for
-closed scenes
-remain in the registry asset from automatic registration; their cached name, thumbnail and tags stay available
-without opening the scene. A project tag still assigned on a component is registered again when the component is
-updated or its scene is saved or refreshed, even after it was removed from the registry with **Remove Tag**. To remove
-a tag from one avatar, use **Remove** in its Inspector.
+The window's **Refresh** performs an exhaustive scan: it scans currently open scenes, and opens every other saved
+`.unity` scene under `Assets/` additively one at a time, registers/updates its avatar GameObjects and cached metadata,
+then closes the scene again (releasing unused assets and running GC after closing). Closed scenes are saved when
+registration had to assign a new uploader ID override or normalize project tags, and dirty open scenes are saved
+before their changes are refreshed. It removes stale entries whose scene asset no longer exists or whose component was
+removed. In normal use you do not need Refresh to list or preview closed-scene avatars: adding or editing a component
+automatically writes its entry and cached name, thumbnail path and project tags into the registry asset, so the window
+can work from the cache without opening scenes. A project tag still assigned on a component is registered again when
+the component is updated or its scene is saved or refreshed, even after it was removed from the registry with
+**Remove Tag**. To remove a tag from one avatar, use **Remove** in its Inspector.
 
 If another asset already exists at the registry path, the registry cannot be saved; the toolkit logs an error and uses
 a temporary in-memory registry until that asset is moved or removed.
