@@ -25,9 +25,9 @@ public static Task InstallAsync(string[] packages)
 public static Task InstallAsync(string[] packages, CancellationToken token)
 ```
 
-安装给定的包，并在每个条目都安装或跳过之后完成。无参数重载会传入 `CancellationToken.None`。
+通过一次 UPM 请求安装给定的包，并在请求结束后完成。所有未跳过的包会一起解析，因此只需一次编译与域重载即可更新整批包。无参数重载会传入 `CancellationToken.None`。
 
-每个条目会按 `@` 拆分。已安装在所要求版本的条目会被跳过，只写 `name` 而包已安装任何版本的条目也一样；两者都会被记录并显示在进度条中。失败的条目会用 `Utils.LogError` 记录，其余条目仍会处理。
+标识符会拆分为包名和可选、以数字开头的 `@version` 后缀；路径中包含 `@` 的 git URL 会保持完整。已安装在所要求版本的条目会被跳过，只写 `name` 而包已安装任何版本的条目也一样；跳过会记录日志。请求失败时会用 `Utils.LogError` 记录。
 
 取消 `token`（或点击取消按钮）会停止操作而不抛出异常，进度条则以取消状态关闭。
 
@@ -46,7 +46,7 @@ public static Task RemoveAsync(string[] packages)
 public static Task RemoveAsync(string[] packages, CancellationToken token)
 ```
 
-移除给定的包名，并在全部处理完成后结束。失败的包会被记录，其余包仍会处理。取消 `token` 会停止操作而不抛出异常，进度条则以取消状态关闭。共用的锁在这里同样适用。
+通过一次 UPM 请求移除给定的包名，并在请求结束后完成。当前未安装的条目会在发送请求前记录并跳过。取消 `token` 会停止操作而不抛出异常，进度条则以取消状态关闭。共用的锁在这里同样适用。
 
 ## UpdateAsync
 
@@ -76,7 +76,7 @@ public static Task UpgradeAsync()
 public static Task UpgradeAsync(CancellationToken token)
 ```
 
-检查更新并安装找到的项，在两个步骤都完成后结束。所有包都是最新，或已有安装、移除或升级正在运行时，不做任何事。令牌会停止更新检查或后续的安装而不抛出异常。
+检查更新并通过一次 UPM 请求一起安装所有过期包，在两个步骤都完成后结束。所有包都是最新，或已有安装、移除或升级正在运行时，不做任何事。令牌会停止更新检查或后续的安装而不抛出异常。
 
 ```csharp
 await UpmInstaller.UpgradeAsync();

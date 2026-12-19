@@ -25,9 +25,9 @@ public static Task InstallAsync(string[] packages)
 public static Task InstallAsync(string[] packages, CancellationToken token)
 ```
 
-Installs the given packages and completes when every entry was installed or skipped. The parameterless overload passes `CancellationToken.None`.
+Installs the given packages in one UPM request and completes when the request finishes. All packages that are not skipped are resolved together, so a single compile and domain reload updates the whole batch. The parameterless overload passes `CancellationToken.None`.
 
-Each entry is split on `@`. An entry whose package is already installed at the requested version is skipped, and so is a `name` entry whose package is installed at any version; both are logged and reported in the progress bar. A failed entry is logged with `Utils.LogError` and the remaining entries are still processed.
+Identifiers are split into a package name and an optional numeric `@version` suffix; git URLs with `@` inside their path stay intact. An entry whose package is already installed at the requested version is skipped, and so is a `name` entry whose package is installed at any version; skips are logged. A failed request is logged with `Utils.LogError`.
 
 Cancelling `token` (or the cancel button) stops the operation without throwing, and the progress bar closes as cancelled.
 
@@ -46,7 +46,7 @@ public static Task RemoveAsync(string[] packages)
 public static Task RemoveAsync(string[] packages, CancellationToken token)
 ```
 
-Removes the given package names and completes when all of them were processed. A failed package is logged and the remaining ones are still processed. Cancelling `token` stops the operation without throwing, and the progress bar closes as cancelled. The shared lock applies here too.
+Removes the given package names in one UPM request and completes when the request finishes. Entries that are not currently installed are logged and skipped before the request is sent. Cancelling `token` stops the operation without throwing, and the progress bar closes as cancelled. The shared lock applies here too.
 
 ## UpdateAsync
 
@@ -76,7 +76,7 @@ public static Task UpgradeAsync()
 public static Task UpgradeAsync(CancellationToken token)
 ```
 
-Checks for updates and installs what it found, completing after both steps. Does nothing when every package is up to date or when an install, removal or upgrade is already running. The token stops the update check or the following install without throwing.
+Checks for updates and installs every outdated package together in one UPM request, completing after both steps. Does nothing when every package is up to date or when an install, removal or upgrade is already running. The token stops the update check or the following install without throwing.
 
 ```csharp
 await UpmInstaller.UpgradeAsync();

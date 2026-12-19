@@ -25,9 +25,9 @@ public static Task InstallAsync(string[] packages)
 public static Task InstallAsync(string[] packages, CancellationToken token)
 ```
 
-安裝指定的套件，並在每個項目都安裝或略過後完成。無參數多載會傳入 `CancellationToken.None`。
+透過單次 UPM 要求安裝指定的套件，並在要求結束後完成。所有未略過的套件會一起解析，因此只需一次編譯與網域重新載入即可更新整批套件。無參數多載會傳入 `CancellationToken.None`。
 
-每個項目會以 `@` 分割。已安裝在所要求版本的項目會被略過，只寫 `name` 而套件已安裝任何版本的項目也一樣；兩者都會記錄並顯示在進度條中。失敗的項目會以 `Utils.LogError` 記錄，其餘項目仍會處理。
+識別碼會拆分為套件名稱與可選、以數字開頭的 `@version` 後綴；路徑中包含 `@` 的 git URL 會保持完整。已安裝在所要求版本的項目會被略過，只寫 `name` 而套件已安裝任何版本的項目也一樣；略過會寫入記錄。要求失敗時會以 `Utils.LogError` 記錄。
 
 取消 `token`（或按下取消按鈕）會停止操作而不拋出例外，進度條則以取消狀態關閉。
 
@@ -46,7 +46,7 @@ public static Task RemoveAsync(string[] packages)
 public static Task RemoveAsync(string[] packages, CancellationToken token)
 ```
 
-移除指定的套件名稱，並在全部處理完成後結束。失敗的套件會被記錄，其餘套件仍會處理。取消 `token` 會停止操作而不拋出例外，進度條則以取消狀態關閉。共用的鎖在這裡同樣適用。
+透過單次 UPM 要求移除指定的套件名稱，並在要求結束後完成。目前未安裝的項目會在傳送要求前記錄並略過。取消 `token` 會停止操作而不拋出例外，進度條則以取消狀態關閉。共用的鎖在這裡同樣適用。
 
 ## UpdateAsync
 
@@ -76,7 +76,7 @@ public static Task UpgradeAsync()
 public static Task UpgradeAsync(CancellationToken token)
 ```
 
-檢查更新並安裝找到的項目，在兩個步驟都完成後結束。所有套件都是最新，或已有安裝、移除或升級正在執行時，不做任何事。權杖會停止更新檢查或後續的安裝而不拋出例外。
+檢查更新並透過單次 UPM 要求一起安裝所有過期套件，在兩個步驟都完成後結束。所有套件都是最新，或已有安裝、移除或升級正在執行時，不做任何事。權杖會停止更新檢查或後續的安裝而不拋出例外。
 
 ```csharp
 await UpmInstaller.UpgradeAsync();
