@@ -4,7 +4,7 @@ Dynamics 元件是 VRChat PhysBone 與 Contact 的編輯階段包裝元件。把
 
 Phys Bone 與 Contact 包裝元件只有在安裝 VRChat SDK 基礎套件（`com.vrchat.base`，定義 `MAEX_VRCSDK3_BASE`）時才會被編譯與轉換，且轉換流程會針對 VRChat Avatar 3.0 建置執行。轉換會在 Modular Avatar 之前的 NDMF **Generating** 階段執行，並且先轉換碰撞體再轉換 Phys Bone，讓 Phys Bone 能解析其碰撞體清單。元件值與預設值都與對應的 VRChat 元件相同，因此建置時會依名稱把它們複製過去。
 
-四個 **Root Transform Path** 元件是已經放在虛擬形象上的 VRChat 動態元件的獨立輔助工具：它們把根 Transform 存成物件路徑參照，並在建置期間改寫被參照之 VRChat 元件的 `rootTransform`，而不是保留直接場景參照。
+四個 **Root Transform Path** 元件已棄用。現有元件在建置時仍然可以運作，但已從 Add Component 選單中隱藏；其檢視器提供按鈕以取代為對應的 MAEX 動態元件包裝器。
 
 ## MAEX Phys Bone
 
@@ -107,16 +107,25 @@ Phys Bone 與 Contact 包裝元件只有在安裝 VRChat SDK 基礎套件（`com
 
 建置時，流程會新增 `VRCPhysBoneCollider`，複製相符欄位並解析 **根 Transform**（退回包裝元件的 Transform）。如果 GameObject 已經有 `VRCPhysBoneCollider`，包裝元件會以非致命訊息略過並移除。
 
-## Root Transform Path 元件
+## Root Transform Path 元件（已棄用）
 
-這些元件會參照虛擬形象上的 VRChat 動態元件，並把其直接 `rootTransform` 參照替換成路徑參照。以 **Add Component &gt; Modular Avatar EX &gt; MAEX Phys Bone Root Transform Path**、**MAEX Phys Bone Collider Root Transform Path**、**MAEX Contact Sender Root Transform Path** 或 **MAEX Contact Receiver Root Transform Path** 新增。
+四個 **Root Transform Path** 元件已棄用，因為 MAEX 動態元件包裝器現在會自行將每個變換儲存為 `AvatarObjectReference`。現有元件在建置時仍然可以運作，但已從 Add Component 選單中隱藏；其檢視器提供按鈕以取代為對應的 MAEX 包裝器。
 
-| 元件 | 參照的 VRChat 元件 |
-| --- | --- |
-| `ModularAvatarExtensionsPhysBoneRootTransformPath` | `VRCPhysBone` |
-| `ModularAvatarExtensionsPhysBoneColliderRootTransformPath` | `VRCPhysBoneCollider` |
-| `ModularAvatarExtensionsContactSenderRootTransformPath` | `VRCContactSender` |
-| `ModularAvatarExtensionsContactReceiverRootTransformPath` | `VRCContactReceiver` |
+| 已棄用的元件 | 取代為 | 參照的 VRChat 元件 |
+| --- | --- | --- |
+| `ModularAvatarExtensionsPhysBoneRootTransformPath` | **MAEX Phys Bone** | `VRCPhysBone` |
+| `ModularAvatarExtensionsPhysBoneColliderRootTransformPath` | **MAEX Phys Bone Collider** | `VRCPhysBoneCollider` |
+| `ModularAvatarExtensionsContactSenderRootTransformPath` | **MAEX Contact Sender** | `VRCContactSender` |
+| `ModularAvatarExtensionsContactReceiverRootTransformPath` | **MAEX Contact Receiver** | `VRCContactReceiver` |
+
+檢視器會在舊版 **參照** 區段上方顯示 **已棄用的元件** 提示與 **取代為 MAEX ...** 按鈕。按下按鈕會在同一個復原群組中取代每個選取的元件：
+
+- 如果物件上有對應的 VRChat 元件（`VRCPhysBone`、`VRCPhysBoneCollider`、`VRCContactSender` 或 `VRCContactReceiver`），其設定與 Transform 參照會遷移到新的 MAEX 包裝器，並移除該 VRChat 元件。
+- 如果物件上沒有對應的 VRChat 元件，則會在相同 GameObject 上建立一個使用預設值的新 MAEX 包裝器。
+- 路徑元件的 **根 Transform** 參照會成為包裝器的 **根 Transform**。對於 Phys Bone，如果啟用了 **忽略 Transform** 或 **碰撞體**，其參照清單會取代包裝器的 `ignoreTransforms` 或 `colliders` 清單。
+- 移除已棄用的元件。
+
+當目標物件已有對應的 MAEX 包裝器、VRChat 元件不在虛擬形象下，或 VRChat 元件因參照位於虛擬形象之外而無法轉換時，取代按鈕會停用。
 
 四個元件都顯示 **參照** 區段，內含元件欄位（標示為 **Phys Bone**、**Phys Bone Collider**、**Contact Sender** 或 **Contact Receiver**）與 **根 Transform**（物件參照）。元件欄位為必填，未指派任何東西時會顯示「找不到必要的元件。」。當被參照的元件位於同一個 GameObject 且該處只有一個適合的元件時，元件列會自動隱藏；當包裝元件的元件欄位為空時，會從同一個 GameObject 自動填入。
 
@@ -127,8 +136,6 @@ Phys Bone 與 Contact 包裝元件只有在安裝 VRChat SDK 基礎套件（`com
 - 找不到目標元件——**Root Transform Not Found**（找不到 `{0}` 元件；請檢查元件路徑）；
 - 包裝元件具有無效的參照路徑——**Invalid Reference Path**（包裝元件在建置中略過；請檢查根 Transform 路徑）；
 - 路徑在虛擬形象根下找不到物件——**Reference Path Not Found**（在路徑「`{0}`」找不到任何東西；請檢查根 Transform 路徑）。
-
-你也可以在選取的物件上使用 **GameObject &gt; Modular Avatar EX &gt; Add Root Transform Path**，為其下每個目前具有根 Transform 的動態元件新增對應的路徑包裝元件。沒有根 Transform 的元件會略過；如果沒有新增任何東西，對話框會顯示提示。
 
 ### MAEX Phys Bone Root Transform Path
 

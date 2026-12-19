@@ -11,7 +11,7 @@ The components are available from the **Modular Avatar EX** menu in **Add Compon
 | Transform & hierarchy | Transform Lock, Transform Follower, Move To Root, Move To Root Of Reference, New Name, View Position, World Scale, Layer Index Control, MMD Layer Fix | [Transform and Hierarchy](./Transform-and-Hierarchy.md) |
 | Reactive objects | Param-Only Object, Local Only Object, Friends-Only Object, Preview Mode-Only Object, Turn On In Build, Turn Off In Build, Editor Only, Constraint Disabler | [Reactive Objects](./Reactive-Objects.md) |
 | Constraints | Parent Constraint, Position Constraint, Rotation Constraint, Scale Constraint, Aim Constraint, Look At Constraint | [Constraints](./Constraints.md) |
-| Dynamics | Phys Bone, Phys Bone Collider, Phys Bone Root Transform Path, Phys Bone Collider Root Transform Path, Contact Sender, Contact Receiver, Contact Sender Root Transform Path, Contact Receiver Root Transform Path | [Dynamics](./Dynamics.md) |
+| Dynamics | Phys Bone, Phys Bone Collider, Phys Bone Root Transform Path (deprecated), Phys Bone Collider Root Transform Path (deprecated), Contact Sender, Contact Receiver, Contact Sender Root Transform Path (deprecated), Contact Receiver Root Transform Path (deprecated) | [Dynamics](./Dynamics.md) |
 | Avatar & rendering | Head Chop, Change Material In Build (deprecated), d4rk Avatar Optimizer Exclude | [Avatar and Rendering](./Avatar-and-Rendering.md) |
 | Icons | Icon Generator, Icon Generator Of Reference, Icon Generator Target, Extra Data - With Shape Key | [Icon Generator](./Icons.md) |
 

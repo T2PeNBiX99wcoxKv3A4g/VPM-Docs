@@ -11,7 +11,7 @@ Modular Avatar Extensions 為 Modular Avatar 虛擬形象工作流程新增額�
 | Transform 與階層 | Transform Lock、Transform Follower、Move To Root、Move To Root Of Reference、New Name、View Position、World Scale、Layer Index Control、MMD Layer Fix | [Transform 與階層](./Transform-and-Hierarchy.md) |
 | 反應式物件 | Param-Only Object、Local Only Object、Friends-Only Object、Preview Mode-Only Object、Turn On In Build、Turn Off In Build、Editor Only、Constraint Disabler | [反應式物件](./Reactive-Objects.md) |
 | 約束 | Parent Constraint、Position Constraint、Rotation Constraint、Scale Constraint、Aim Constraint、Look At Constraint | [約束](./Constraints.md) |
-| 動態 | Phys Bone、Phys Bone Collider、Phys Bone Root Transform Path、Phys Bone Collider Root Transform Path、Contact Sender、Contact Receiver、Contact Sender Root Transform Path、Contact Receiver Root Transform Path | [動態](./Dynamics.md) |
+| 動態 | Phys Bone、Phys Bone Collider、Phys Bone Root Transform Path（已棄用）、Phys Bone Collider Root Transform Path（已棄用）、Contact Sender、Contact Receiver、Contact Sender Root Transform Path（已棄用）、Contact Receiver Root Transform Path（已棄用） | [動態](./Dynamics.md) |
 | 虛擬形象與算繪 | Head Chop、Change Material In Build（已棄用）、d4rk Avatar Optimizer Exclude | [虛擬形象與算繪](./Avatar-and-Rendering.md) |
 | 圖示 | Icon Generator、Icon Generator Of Reference、Icon Generator Target、Extra Data - With Shape Key | [圖示產生器](./Icons.md) |
 

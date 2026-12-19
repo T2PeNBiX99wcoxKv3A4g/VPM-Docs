@@ -4,7 +4,7 @@
 
 Phys Bone と Contact のラッパーは、VRChat SDK ベースパッケージ（`com.vrchat.base`、定義 `MAEX_VRCSDK3_BASE`）がインストールされている場合にのみコンパイルおよび変換され、変換パスは VRChat Avatar 3.0 のビルドで実行されます。変換は Modular Avatar より前の NDMF の **Generating** フェーズで実行され、コライダーは Phys Bone より先に変換されるので、Phys Bone はそのコライダー一覧を解決できます。コンポーネントの値と既定値は対応する VRChat コンポーネントと一致するため、ビルドは名前でそれらをコピーします。
 
-4 つの **Root Transform Path** コンポーネントは、すでにアバター上にある VRChat ダイナミクスコンポーネントのための別のヘルパーです: ルートトランスフォームをオブジェクトパス参照として保存し、直接のシーン参照を持つ代わりに、ビルド中に参照先の VRChat コンポーネントの `rootTransform` を書き換えます。
+4 つの **Root Transform Path** コンポーネントは非推奨です。既存のコンポーネントはビルド時に引き続き動作しますが、Add Component メニューからは非表示になり、インスペクターの置き換えボタンから対応する MAEX ダイナミクスラッパーに移行できます。
 
 ## MAEX Phys Bone
 
@@ -107,16 +107,25 @@ Phys Bone と Contact のラッパーは、VRChat SDK ベースパッケージ�
 
 ビルド時、パスは `VRCPhysBoneCollider` を追加し、一致するフィールドをコピーし、**ルートトランスフォーム** を解決して（ラッパーのトランスフォームにフォールバックします）、ラッパーを削除します。GameObject にすでに `VRCPhysBoneCollider` がある場合、ラッパーは致命的ではないメッセージとともにスキップされ、削除されます。
 
-## Root Transform Path コンポーネント
+## Root Transform Path コンポーネント（非推奨）
 
-これらのコンポーネントはアバター上の VRChat ダイナミクスコンポーネントを参照し、その直接の `rootTransform` 参照をパス参照に置き換えます。**Add Component &gt; Modular Avatar EX &gt; MAEX Phys Bone Root Transform Path**、**MAEX Phys Bone Collider Root Transform Path**、**MAEX Contact Sender Root Transform Path**、**MAEX Contact Receiver Root Transform Path** から追加します。
+4 つの **Root Transform Path** コンポーネントは非推奨です。MAEX ダイナミクスラッパーがすべてのトランスフォームを自身で `AvatarObjectReference` として保持するようになったためです。既存のコンポーネントはビルド時に引き続き動作しますが、Add Component メニューには表示されず、対応する MAEX ラッパーへの置き換えボタンをインスペクターに表示します。
 
-| コンポーネント | 参照する VRChat コンポーネント |
-| --- | --- |
-| `ModularAvatarExtensionsPhysBoneRootTransformPath` | `VRCPhysBone` |
-| `ModularAvatarExtensionsPhysBoneColliderRootTransformPath` | `VRCPhysBoneCollider` |
-| `ModularAvatarExtensionsContactSenderRootTransformPath` | `VRCContactSender` |
-| `ModularAvatarExtensionsContactReceiverRootTransformPath` | `VRCContactReceiver` |
+| 非推奨コンポーネント | 置き換え先 | 参照する VRChat コンポーネント |
+| --- | --- | --- |
+| `ModularAvatarExtensionsPhysBoneRootTransformPath` | **MAEX Phys Bone** | `VRCPhysBone` |
+| `ModularAvatarExtensionsPhysBoneColliderRootTransformPath` | **MAEX Phys Bone Collider** | `VRCPhysBoneCollider` |
+| `ModularAvatarExtensionsContactSenderRootTransformPath` | **MAEX Contact Sender** | `VRCContactSender` |
+| `ModularAvatarExtensionsContactReceiverRootTransformPath` | **MAEX Contact Receiver** | `VRCContactReceiver` |
+
+インスペクターは従来の **参照** セクションの上に **非推奨のコンポーネント** の通知と **MAEX ... に置き換える** ボタンを表示します。ボタンをクリックすると、選択した各コンポーネントが 1 つの Undo グループで置き換えられます:
+
+- オブジェクトに対応する VRChat コンポーネント（`VRCPhysBone`、`VRCPhysBoneCollider`、`VRCContactSender`、`VRCContactReceiver`）がある場合、その設定とトランスフォーム参照は新しい MAEX ラッパーに移され、VRChat コンポーネントは削除されます。
+- オブジェクトに対応する VRChat コンポーネントがない場合、既定値の新しい MAEX ラッパーが同じ GameObject に作成されます。
+- パスコンポーネントの **ルート・トランスフォーム** 参照はラッパーの **ルート・トランスフォーム** になります。Phys Bone では、**無視する Transform** または **コライダー** が有効な場合、その参照一覧がラッパーの `ignoreTransforms` または `colliders` 一覧を置き換えます。
+- 非推奨コンポーネントは削除されます。
+
+置き換えボタンは、対象オブジェクトにすでに対応する MAEX ラッパーがある場合、VRChat コンポーネントがアバターの下にない場合、または参照がアバター外にあるため VRChat コンポーネントを変換できない場合に無効になります。
 
 4 つすべてが **参照** セクションを表示し、コンポーネントフィールド（**フィズボーン**、**フィズボーン・コライダー**、**コンタクト・センダー**、または **コンタクト・レシーバー** とラベル付けされています）と **ルート・トランスフォーム**（オブジェクト参照）があります。コンポーネントフィールドは必須で、何も割り当てられていないときは「必要なコンポーネントが見つかりません。」と表示します。参照されたコンポーネントが同じ GameObject 上にあり、そこに適したコンポーネントが 1 つしかない場合、コンポーネント行は自動的に非表示になります。ラッパーのコンポーネントフィールドが空のときは、同じ GameObject から自身で補完します。
 
@@ -127,8 +136,6 @@ Phys Bone と Contact のラッパーは、VRChat SDK ベースパッケージ�
 - ターゲットコンポーネントが見つからない — **ルートトランスフォームが見つかりません**（「{0} コンポーネントが見つかりません。」。コンポーネントのパスを確認してください）;
 - ラッパーに無効な参照パスがある — **無効な参照パス**（ラッパーはビルドでスキップされます。ルートトランスフォームのパスを確認してください）;
 - パスがアバタールートの下でオブジェクトを見つけられない — **参照パスが見つかりません**（「パス『{0}』に一致するものが見つかりません。」。ルートトランスフォームのパスを確認してください）。
-
-選択したオブジェクトで **GameObject &gt; Modular Avatar EX &gt; Add Root Transform Path** を使うと、その下にある現在ルートトランスフォームを持つすべてのダイナミクスコンポーネントに対して、対応するパスラッパーを追加することもできます。ルートトランスフォームを持たないコンポーネントはスキップされ、何も追加されなかった場合はその旨を伝えるダイアログが表示されます。
 
 ### MAEX Phys Bone Root Transform Path
 

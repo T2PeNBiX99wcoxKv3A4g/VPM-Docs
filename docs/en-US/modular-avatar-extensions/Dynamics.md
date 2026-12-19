@@ -4,7 +4,7 @@ The dynamics components are editor-time wrappers for VRChat PhysBones and Contac
 
 The Phys Bone and Contact wrappers are compiled and converted only when the VRChat SDK base packages (`com.vrchat.base`, define `MAEX_VRCSDK3_BASE`) are installed, and the conversion pass runs for VRChat Avatar 3.0 builds. The conversion runs in the NDMF **Generating** phase before Modular Avatar, and colliders are converted before Phys Bones so the Phys Bone can resolve its collider list. The component values and defaults match the corresponding VRChat components, so the build copies them across by name.
 
-The four **Root Transform Path** components are a separate helper for VRChat dynamics components that are already on the avatar: they store a root transform as an object path reference and rewrite the referenced VRChat component's `rootTransform` during the build, instead of holding a direct scene reference.
+The four **Root Transform Path** components are deprecated. Existing components still work at build, but they are hidden from the Add Component menu; their Inspectors offer a replacement button that moves them to the matching MAEX dynamics wrapper.
 
 ## MAEX Phys Bone
 
@@ -107,16 +107,25 @@ Add with **Add Component &gt; Modular Avatar EX &gt; MAEX Phys Bone Collider**. 
 
 At build the pass adds a `VRCPhysBoneCollider`, copies matching fields and resolves **Root Transform** (falling back to the wrapper's transform). If the GameObject already has a `VRCPhysBoneCollider`, the wrapper is skipped with a non-fatal message and removed.
 
-## Root Transform Path components
+## Root Transform Path components (deprecated)
 
-These components reference a VRChat dynamics component on the avatar and replace its direct `rootTransform` reference with a path reference. Add them with **Add Component &gt; Modular Avatar EX &gt; MAEX Phys Bone Root Transform Path**, **MAEX Phys Bone Collider Root Transform Path**, **MAEX Contact Sender Root Transform Path** or **MAEX Contact Receiver Root Transform Path**.
+The four **Root Transform Path** components are deprecated because the MAEX dynamics wrappers now keep every transform as an `AvatarObjectReference` themselves. Existing components still work at build, but they are hidden from the Add Component menu; replace them with the matching MAEX wrapper.
 
-| Component | Referenced VRChat component |
-| --- | --- |
-| `ModularAvatarExtensionsPhysBoneRootTransformPath` | `VRCPhysBone` |
-| `ModularAvatarExtensionsPhysBoneColliderRootTransformPath` | `VRCPhysBoneCollider` |
-| `ModularAvatarExtensionsContactSenderRootTransformPath` | `VRCContactSender` |
-| `ModularAvatarExtensionsContactReceiverRootTransformPath` | `VRCContactReceiver` |
+| Deprecated component | Replaced with | Referenced VRChat component |
+| --- | --- | --- |
+| `ModularAvatarExtensionsPhysBoneRootTransformPath` | **MAEX Phys Bone** | `VRCPhysBone` |
+| `ModularAvatarExtensionsPhysBoneColliderRootTransformPath` | **MAEX Phys Bone Collider** | `VRCPhysBoneCollider` |
+| `ModularAvatarExtensionsContactSenderRootTransformPath` | **MAEX Contact Sender** | `VRCContactSender` |
+| `ModularAvatarExtensionsContactReceiverRootTransformPath` | **MAEX Contact Receiver** | `VRCContactReceiver` |
+
+The Inspector shows a **Deprecated component** notice above the legacy **References** section with a **Replace with MAEX ...** button. Clicking the button replaces each selected component in one undo group:
+
+- If the object has the matching VRChat component (`VRCPhysBone`, `VRCPhysBoneCollider`, `VRCContactSender` or `VRCContactReceiver`), its settings and transform references are moved into the new MAEX wrapper and the VRChat component is removed.
+- If the object does not have the matching VRChat component, a new MAEX wrapper with default values is created on the same GameObject.
+- The path component's **Root Transform** reference becomes the wrapper's **Root Transform**. For Phys Bone, if **Ignored Transforms** or **Colliders** is enabled, its reference list replaces the wrapper's `ignoreTransforms` or `colliders` list.
+- The deprecated component is removed.
+
+The replacement button is disabled when the target object already has the matching MAEX wrapper, when the VRChat component is not under an avatar, or when the VRChat component cannot be converted because its references are outside the avatar.
 
 All four show a **References** section with a component field (labelled **Phys Bone**, **Phys Bone Collider**, **Contact Sender** or **Contact Receiver**) and **Root Transform** (an object reference). The component field is required and shows “The required component was not found.” when nothing is assigned. When the referenced component is on the same GameObject and there is only one suitable component there, the component row is hidden automatically; when the wrapper's component field is empty it fills itself from the same GameObject.
 
@@ -127,8 +136,6 @@ At build, **Root Transform Path** pass runs during **Generating**, after the dyn
 - the target component cannot be found — **Root Transform Not Found** (“Can't find a {0} component.”; check the component path);
 - the wrapper has an invalid reference path — **Invalid Reference Path** (the wrapper is skipped in the build; check the root transform path);
 - the path does not find an object under the avatar root — **Reference Path Not Found** (“Can't find anything at path '{0}'.”; check the root transform path).
-
-You can also use **GameObject &gt; Modular Avatar EX &gt; Add Root Transform Path** on a selected object to add the matching path wrapper for every dynamics component under it that currently has a root transform. Components with no root transform are skipped; if nothing is added, a dialog says so.
 
 ### MAEX Phys Bone Root Transform Path
 

@@ -11,7 +11,7 @@ Modular Avatar Extensions は、Modular Avatar のアバターワークフロー
 | Transform と階層 | Transform Lock、Transform Follower、Move To Root、Move To Root Of Reference、New Name、View Position、World Scale、Layer Index Control、MMD Layer Fix | [Transform と階層](./Transform-and-Hierarchy.md) |
 | リアクティブオブジェクト | Param-Only Object、Local Only Object、Friends-Only Object、Preview Mode-Only Object、Turn On In Build、Turn Off In Build、Editor Only、Constraint Disabler | [リアクティブオブジェクト](./Reactive-Objects.md) |
 | コンストレイント | Parent Constraint、Position Constraint、Rotation Constraint、Scale Constraint、Aim Constraint、Look At Constraint | [コンストレイント](./Constraints.md) |
-| ダイナミクス | Phys Bone、Phys Bone Collider、Phys Bone Root Transform Path、Phys Bone Collider Root Transform Path、Contact Sender、Contact Receiver、Contact Sender Root Transform Path、Contact Receiver Root Transform Path | [ダイナミクス](./Dynamics.md) |
+| ダイナミクス | Phys Bone、Phys Bone Collider、Phys Bone Root Transform Path（非推奨）、Phys Bone Collider Root Transform Path（非推奨）、Contact Sender、Contact Receiver、Contact Sender Root Transform Path（非推奨）、Contact Receiver Root Transform Path（非推奨） | [ダイナミクス](./Dynamics.md) |
 | アバターとレンダリング | Head Chop、Change Material In Build（非推奨）、d4rk Avatar Optimizer Exclude | [アバターとレンダリング](./Avatar-and-Rendering.md) |
 | アイコン | Icon Generator、Icon Generator Of Reference、Icon Generator Target、Extra Data - With Shape Key | [アイコンジェネレーター](./Icons.md) |
 
