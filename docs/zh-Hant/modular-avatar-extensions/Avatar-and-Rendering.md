@@ -5,11 +5,10 @@ Modular Avatar Extensions 在 **Add Component** 下的 **Modular Avatar EX** 選
 | 元件 | 選單項目 | 可用性 |
 | --- | --- | --- |
 | Head Chop | **Add Component &gt; Modular Avatar EX &gt; MAEX Head Chop** | VRChat SDK 基礎套件（`com.vrchat.base`） |
-| Change Material In Build | **Add Component &gt; Modular Avatar EX &gt; MAEX Change Material In Build** | 一律可用 |
-| GPU Instancing | **Add Component &gt; Modular Avatar EX &gt; MAEX GPU Instancing** | VRChat Avatars SDK（`com.vrchat.avatars`）用於建置流程 |
+| Change Material In Build（已棄用） | **Add Component &gt; Modular Avatar EX &gt; MAEX Change Material In Build** | 一律可用（已棄用；請改用 Modular Avatar 的 MA Material Swap） |
 | d4rk Avatar Optimizer Exclude | **Add Component &gt; Modular Avatar EX &gt; MAEX d4rk Avatar Optimizer Exclude** | 已安裝 d4rk Avatar Optimizer（`d4rkpl4y3r.d4rkavataroptimizer`） |
 
-四個元件都衍生自 `AvatarMaexComponent`，並標記為 `INDMFEditorOnly`，每個元件也都有 `[DisallowMultipleComponent]` 標記。套件最後的建置步驟會從建置後的虛擬形象移除這些元件，除非元件以 `DontDestroyOnBuild` 選擇退出（這四個當中只有 d4rk Avatar Optimizer Exclude 會如此）。檢視器使用套件的 UI Toolkit 版面，並跟隨套件語言選擇器選取的語言。
+三個元件都衍生自 `AvatarMaexComponent`，並標記為 `INDMFEditorOnly`，每個元件也都有 `[DisallowMultipleComponent]` 標記。套件最後的建置步驟會從建置後的虛擬形象移除這些元件，除非元件以 `DontDestroyOnBuild` 選擇退出（這三個當中只有 d4rk Avatar Optimizer Exclude 會如此）。檢視器使用套件的 UI Toolkit 版面，並跟隨套件語言選擇器選取的語言。
 
 ## MAEX Head Chop
 
@@ -78,11 +77,23 @@ Modular Avatar Extensions 在 **Add Component** 下的 **Modular Avatar EX** 選
 
 未傳入任何元件時會回報「沒有可轉換的內容。」
 
-## MAEX Change Material In Build
+## MAEX Change Material In Build（已棄用）
 
 ![MAEX Change Material In Build 檢視器](/modular-avatar-extensions/change-material-in-build.png)
 
-**Add Component &gt; Modular Avatar EX &gt; MAEX Change Material In Build** 會在虛擬形象建置時替換 `Renderer` 上的材質。把元件放在你想變更材質的 `Renderer` 所在同一個 GameObject 上；元件會在自己所在的物件上尋找 `Renderer`。
+**Add Component &gt; Modular Avatar EX &gt; MAEX Change Material In Build** 已棄用。請改用 Modular Avatar 的 **MA Material Swap**（`ModularAvatarMaterialSwap`）：它是反應式元件，因此可搭配 Modular Avatar 的反應式物件系統運作，並可由 Modular Avatar 的 Toggle 控制。
+
+檢視器頂端會顯示 **已棄用的元件** 提示，以及 **取代為 MA Material Swap** 按鈕。提示與按鈕由套件中可重複使用的 `MaexDeprecationNotice` UI 元素建構。按下按鈕會將每個選取的元件取代為相同 GameObject 上的 `ModularAvatarMaterialSwap`，並在同一個復原群組中移除已棄用的元件：
+
+- **Root** 設為指向相同 GameObject 的 `AvatarObjectReference`，因此交換只會套用到該物件及其子物件。
+- **Swaps** 會為每個被替換的槽新增一個項目，將目前指派給該槽的材質（`From`）對應到替換材質（`To`）。
+- **Quick Swap Mode** 設為 **None**。
+
+如果元件的 GameObject 上沒有 `Renderer`，就沒有可作為 `From` 的槽材質，按鈕會停用。
+
+由於 `ModularAvatarMaterialSwap` 依材質資產參照而非槽索引比對，**Root** 下所有使用相同 `From` 材質的槽（以及子渲染器）都會取得相同的 `To` 材質。如果相同材質出現在多個需要不同替換的槽中，或只想變更單一槽或物件，請在取代後調整產生的交換項目；Modular Avatar 的 **MA Material Setter** 可透過 `MaterialIndex` 指定特定的渲染器槽。
+
+現有元件仍會為了回溯相容性而繼續運作。
 
 檢視器顯示可重新排序的材質變更清單（`MaterialChangeData` 項目），底部有新增與移除按鈕。每個項目有兩列：
 
@@ -92,7 +103,7 @@ Modular Avatar Extensions 在 **Add Component** 下的 **Modular Avatar EX** 選
 
 如果同一個物件上找不到 `Renderer`，每個項目會顯示警告 **Renderer is not assigned or found in the target component.**。元件會保存一個快取的 `Renderer` 參照，並在元件被驗證時重新整理。在沒有自訂 UI 的預製體覆寫比較中，每個項目會退回其單純儲存的槽索引與材質欄位。
 
-### 建置流程
+### 舊版建置流程
 
 `ChangeMaterialInBuildPass` 會在 MAEX 外掛的 **Generating** 階段套用變更（外掛程式在所有平台執行；此階段在 Modular Avatar 的 **Transforming** 階段之前）：
 
@@ -103,32 +114,6 @@ Modular Avatar Extensions 在 **Add Component** 下的 **Modular Avatar EX** 選
 - 索引小於 `0` 或達到或超過材質槽數量的項目會回報為非致命錯誤。只會回報第一個無效項目，有效項目仍會被套用：
   - **Material Index Out Of Range**：「Material index {0} is out of range: the renderer has {1} material slots.」，其中 `{0}` 填入索引，`{1}` 填入槽數量。提示為「Pick a slot the renderer has, or add the material to it first.」
 - 每個有效項目會把替換材質寫入共用材質陣列中該項目的索引位置。沒有替換材質的項目會把該槽清成沒有材質。更新後的陣列會寫回 `renderer.sharedMaterials`，因此建置後虛擬形象的渲染器會使用替換材質；專案中的來源資產與建置外的場景渲染器不會被修改。
-
-## MAEX GPU Instancing
-
-![MAEX GPU Instancing 檢視器](/modular-avatar-extensions/gpu-instancing.png)
-
-**Add Component &gt; Modular Avatar EX &gt; MAEX GPU Instancing** 會在建置虛擬形象時，為虛擬形象使用的材質開啟 GPU instancing。此元件沒有設定。虛擬形象中任何位置的單一元件都會套用到整個虛擬形象，包括放在未啟用物件上的元件；不需要放在渲染器或任何特定物件上。
-
-檢視器顯示 **行為** 區段與資訊方塊：
-
-> 建置虛擬形象時，它使用的每個材質都會被替換成已開啟 GPU instancing 的副本。動畫切換到的材質也涵蓋在內，已經開啟 instancing 的材質則保持原樣。
-
-下方有一則提示：
-
-> 虛擬形象中任何位置的單一元件都會套用到整個虛擬形象。
-
-### 建置流程
-
-建置工作由 `GpuInstancingPass` 實作，只有在安裝 VRChat Avatars SDK 時才會編譯（`MAEX_VRCSDK3_AVATARS`），在 VRChat Avatar 3.0 平台上執行，並使用建置的動畫服務（`AnimatorServicesContext`）：
-
-- 如果虛擬形象階層中任何位置都沒有 `ModularAvatarExtensionsGpuInstancing` 元件（包括未啟用物件），流程會直接返回而不做任何變更。
-- 否則它會巡訪虛擬形象下的每個 `Renderer`，包括未啟用的渲染器，並查看 `renderer.sharedMaterials` 中的每個項目。材質會透過以來源材質為鍵的快取解析，因此被多個槽、渲染器或剪輯使用的材質會對應到單一副本：
-  - `null` 槽保持 `null`。
-  - 已經將 `enableInstancing` 設為 `true` 的材質會原樣使用；不會被複製或修改。
-  - 任何其他材質會以 `new Material(material) { enableInstancing = true }` 複製。副本會向建置資產儲存器註冊，並在渲染器上取代原始材質。
-- 由於材質是與其他所有使用者共用的專案資產，原始材質保持不變；只有副本會被建置後的虛擬形象使用。
-- 動畫剪輯也涵蓋在內。流程會從建置的動畫索引中解析物件參照曲線所參照的每個 `Material`，包括只出現在剪輯中而不在任何渲染器上的材質，然後改寫這些曲線，使動畫中的材質切換指向副本而不是原始材質。
 
 ## MAEX d4rk Avatar Optimizer Exclude
 

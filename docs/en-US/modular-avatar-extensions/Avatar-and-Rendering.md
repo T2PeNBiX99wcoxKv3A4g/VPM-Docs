@@ -5,11 +5,10 @@ Modular Avatar Extensions includes avatar and rendering helpers in the **Modular
 | Component | Menu item | Availability |
 | --- | --- | --- |
 | Head Chop | **Add Component &gt; Modular Avatar EX &gt; MAEX Head Chop** | VRChat SDK base (`com.vrchat.base`) |
-| Change Material In Build | **Add Component &gt; Modular Avatar EX &gt; MAEX Change Material In Build** | Always available |
-| GPU Instancing | **Add Component &gt; Modular Avatar EX &gt; MAEX GPU Instancing** | VRChat Avatars SDK (`com.vrchat.avatars`) for the build pass |
+| Change Material In Build (deprecated) | **Add Component &gt; Modular Avatar EX &gt; MAEX Change Material In Build** | Always available; deprecated in favor of Modular Avatar's MA Material Swap |
 | d4rk Avatar Optimizer Exclude | **Add Component &gt; Modular Avatar EX &gt; MAEX d4rk Avatar Optimizer Exclude** | d4rk Avatar Optimizer (`d4rkpl4y3r.d4rkavataroptimizer`) installed |
 
-All four components derive from `AvatarMaexComponent`, which is marked `INDMFEditorOnly`, and each component is marked `[DisallowMultipleComponent]`. The package's final build step removes these components from the built avatar unless the component opts out with `DontDestroyOnBuild` (only d4rk Avatar Optimizer Exclude does among these four). The Inspectors use the package's UI Toolkit layout and follow the language selected in the package's language picker.
+All three components derive from `AvatarMaexComponent`, which is marked `INDMFEditorOnly`, and each component is marked `[DisallowMultipleComponent]`. The package's final build step removes these components from the built avatar unless the component opts out with `DontDestroyOnBuild` (only d4rk Avatar Optimizer Exclude does among these three). The Inspectors use the package's UI Toolkit layout and follow the language selected in the package's language picker.
 
 ## MAEX Head Chop
 
@@ -78,11 +77,23 @@ A `VRCHeadChop` is converted only when all of these hold:
 
 Passing no component reports "There is nothing to convert."
 
-## MAEX Change Material In Build
+## MAEX Change Material In Build (deprecated)
 
 ![MAEX Change Material In Build inspector](/modular-avatar-extensions/change-material-in-build.png)
 
-**Add Component &gt; Modular Avatar EX &gt; MAEX Change Material In Build** replaces materials on a `Renderer` while the avatar is built. Place the component on the same GameObject as the `Renderer` whose materials you want to change; the component looks up the `Renderer` on its own object.
+**Add Component &gt; Modular Avatar EX &gt; MAEX Change Material In Build** is deprecated. Use Modular Avatar's **MA Material Swap** (`ModularAvatarMaterialSwap`) instead: it is a reactive component, so it works with Modular Avatar's reactive object system and can be controlled by Modular Avatar toggles.
+
+The Inspector shows a **Deprecated component** notice at the top with a **Replace with MA Material Swap** button. The notice and button are built from the package's reusable `MaexDeprecationNotice` UI element. Clicking the button replaces each selected component with a `ModularAvatarMaterialSwap` on the same GameObject and removes the deprecated component in one undo group:
+
+- **Root** is set to an `AvatarObjectReference` pointing at the same GameObject, so the swap only applies to that object and its children.
+- **Swaps** gets one entry per replaced slot, mapping the material currently assigned to that slot (`From`) to the replacement material (`To`).
+- **Quick Swap Mode** is set to **None**.
+
+The button is disabled when the component has no `Renderer` on its GameObject, because there is no slot material to use as `From`.
+
+`ModularAvatarMaterialSwap` matches materials by asset reference rather than by slot index: every slot (and child renderer under **Root**) that uses the same `From` material receives the same `To` material. If the same material appears in several slots that need different replacements, or only one slot or object should change, adjust the generated swap after replacing; Modular Avatar's **MA Material Setter** can target a specific renderer slot with `MaterialIndex`.
+
+Existing components keep working for backwards compatibility.
 
 The Inspector shows a reorderable list of material changes (`MaterialChangeData` entries) with add and remove buttons at the bottom. Each entry has two rows:
 
@@ -92,7 +103,7 @@ The Inspector shows a reorderable list of material changes (`MaterialChangeData`
 
 If no `Renderer` is found on the same object, each entry shows the warning **Renderer is not assigned or found in the target component.** The component keeps a cached `Renderer` reference that is refreshed when the component is validated. In a prefab override comparison, where the custom UI is not available, each entry falls back to its plain stored slot index and material fields.
 
-### Build pass
+### Legacy build pass
 
 `ChangeMaterialInBuildPass` applies the changes during the MAEX plugin's **Generating** phase (the plugin runs on all platforms; this phase is before Modular Avatar's **Transforming** phase):
 
@@ -103,32 +114,6 @@ If no `Renderer` is found on the same object, each entry shows the warning **Ren
 - An entry whose index is below `0` or at or beyond the number of material slots is reported as a non-fatal error. Only the first invalid entry is reported, and valid entries are still applied:
   - **Material Index Out Of Range**: "Material index {0} is out of range: the renderer has {1} material slots." with `{0}` filled by the index and `{1}` by the slot count. The hint is "Pick a slot the renderer has, or add the material to it first."
 - Each valid entry writes its replacement material into the shared material array at the entry's index. An entry left with no replacement material clears that slot to no material. The updated array is written back with `renderer.sharedMaterials`, so the built avatar's renderer uses the replacements; the project's source assets and the scene renderer outside the build are not modified.
-
-## MAEX GPU Instancing
-
-![MAEX GPU Instancing inspector](/modular-avatar-extensions/gpu-instancing.png)
-
-**Add Component &gt; Modular Avatar EX &gt; MAEX GPU Instancing** turns GPU instancing on for the materials the avatar uses when the avatar is built. The component has no settings. One component anywhere in the avatar applies to the whole avatar, including one on an inactive object; it does not need to be on a renderer or on any particular object.
-
-The Inspector shows a **Behaviour** section with an info box:
-
-> When the avatar is built, every material it uses is replaced by a copy with GPU instancing on. Materials an animation switches to are covered too, and materials that already have instancing are left as they are.
-
-Below it is a hint:
-
-> One of these anywhere in the avatar applies to the whole avatar.
-
-### Build pass
-
-The build work is implemented by `GpuInstancingPass`, which is compiled only when the VRChat Avatars SDK is installed (`MAEX_VRCSDK3_AVATARS`), runs on the VRChat Avatar 3.0 platform, and uses the build's animator services (`AnimatorServicesContext`):
-
-- If the avatar contains no `ModularAvatarExtensionsGpuInstancing` component anywhere in its hierarchy (inactive objects included), the pass returns without changing anything.
-- Otherwise it visits every `Renderer` under the avatar, including inactive ones, and looks at each entry in `renderer.sharedMaterials`. Materials are resolved through a cache keyed by the source material, so a material used by several slots, renderers, or clips maps to a single replacement:
-  - `null` slots stay `null`.
-  - A material that already has `enableInstancing` set to `true` is used as it is; it is not copied or modified.
-  - Any other material is copied with `new Material(material) { enableInstancing = true }`. The copy is registered with the build asset saver and replaces the original on the renderer.
-- Because a material is a project asset shared with everything else that uses it, the original is left untouched; only the copy is used by the built avatar.
-- Animation clips are covered too. The pass resolves every `Material` referenced by an object-reference curve in the build's animation index, including materials that appear only in clips and are not on any renderer, and then rewrites those curves so material swaps in animations point at the copy rather than the original.
 
 ## MAEX d4rk Avatar Optimizer Exclude
 

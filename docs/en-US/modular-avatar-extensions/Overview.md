@@ -12,14 +12,14 @@ The components are available from the **Modular Avatar EX** menu in **Add Compon
 | Reactive objects | Param-Only Object, Local Only Object, Friends-Only Object, Preview Mode-Only Object, Turn On In Build, Turn Off In Build, Editor Only, Constraint Disabler | [Reactive Objects](./Reactive-Objects.md) |
 | Constraints | Parent Constraint, Position Constraint, Rotation Constraint, Scale Constraint, Aim Constraint, Look At Constraint | [Constraints](./Constraints.md) |
 | Dynamics | Phys Bone, Phys Bone Collider, Phys Bone Root Transform Path, Phys Bone Collider Root Transform Path, Contact Sender, Contact Receiver, Contact Sender Root Transform Path, Contact Receiver Root Transform Path | [Dynamics](./Dynamics.md) |
-| Avatar & rendering | Head Chop, Change Material In Build, GPU Instancing, d4rk Avatar Optimizer Exclude | [Avatar and Rendering](./Avatar-and-Rendering.md) |
+| Avatar & rendering | Head Chop, Change Material In Build (deprecated), d4rk Avatar Optimizer Exclude | [Avatar and Rendering](./Avatar-and-Rendering.md) |
 | Icons | Icon Generator, Icon Generator Of Reference, Icon Generator Target, Extra Data - With Shape Key | [Icon Generator](./Icons.md) |
 
 ## How the components work
 
 - **Editor helpers**: components such as Transform Lock, Transform Follower, and the Icon Generator tools work in the editor and do not create runtime components.
 - **Build-time wrappers**: constraints, Phys Bones, contacts, Head Chop, and HeadChop-like wrappers convert into VRChat components during the NDMF/Modular Avatar build.
-- **Build-time changes**: reactive object components and build-state components (Turn On/Turn Off, New Name, Move To Root, Change Material, GPU Instancing, and so on) modify the avatar while it is built.
+- **Build-time changes**: reactive object components and build-state components (Turn On/Turn Off, New Name, Move To Root, Change Material (deprecated), and so on) modify the avatar while it is built.
 - **Clean-up**: MAEX components are removed from the built avatar by default. The `DontDestroyOnBuild` option on `AvatarMaexComponent` can keep a component if needed.
 
 The package uses Modular Avatar's NDMF build pipeline (`io.github.ykysnk.ModularAvatarExtensions`). Several features also require the VRChat SDK: avatar-only features are guarded by the VRChat Avatars SDK define, and the PhysBone/Contact/Head Chop conversions require the VRChat SDK base packages.

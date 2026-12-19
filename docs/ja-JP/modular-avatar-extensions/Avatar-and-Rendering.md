@@ -5,11 +5,10 @@ Modular Avatar Extensions には、**Add Component** の **Modular Avatar EX** �
 | コンポーネント | メニュー項目 | 利用条件 |
 | --- | --- | --- |
 | Head Chop | **Add Component &gt; Modular Avatar EX &gt; MAEX Head Chop** | VRChat SDK ベース（`com.vrchat.base`） |
-| Change Material In Build | **Add Component &gt; Modular Avatar EX &gt; MAEX Change Material In Build** | 常に利用可能 |
-| GPU Instancing | **Add Component &gt; Modular Avatar EX &gt; MAEX GPU Instancing** | ビルドパスには VRChat Avatars SDK（`com.vrchat.avatars`） |
+| Change Material In Build（非推奨） | **Add Component &gt; Modular Avatar EX &gt; MAEX Change Material In Build** | 常に利用可能（非推奨。Modular Avatar の MA Material Swap を使用してください） |
 | d4rk Avatar Optimizer Exclude | **Add Component &gt; Modular Avatar EX &gt; MAEX d4rk Avatar Optimizer Exclude** | d4rk Avatar Optimizer（`d4rkpl4y3r.d4rkavataroptimizer`）がインストールされていること |
 
-4 つのコンポーネントはすべて `AvatarMaexComponent` から派生し、`INDMFEditorOnly` でマークされています。また、各コンポーネントは `[DisallowMultipleComponent]` でマークされています。パッケージの最終ビルド手順は、コンポーネントが `DontDestroyOnBuild` でオプトアウトしない限り、ビルドされたアバターからこれらのコンポーネントを削除します（この 4 つの中では d4rk Avatar Optimizer Exclude のみがオプトアウトします）。インスペクターはパッケージの UI Toolkit レイアウトを使用し、パッケージの言語ピッカーで選択された言語に従います。
+3 つのコンポーネントはすべて `AvatarMaexComponent` から派生し、`INDMFEditorOnly` でマークされています。また、各コンポーネントは `[DisallowMultipleComponent]` でマークされています。パッケージの最終ビルド手順は、コンポーネントが `DontDestroyOnBuild` でオプトアウトしない限り、ビルドされたアバターからこれらのコンポーネントを削除します（この 3 つの中では d4rk Avatar Optimizer Exclude のみがオプトアウトします）。インスペクターはパッケージの UI Toolkit レイアウトを使用し、パッケージの言語ピッカーで選択された言語に従います。
 
 ## MAEX Head Chop
 
@@ -78,11 +77,23 @@ Modular Avatar Extensions には、**Add Component** の **Modular Avatar EX** �
 
 コンポーネントを渡さない場合は「There is nothing to convert.」を報告します。
 
-## MAEX Change Material In Build
+## MAEX Change Material In Build（非推奨）
 
 ![MAEX Change Material In Build インスペクター](/modular-avatar-extensions/change-material-in-build.png)
 
-**Add Component &gt; Modular Avatar EX &gt; MAEX Change Material In Build** は、アバターのビルド中に `Renderer` のマテリアルを置き換えます。マテリアルを変更したい `Renderer` と同じ GameObject にコンポーネントを配置してください。コンポーネントは自身のオブジェクト上の `Renderer` を探します。
+**Add Component &gt; Modular Avatar EX &gt; MAEX Change Material In Build** は非推奨です。代わりに Modular Avatar の **MA Material Swap**（`ModularAvatarMaterialSwap`）を使用してください。これはリアクティブコンポーネントなので、Modular Avatar のリアクティブオブジェクトシステムで動作し、Modular Avatar のトグルで制御できます。
+
+インスペクターの上部に **非推奨のコンポーネント** の通知と **MA Material Swap に置き換える** ボタンが表示されます。通知とボタンはパッケージの再利用可能な `MaexDeprecationNotice` UI 要素で作られています。ボタンをクリックすると、選択した各コンポーネントが同じ GameObject 上の `ModularAvatarMaterialSwap` に置き換えられ、非推奨のコンポーネントが 1 つの Undo グループで削除されます:
+
+- **Root** は同じ GameObject を指す `AvatarObjectReference` に設定されるため、置き換えはそのオブジェクトとその子だけに適用されます。
+- **Swaps** には置き換えたスロットごとに 1 つのエントリが入り、そのスロットに現在割り当てられているマテリアル（`From`）を置き換え用マテリアル（`To`）にマッピングします。
+- **Quick Swap Mode** は **None** に設定されます。
+
+コンポーネントの GameObject に `Renderer` がない場合、`From` に使うスロットのマテリアルがないため、ボタンは無効になります。
+
+`ModularAvatarMaterialSwap` はスロットインデックスではなくマテリアルのアセット参照で照合します。そのため、同じ `From` マテリアルを使う **Root** 以下のすべてのスロット（および子レンダラー）が同じ `To` マテリアルに置き換わります。同じマテリアルが複数のスロットに現れ、それぞれ異なる置き換えが必要な場合や、1 つのスロットまたはオブジェクトだけを変更したい場合は、置き換え後に生成されたスワップを調整してください。Modular Avatar の **MA Material Setter** は `MaterialIndex` で特定のレンダラースロットを対象にできます。
+
+既存のコンポーネントは後方互換性のために引き続き動作します。
 
 インスペクターは、マテリアル変更（`MaterialChangeData` エントリ）の並べ替え可能な一覧を、下部の追加と削除ボタンとともに表示します。各エントリには 2 つの行があります:
 
@@ -92,7 +103,7 @@ Modular Avatar Extensions には、**Add Component** の **Modular Avatar EX** �
 
 同じオブジェクトに `Renderer` が見つからない場合、各エントリに警告 **Renderer is not assigned or found in the target component.** が表示されます。コンポーネントはキャッシュされた `Renderer` 参照を保持し、コンポーネントが検証されるときに更新されます。カスタム UI が利用できないプレハブオーバーライドの比較では、各エントリは保存されたスロットインデックスとマテリアルフィールドの単純な表示にフォールバックします。
 
-### ビルドパス
+### 従来のビルドパス
 
 `ChangeMaterialInBuildPass` は MAEX プラグインの **Generating** フェーズ（プラグインはすべてのプラットフォームで実行され、このフェーズは Modular Avatar の **Transforming** フェーズより前です）に変更を適用します:
 
@@ -103,32 +114,6 @@ Modular Avatar Extensions には、**Add Component** の **Modular Avatar EX** �
 - インデックスが `0` 未満、またはマテリアルスロットの数以上のエントリは致命的ではないエラーとして報告されます。最初の無効なエントリのみが報告され、有効なエントリは引き続き適用されます:
   - **マテリアルのインデックスが範囲外です**: 「マテリアルのインデックス {0} は範囲外です（レンダラーのマテリアルは {1} 個）。」`{0}` にはインデックス、`{1}` にはスロット数が入ります。ヒントは「レンダラーにあるスロットを選ぶか、先にマテリアルを追加してください。」
 - 有効な各エントリは、そのエントリのインデックスにある共有マテリアル配列に置き換え用マテリアルを書き込みます。置き換え用マテリアルが残っていないエントリは、そのスロットをマテリアルなしにクリアします。更新された配列は `renderer.sharedMaterials` で書き戻されるので、ビルドされたアバターのレンダラーは置き換えを使います。プロジェクトのソースアセットとビルド外のシーンレンダラーは変更されません。
-
-## MAEX GPU Instancing
-
-![MAEX GPU Instancing インスペクター](/modular-avatar-extensions/gpu-instancing.png)
-
-**Add Component &gt; Modular Avatar EX &gt; MAEX GPU Instancing** は、アバターのビルド時にアバターが使うマテリアルの GPU インスタンシングを有効にします。このコンポーネントに設定はありません。アバター内のどこかにある 1 つのコンポーネントが、非アクティブなオブジェクト上のものであってもアバター全体に適用されます。レンダラー上や特定のオブジェクト上にある必要はありません。
-
-インスペクターには **動作** セクションがあり、情報ボックスが表示されます:
-
-> アバターのビルド時に、使用しているすべてのマテリアルを GPU Instancing を有効にしたコピーに置き換えます。アニメーションで切り替えるマテリアルも対象で、すでに有効なマテリアルはそのまま使われます。
-
-その下にヒントがあります:
-
-> アバター内のどこかに 1 つあれば、アバター全体に適用されます。
-
-### ビルドパス
-
-ビルド処理は `GpuInstancingPass` によって実装され、VRChat Avatars SDK がインストールされている場合（`MAEX_VRCSDK3_AVATARS`）にのみコンパイルされ、VRChat Avatar 3.0 プラットフォームで実行され、ビルドのアニメーターサービス（`AnimatorServicesContext`）を使用します:
-
-- アバターの階層内のどこにも `ModularAvatarExtensionsGpuInstancing` コンポーネントがない場合（非アクティブなオブジェクトも含む）、パスは何も変更せずに戻ります。
-- それ以外の場合は、アバターの下にあるすべての `Renderer` を非アクティブなものも含めて巡回し、`renderer.sharedMaterials` の各エントリを調べます。マテリアルはソースマテリアルをキーとするキャッシュを通じて解決されるため、複数のスロット、レンダラー、クリップで使われるマテリアルは 1 つの置き換えにマップされます:
-  - `null` のスロットは `null` のままです。
-  - すでに `enableInstancing` が `true` に設定されているマテリアルはそのまま使われ、コピーも変更もされません。
-  - それ以外のマテリアルは `new Material(material) { enableInstancing = true }` でコピーされます。コピーはビルドのアセットセーバーに登録され、レンダラー上の元のマテリアルを置き換えます。
-- マテリアルはそれを使う他のすべてと共有されるプロジェクトアセットであるため、元のマテリアルは変更されず、コピーのみがビルドされたアバターで使われます。
-- アニメーションクリップも対象です。パスはビルドのアニメーションインデックスでオブジェクト参照カーブから参照されるすべての `Material` を解決し（クリップにのみ現れてどのレンダラーにもないマテリアルも含む）、それらのカーブを書き換えて、アニメーションのマテリアル切り替えが元のマテリアルではなくコピーを指すようにします。
 
 ## MAEX d4rk Avatar Optimizer Exclude
 
