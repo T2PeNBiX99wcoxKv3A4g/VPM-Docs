@@ -9,7 +9,7 @@ export const site = {
     name: "VPM Documentation",
     tagline: "Documentation for the VPM packages.",
     description:
-        "Setup, usage and API documentation for the VPM packages: Localization, Utils and YKYToolKit.",
+        "Setup, usage and API documentation for the VPM packages: Localization, Utils, YKYToolKit and UI Toolkit Patches.",
     url: "https://t2penbix99wcoxkv3a4g.github.io/VPM-Docs/",
     repository: "https://github.com/T2PeNBiX99wcoxKv3A4g/VPM-Docs",
     languages: ["en-US", "ja-JP", "zh-Hans", "zh-Hant"],
@@ -148,6 +148,19 @@ export const site = {
                     ],
                 },
                 {id: "reference", docs: ["Features", "Transform-Inspector"]},
+            ],
+        },
+        {
+            id: "ui-toolkit-patches",
+            name: "UI Toolkit Patches",
+            package: "io.github.ykysnk.ui-toolkit-patches",
+            repository: "https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.UIToolkitPatches",
+            releases: "https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.UIToolkitPatches/releases",
+            // Sidebar order of the pages under docs/ui-toolkit-patches/<language>/.
+            groups: [
+                {id: "starting", docs: ["Overview", "Installation"]},
+                {id: "guide", docs: ["Animator-State-Machine-Inspector", "Prefab-Overrides-Window", "Prefab-Comparison", "Preferences"]},
+                {id: "reference", docs: ["Features"]},
             ],
         },
     ],
