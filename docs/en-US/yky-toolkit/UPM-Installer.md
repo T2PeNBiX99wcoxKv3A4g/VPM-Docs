@@ -11,14 +11,14 @@ list maker.
 
 ## Toolbar
 
-| Button                                      | Action                                                                |
-|---------------------------------------------|-----------------------------------------------------------------------|
-| Install                                     | Installs every package in the left list.                              |
-| Remove                                      | Removes the packages in the left list.                                |
-| Update                                      | Queries the registry and adds the packages that have a newer version. |
-| Clear                                       | Empties the left list.                                                |
-| Check update then upgrade all UPM packages  | Upgrades every installed package.                                     |
-| Import to maker                             | Copies the left list into the maker on the right.                     |
+| Button                                        | Action                                                                  |
+| --------------------------------------------- | ----------------------------------------------------------------------- |
+| Install                                       | Installs every package in the left list.                                |
+| Remove                                        | Removes the packages in the left list.                                  |
+| Check Updates                                 | Queries the registry and adds the packages that have a newer version.   |
+| Clear                                         | Empties the left list.                                                  |
+| Update All                                    | Upgrades every installed package.                                       |
+| Import to maker                               | Copies the left list into the maker on the right.                       |
 
 The button text follows the language chosen in [Preferences](./Preferences.md); the names above are the English ones.
 
