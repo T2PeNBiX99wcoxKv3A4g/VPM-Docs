@@ -21,7 +21,7 @@ export const labels = {
                 "ui-toolkit-patches":
                     "UI Toolkit-based replacements for Unity's Animator state machine inspector, Prefab Overrides window, and override comparison popup.",
                 "modular-avatar-extensions":
-                    "Modular Avatar extensions for the animator, constraints, dynamics, reactive objects, icon generation and more.",
+                    "Independent, unofficial Modular Avatar extensions for the animator, constraints, dynamics, reactive objects, icon generation and more.",
             },
             notes: {
                 localization:
@@ -29,7 +29,7 @@ export const labels = {
                 utils: "Every public type has its own page; the page title is the type name, so the sidebar is the type list.",
                 "ui-toolkit-patches": "The patches are enabled by default and can be turned off in Preferences.",
                 "modular-avatar-extensions":
-                    "Components are added from the **Modular Avatar EX** menu and are mostly converted to VRChat components or applied during avatar build with Modular Avatar.",
+                    "> **Disclaimer:** Modular Avatar Extensions (MAEX) is an independent, unofficial package built from scratch. The MAEX project and the Modular Avatar (MA) project are completely separate and unrelated; MAEX is not an official Modular Avatar package and is not affiliated with or endorsed by the Modular Avatar project or its authors.\n\nComponents are added from the **Modular Avatar EX** menu and are mostly converted to VRChat components or applied during avatar build with Modular Avatar.",
             },
         },
         group: {
@@ -81,7 +81,7 @@ export const labels = {
                 "ui-toolkit-patches":
                     "Unity の Animator ステートマシンインスペクター、Prefab Overrides ウィンドウ、オーバーライド比較ポップアップを UI Toolkit で置き換えます。",
                 "modular-avatar-extensions":
-                    "アニメーター、コンストレイント、ダイナミクス、リアクティブオブジェクト、アイコン生成などの Modular Avatar 拡張。",
+                    "アニメーター、コンストレイント、ダイナミクス、リアクティブオブジェクト、アイコン生成などのための、Modular Avatar 向けの独立した非公式拡張。",
             },
             notes: {
                 localization:
@@ -89,7 +89,7 @@ export const labels = {
                 utils: "公開型ごとに 1 ページあります。ページのタイトルが型名なので、サイドバーがそのまま型一覧になります。",
                 "ui-toolkit-patches": "パッチは既定で有効になっており、環境設定（Preferences）で無効にできます。",
                 "modular-avatar-extensions":
-                    "コンポーネントは **Modular Avatar EX** メニューから追加し、ほとんどが VRChat コンポーネントに変換されるか、Modular Avatar によるアバタービルド時に適用されます。",
+                    "> **免責事項:** Modular Avatar Extensions（MAEX）は、ゼロから作られた独立した非公式パッケージです。MAEX プロジェクトと Modular Avatar（MA）プロジェクトは完全に別個で無関係であり、MAEX は Modular Avatar の公式パッケージではなく、Modular Avatar プロジェクトやその作者とは提携・承認関係にありません。\n\nコンポーネントは **Modular Avatar EX** メニューから追加し、ほとんどが VRChat コンポーネントに変換されるか、Modular Avatar によるアバタービルド時に適用されます。",
             },
         },
         group: {
@@ -146,7 +146,7 @@ export const labels = {
                 "yky-toolkit": "包管理、导入追踪、文件夹图标、纹理容器、Animator 曲线与 Unity 资源监控等编辑器窗口。",
                 "ui-toolkit-patches": "使用 UI Toolkit 替换 Unity 的 Animator 状态机检查器、Prefab Overrides 窗口与覆盖比较弹出窗口。",
                 "modular-avatar-extensions":
-                    "用于动画控制器、约束、动态骨骼、响应式对象与图标生成等功能的 Modular Avatar 扩展。",
+                    "用于动画控制器、约束、动态骨骼、响应式对象与图标生成等功能的独立、非官方 Modular Avatar 扩展。",
             },
             notes: {
                 localization:
@@ -154,7 +154,7 @@ export const labels = {
                 utils: "每个公开类型各自一页，页面标题就是类名，因此侧边栏等同于类型清单。",
                 "ui-toolkit-patches": "补丁默认启用，可在 Preferences 中关闭。",
                 "modular-avatar-extensions":
-                    "组件可从 **Modular Avatar EX** 菜单添加，大多会转换为 VRChat 组件，或在配合 Modular Avatar 构建虚拟形象时应用。",
+                    "> **免责声明：** Modular Avatar Extensions（MAEX）是一个从零开始开发的独立非官方包。MAEX 项目与 Modular Avatar（MA）项目完全独立且无关；MAEX 不是 Modular Avatar 的官方包，与 Modular Avatar 项目及其作者没有任何关联或背书关系。\n\n组件可从 **Modular Avatar EX** 菜单添加，大多会转换为 VRChat 组件，或在配合 Modular Avatar 构建虚拟形象时应用。",
             },
         },
         group: {
@@ -211,7 +211,7 @@ export const labels = {
                 "yky-toolkit": "套件管理、匯入追蹤、資料夾圖示、貼圖容器、Animator 曲線與 Unity 資源監控等編輯器視窗。",
                 "ui-toolkit-patches": "使用 UI Toolkit 取代 Unity 的 Animator 狀態機檢查器、Prefab Overrides 視窗與覆寫比較彈出視窗。",
                 "modular-avatar-extensions":
-                    "用於動畫控制器、約束、動態骨骼、響應式物件與圖示產生器等功能的 Modular Avatar 擴充。",
+                    "用於動畫控制器、約束、動態骨骼、響應式物件與圖示產生器等功能的獨立、非官方 Modular Avatar 擴充。",
             },
             notes: {
                 localization:
@@ -219,7 +219,7 @@ export const labels = {
                 utils: "每個公開型別各自一頁，頁面標題就是類別名稱，因此側邊欄等同型別清單。",
                 "ui-toolkit-patches": "補丁預設啟用，可在 Preferences 中停用。",
                 "modular-avatar-extensions":
-                    "元件可從 **Modular Avatar EX** 選單新增，大多會轉換為 VRChat 元件，或在搭配 Modular Avatar 建置虛擬形象時套用。",
+                    "> **免責聲明：** Modular Avatar Extensions（MAEX）是一個從零開始開發的獨立非官方套件。MAEX 專案與 Modular Avatar（MA）專案完全獨立且無關；MAEX 不是 Modular Avatar 的官方套件，與 Modular Avatar 專案及其作者沒有任何關聯或背書關係。\n\n元件可從 **Modular Avatar EX** 選單新增，大多會轉換為 VRChat 元件，或在搭配 Modular Avatar 建置虛擬形象時套用。",
             },
         },
         group: {

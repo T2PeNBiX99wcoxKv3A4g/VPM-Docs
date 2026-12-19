@@ -2,7 +2,7 @@
 
 ![MAEX Change Material In Build インスペクター](/modular-avatar-extensions/change-material-in-build.png)
 
-**Add Component &gt; Modular Avatar EX &gt; MAEX Change Material In Build** は非推奨です。代わりに Modular Avatar の **MA Material Swap**（`ModularAvatarMaterialSwap`）を使用してください。これはリアクティブコンポーネントなので、Modular Avatar のリアクティブオブジェクトシステムで動作し、Modular Avatar のトグルで制御できます。
+**Add Component &gt; Modular Avatar EX &gt; MAEX Change Material In Build** は非推奨で、Add Component メニューからは非表示です。代わりに Modular Avatar の **MA Material Swap**（`ModularAvatarMaterialSwap`）を使用してください。これはリアクティブコンポーネントなので、Modular Avatar のリアクティブオブジェクトシステムで動作し、Modular Avatar のトグルで制御できます。
 
 インスペクターの上部に **非推奨のコンポーネント** の通知と **MA Material Swap に置き換える** ボタンが表示されます。通知とボタンはパッケージの再利用可能な `MaexDeprecationNotice` UI 要素で作られています。ボタンをクリックすると、選択した各コンポーネントが同じ GameObject 上の `ModularAvatarMaterialSwap` に置き換えられ、非推奨のコンポーネントが 1 つの Undo グループで削除されます:
 

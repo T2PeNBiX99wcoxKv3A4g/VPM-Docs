@@ -1,4 +1,4 @@
-# MAEX Contact Receiver Root Transform Path
+# MAEX Contact Receiver Root Transform Path（已棄用）
 
 ![MAEX Contact Receiver Root Transform Path 檢視器](/modular-avatar-extensions/contact-receiver-root-transform-path.png)
 

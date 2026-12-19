@@ -1,4 +1,4 @@
-# MAEX Phys Bone Root Transform Path
+# MAEX Phys Bone Root Transform Path (deprecated)
 
 ![MAEX Phys Bone Root Transform Path inspector](/modular-avatar-extensions/phys-bone-root-transform-path.png)
 

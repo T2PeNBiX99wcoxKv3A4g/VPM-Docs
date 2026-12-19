@@ -1,4 +1,4 @@
-# MAEX Phys Bone Root Transform Path
+# MAEX Phys Bone Root Transform Path（非推奨）
 
 ![MAEX Phys Bone Root Transform Path インスペクター](/modular-avatar-extensions/phys-bone-root-transform-path.png)
 

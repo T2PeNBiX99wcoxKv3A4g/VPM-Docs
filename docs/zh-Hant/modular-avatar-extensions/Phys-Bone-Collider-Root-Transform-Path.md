@@ -1,4 +1,4 @@
-# MAEX Phys Bone Collider Root Transform Path
+# MAEX Phys Bone Collider Root Transform Path（已棄用）
 
 ![MAEX Phys Bone Collider Root Transform Path 檢視器](/modular-avatar-extensions/phys-bone-collider-root-transform-path.png)
 

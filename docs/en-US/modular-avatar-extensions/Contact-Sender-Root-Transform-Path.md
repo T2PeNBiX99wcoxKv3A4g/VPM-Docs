@@ -1,4 +1,4 @@
-# MAEX Contact Sender Root Transform Path
+# MAEX Contact Sender Root Transform Path (deprecated)
 
 ![MAEX Contact Sender Root Transform Path inspector](/modular-avatar-extensions/contact-sender-root-transform-path.png)
 

@@ -1,5 +1,8 @@
 # 概觀
 
+> **免責聲明：** Modular Avatar Extensions（MAEX）是一個從零開始開發的獨立非官方套件。MAEX 專案與 Modular Avatar（MA）專案完全獨立且無關；MAEX 不是 Modular Avatar 的官方套件，與 Modular Avatar 專案及其作者沒有任何關聯或背書關係。
+
+
 Modular Avatar Extensions 為 Modular Avatar 虛擬形象工作流程新增額外元件與一個狀態機行為。大多數元件是僅限編輯器的輔助工具，會轉換成標準 VRChat 元件或在建置虛擬形象時套用，然後從建置後的虛擬形象中移除。
 
 這些元件可從 **Add Component** 中的 **Modular Avatar EX** 選單取得。每個元件都有各自的頁面；下表依其影響的範圍連結它們。

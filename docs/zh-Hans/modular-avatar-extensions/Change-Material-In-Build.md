@@ -2,7 +2,7 @@
 
 ![MAEX Change Material In Build 检视器](/modular-avatar-extensions/change-material-in-build.png)
 
-**Add Component &gt; Modular Avatar EX &gt; MAEX Change Material In Build** 已弃用。请改用 Modular Avatar 的 **MA Material Swap**（`ModularAvatarMaterialSwap`）：它是一个响应式组件，因此适用于 Modular Avatar 的响应式对象系统，并可通过 Modular Avatar 的开关（Toggle）控制。
+**Add Component &gt; Modular Avatar EX &gt; MAEX Change Material In Build** 已弃用，并已从 Add Component 菜单中隐藏。请改用 Modular Avatar 的 **MA Material Swap**（`ModularAvatarMaterialSwap`）：它是一个响应式组件，因此适用于 Modular Avatar 的响应式对象系统，并可通过 Modular Avatar 的开关（Toggle）控制。
 
 检视器顶部会显示 **已弃用的组件** 提示，以及一个 **替换为 MA Material Swap** 按钮。该提示和按钮由包中可复用的 `MaexDeprecationNotice` UI 元素构建。点击按钮会将每个选中的组件替换为同一 GameObject 上的 `ModularAvatarMaterialSwap`，并在一次撤销组中移除已弃用的组件：
 

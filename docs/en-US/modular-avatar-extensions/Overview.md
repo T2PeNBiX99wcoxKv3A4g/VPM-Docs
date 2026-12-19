@@ -1,5 +1,8 @@
 # Overview
 
+> **Disclaimer:** Modular Avatar Extensions (MAEX) is an independent, unofficial package built from scratch. The MAEX project and the Modular Avatar (MA) project are completely separate and unrelated; MAEX is not an official Modular Avatar package and is not affiliated with or endorsed by the Modular Avatar project or its authors.
+
+
 Modular Avatar Extensions adds extra components and a state machine behaviour for Modular Avatar avatar workflows. Most components are editor-only helpers that are converted into standard VRChat components or applied while the avatar is built, and then removed from the built avatar.
 
 The components are available from the **Modular Avatar EX** menu in **Add Component**. Each component has its own page; the table below links them by what they affect.

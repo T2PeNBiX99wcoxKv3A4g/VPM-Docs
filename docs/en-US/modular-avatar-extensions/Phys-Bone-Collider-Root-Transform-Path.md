@@ -1,4 +1,4 @@
-# MAEX Phys Bone Collider Root Transform Path
+# MAEX Phys Bone Collider Root Transform Path (deprecated)
 
 ![MAEX Phys Bone Collider Root Transform Path inspector](/modular-avatar-extensions/phys-bone-collider-root-transform-path.png)
 

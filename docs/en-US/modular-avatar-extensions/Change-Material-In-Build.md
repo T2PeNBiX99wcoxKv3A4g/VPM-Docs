@@ -2,7 +2,7 @@
 
 ![MAEX Change Material In Build inspector](/modular-avatar-extensions/change-material-in-build.png)
 
-**Add Component &gt; Modular Avatar EX &gt; MAEX Change Material In Build** is deprecated. Use Modular Avatar's **MA Material Swap** (`ModularAvatarMaterialSwap`) instead: it is a reactive component, so it works with Modular Avatar's reactive object system and can be controlled by Modular Avatar toggles.
+**Add Component &gt; Modular Avatar EX &gt; MAEX Change Material In Build** is deprecated and hidden from the Add Component menu. Use Modular Avatar's **MA Material Swap** (`ModularAvatarMaterialSwap`) instead: it is a reactive component, so it works with Modular Avatar's reactive object system and can be controlled by Modular Avatar toggles.
 
 The Inspector shows a **Deprecated component** notice at the top with a **Replace with MA Material Swap** button. The notice and button are built from the package's reusable `MaexDeprecationNotice` UI element. Clicking the button replaces each selected component with a `ModularAvatarMaterialSwap` on the same GameObject and removes the deprecated component in one undo group:
 
