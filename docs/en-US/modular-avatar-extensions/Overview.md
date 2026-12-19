@@ -2,18 +2,18 @@
 
 Modular Avatar Extensions adds extra components and a state machine behaviour for Modular Avatar avatar workflows. Most components are editor-only helpers that are converted into standard VRChat components or applied while the avatar is built, and then removed from the built avatar.
 
-The components are available from the **Modular Avatar EX** menu in **Add Component**. The page below groups them by what they affect.
+The components are available from the **Modular Avatar EX** menu in **Add Component**. Each component has its own page; the table below links them by what they affect.
 
 ## What is included
 
-| Area | Components | Page |
-| --- | --- | --- |
-| Transform & hierarchy | Transform Lock, Transform Follower, Move To Root, Move To Root Of Reference, New Name, View Position, World Scale, Layer Index Control, MMD Layer Fix | [Transform and Hierarchy](./Transform-and-Hierarchy.md) |
-| Reactive objects | Param-Only Object, Local Only Object, Friends-Only Object, Preview Mode-Only Object, Turn On In Build, Turn Off In Build, Editor Only, Constraint Disabler | [Reactive Objects](./Reactive-Objects.md) |
-| Constraints | Parent Constraint, Position Constraint, Rotation Constraint, Scale Constraint, Aim Constraint, Look At Constraint | [Constraints](./Constraints.md) |
-| Dynamics | Phys Bone, Phys Bone Collider, Phys Bone Root Transform Path (deprecated), Phys Bone Collider Root Transform Path (deprecated), Contact Sender, Contact Receiver, Contact Sender Root Transform Path (deprecated), Contact Receiver Root Transform Path (deprecated) | [Dynamics](./Dynamics.md) |
-| Avatar & rendering | Head Chop, Change Material In Build (deprecated), d4rk Avatar Optimizer Exclude | [Avatar and Rendering](./Avatar-and-Rendering.md) |
-| Icons | Icon Generator, Icon Generator Of Reference, Icon Generator Target, Extra Data - With Shape Key | [Icon Generator](./Icons.md) |
+| Area | Components |
+| --- | --- |
+| Transform & hierarchy | [Transform Lock](./Transform-Lock.md), [Transform Follower](./Transform-Follower.md), [Move To Root](./Move-To-Root.md), [Move To Root Of Reference](./Move-To-Root-Of-Reference.md), [New Name](./New-Name.md), [View Position](./View-Position.md), [World Scale](./World-Scale.md), [Layer Index Control](./Layer-Index-Control.md), [MMD Layer Fix](./MMD-Layer-Fix.md) |
+| Reactive objects | [Param-Only Object](./Param-Only-Object.md), [Local Only Object](./Local-Only-Object.md), [Friends-Only Object](./Friends-Only-Object.md), [Preview Mode-Only Object](./Preview-Mode-Only-Object.md), [Turn On In Build](./Turn-On-In-Build.md), [Turn Off In Build](./Turn-Off-In-Build.md), [Editor Only](./Editor-Only.md), [Constraint Disabler](./Constraint-Disabler.md) |
+| Constraints | [Parent Constraint](./Parent-Constraint.md), [Position Constraint](./Position-Constraint.md), [Rotation Constraint](./Rotation-Constraint.md), [Scale Constraint](./Scale-Constraint.md), [Aim Constraint](./Aim-Constraint.md), [Look At Constraint](./Look-At-Constraint.md) |
+| Dynamics | [Phys Bone](./Phys-Bone.md), [Phys Bone Collider](./Phys-Bone-Collider.md), [Contact Sender](./Contact-Sender.md), [Contact Receiver](./Contact-Receiver.md), [Phys Bone Root Transform Path](./Phys-Bone-Root-Transform-Path.md) (deprecated), [Phys Bone Collider Root Transform Path](./Phys-Bone-Collider-Root-Transform-Path.md) (deprecated), [Contact Sender Root Transform Path](./Contact-Sender-Root-Transform-Path.md) (deprecated), [Contact Receiver Root Transform Path](./Contact-Receiver-Root-Transform-Path.md) (deprecated) |
+| Avatar & rendering | [Head Chop](./Head-Chop.md), [Change Material In Build](./Change-Material-In-Build.md) (deprecated), [d4rk Avatar Optimizer Exclude](./D4Rk-Avatar-Optimizer-Exclude.md) |
+| Icon Generator | [Icon Generator](./Icon-Generator.md), [Icon Generator Of Reference](./Icon-Generator-Of-Reference.md), [Icon Generator Target](./Icon-Generator-Target.md), [Extra Data - With Shape Key](./Extra-Data-With-Shape-Key.md) |
 
 ## How the components work
 

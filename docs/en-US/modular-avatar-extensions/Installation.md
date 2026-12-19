@@ -8,7 +8,7 @@ The avatar features use the VRChat SDK; install `com.vrchat.base` and `com.vrcha
 
 ## After installing
 
-The components appear under **Add Component &gt; Modular Avatar EX**. Categories in the menu include **Constraint** and **Reference Extra Datas**; the remaining components are directly under **Modular Avatar EX**. See [Overview](./Overview.md) for the full list and [Icon Generator](./Icons.md) or [Transform and Hierarchy](./Transform-and-Hierarchy.md) for the individual components.
+The components appear under **Add Component &gt; Modular Avatar EX**. Categories in the menu include **Constraint** and **Reference Extra Datas**; the remaining components are directly under **Modular Avatar EX**. See [Overview](./Overview.md) for the full list of components and links to each component page.
 
 - Add a component to an avatar object and configure it in the Inspector. Most components are removed from the built avatar after their effect has been applied; see each page for whether it is an editor helper, a build-time wrapper, or a build-time change.
 - **Layer Index Control** is a state machine behaviour. Add it to an Animator layer's state machine from the Animator's behaviour menu.
