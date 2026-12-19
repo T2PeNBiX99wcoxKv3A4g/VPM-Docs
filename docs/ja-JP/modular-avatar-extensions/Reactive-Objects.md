@@ -11,4 +11,4 @@
 - [Turn On In Build](./Turn-On-In-Build.md)
 - [Turn Off In Build](./Turn-Off-In-Build.md)
 - [Editor Only](./Editor-Only.md)
-- [Constraint Disabler](./Constraint-Disabler.md)
+- [Constraint Disabler](./Constraint-Disabler.md)（非推奨）

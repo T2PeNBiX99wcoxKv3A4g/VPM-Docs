@@ -1,8 +1,8 @@
-# Constraint Disabler
+# Constraint Disabler（已棄用）
 
-**MAEX Constraint Disabler** 會在編輯時關閉約束，並在建置期間重新開啟，因此約束在編輯器中不會移動物件，但在建置後的虛擬形象中仍會運作。
+**MAEX Constraint Disabler** 會在編輯時停用約束，並在建置時重新啟用，讓約束在編輯器中不會移動物件，但在建置後的虛擬形象中仍然有效。
 
-以 **Add Component &gt; Modular Avatar EX &gt; MAEX Constraint Disabler** 新增。選單項目 **GameObject &gt; Modular Avatar EX &gt; Add Constraint Disabler** 會為選取 GameObject 及其子物件上找到的每個約束新增一個，略過已經有的物件；沒有約束或全部都已涵蓋時會顯示對話框。
+此元件已棄用，因為 MAEX 約束包裝器現在會自行處理編輯器預覽。現有元件在建置時仍然可以運作，並且已從 Add Component 選單中隱藏。使用 **Convert To MAEX Constraint**（或 **GameObject &gt; Modular Avatar EX &gt; Convert Constraints To MAEX**）轉換約束時，會自動移除對應的 Constraint Disabler。檢視器會顯示棄用提示，但沒有取代按鈕。
 
 ![MAEX Constraint Disabler 檢視器](/modular-avatar-extensions/constraint-disabler.png)
 

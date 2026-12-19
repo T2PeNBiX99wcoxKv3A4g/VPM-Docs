@@ -1,8 +1,8 @@
-# Constraint Disabler
+# Constraint Disabler（已弃用）
 
-**MAEX Constraint Disabler** 在编辑时关闭约束，并在构建期间重新开启，因此约束在编辑器中不会移动对象，但在构建后的虚拟形象中仍然生效。
+**MAEX Constraint Disabler** 在编辑时关闭约束，并在构建时重新启用，使约束在编辑器中不会移动对象，但在构建后的虚拟形象中仍然有效。
 
-通过 **Add Component &gt; Modular Avatar EX &gt; MAEX Constraint Disabler** 添加。菜单项 **GameObject &gt; Modular Avatar EX &gt; Add Constraint Disabler** 会为选中的 GameObject 及其子级上找到的每个约束添加一个该组件，跳过已有该组件的对象；当没有任何约束或所有约束都已覆盖时，它会显示一个对话框。
+此组件已弃用，因为 MAEX 约束包装器现在会自行处理编辑器预览。现有组件在构建时仍然可以工作，并且已从 Add Component 菜单中隐藏。使用 **Convert To MAEX Constraint**（或 **GameObject &gt; Modular Avatar EX &gt; Convert Constraints To MAEX**）转换约束时，会自动移除对应的 Constraint Disabler。检视器会显示弃用提示，但没有替换按钮。
 
 ![MAEX Constraint Disabler 检视器](/modular-avatar-extensions/constraint-disabler.png)
 

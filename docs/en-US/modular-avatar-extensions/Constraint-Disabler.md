@@ -1,12 +1,13 @@
-# Constraint Disabler
+# Constraint Disabler (deprecated)
 
 **MAEX Constraint Disabler** turns a constraint off while editing and turns it back on during the build, so the
 constraint does not move the object in the editor but still works in the built avatar.
 
-Add it with **Add Component &gt; Modular Avatar EX &gt; MAEX Constraint Disabler**. The menu item
-**GameObject &gt; Modular Avatar EX &gt; Add Constraint Disabler** adds one to every constraint found on the selected
-GameObject and its children, skipping objects that already have one; it shows a dialog when there are no constraints
-or all of them are already covered.
+This component is deprecated because MAEX constraint wrappers now handle editor preview themselves. Existing
+components still work at build, and the component is hidden from the Add Component menu. Converting a constraint
+with **Convert To MAEX Constraint**, or **GameObject &gt; Modular Avatar EX &gt; Convert Constraints To MAEX**,
+automatically removes the matching Constraint Disabler. The Inspector shows a deprecation notice with no replacement
+button.
 
 ![MAEX Constraint Disabler inspector](/modular-avatar-extensions/constraint-disabler.png)
 

@@ -1,8 +1,8 @@
-# Constraint Disabler
+# Constraint Disabler（非推奨）
 
-**MAEX Constraint Disabler** は、編集中はコンストレイントをオフにし、ビルド中に再びオンにします。これにより、コンストレイントはエディターでオブジェクトを動かしませんが、ビルドされたアバターでは引き続き機能します。
+**MAEX Constraint Disabler** は、編集中はコンストレイントを無効にし、ビルド時に再度有効にするコンポーネントです。これにより、コンストレイントはエディターでオブジェクトを動かさず、ビルドされたアバターでは引き続き動作します。
 
-**Add Component &gt; Modular Avatar EX &gt; MAEX Constraint Disabler** から追加します。メニュー項目 **GameObject &gt; Modular Avatar EX &gt; Add Constraint Disabler** は、選択した GameObject とその子に見つかったすべてのコンストレイントに 1 つずつ追加し、すでに持っているオブジェクトはスキップします。コンストレイントがない、またはすべてにすでに追加済みの場合はダイアログを表示します。
+このコンポーネントは非推奨です。MAEX のコンストレイントラッパーがエディタープレビューを自分で処理するようになったためです。既存のコンポーネントはビルド時に引き続き動作し、Add Component メニューには表示されません。**Convert To MAEX Constraint**（または **GameObject &gt; Modular Avatar EX &gt; Convert Constraints To MAEX**）でコンストレイントを変換すると、対応する Constraint Disabler は自動的に削除されます。インスペクターには置き換えボタンのない非推奨の通知が表示されます。
 
 ![MAEX Constraint Disabler インスペクター](/modular-avatar-extensions/constraint-disabler.png)
 

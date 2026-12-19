@@ -11,4 +11,4 @@ The **Modular Avatar EX** reactive and build-state components. Each component ha
 - [Turn On In Build](./Turn-On-In-Build.md)
 - [Turn Off In Build](./Turn-Off-In-Build.md)
 - [Editor Only](./Editor-Only.md)
-- [Constraint Disabler](./Constraint-Disabler.md)
+- [Constraint Disabler](./Constraint-Disabler.md) (deprecated)
