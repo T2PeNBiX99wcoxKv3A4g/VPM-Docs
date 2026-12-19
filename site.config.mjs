@@ -9,7 +9,7 @@ export const site = {
     name: "VPM Documentation",
     tagline: "Documentation for the VPM packages.",
     description:
-        "Setup, usage and API documentation for the VPM packages: Localization, Utils, YKYToolKit and UI Toolkit Patches.",
+        "Setup, usage and API documentation for the VPM packages: Localization, Utils, YKYToolKit, UI Toolkit Patches and Modular Avatar Extensions.",
     url: "https://t2penbix99wcoxkv3a4g.github.io/VPM-Docs/",
     repository: "https://github.com/T2PeNBiX99wcoxKv3A4g/VPM-Docs",
     languages: ["en-US", "ja-JP", "zh-Hans", "zh-Hant"],
@@ -161,6 +161,23 @@ export const site = {
                 {id: "starting", docs: ["Overview", "Installation"]},
                 {id: "guide", docs: ["Animator-State-Machine-Inspector", "Prefab-Overrides-Window", "Prefab-Comparison", "Preferences"]},
                 {id: "reference", docs: ["Features"]},
+            ],
+        },
+        {
+            id: "modular-avatar-extensions",
+            name: "Modular Avatar Extensions",
+            package: "io.github.ykysnk.modular-avatar-extensions",
+            repository: "https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions",
+            releases: "https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/releases",
+            // Sidebar order of the pages under docs/modular-avatar-extensions/<language>/.
+            groups: [
+                {id: "starting", docs: ["Overview", "Installation"]},
+                {id: "transform", docs: ["Transform-and-Hierarchy"]},
+                {id: "reactive", docs: ["Reactive-Objects"]},
+                {id: "constraints", docs: ["Constraints"]},
+                {id: "dynamics", docs: ["Dynamics"]},
+                {id: "avatar", docs: ["Avatar-and-Rendering"]},
+                {id: "icons", docs: ["Icons"]},
             ],
         },
     ],

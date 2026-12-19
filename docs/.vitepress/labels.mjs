@@ -20,12 +20,16 @@ export const labels = {
                     "Editor windows for package management, import tracking, folder icons, texture containers, animator curves and the Unity resource monitor.",
                 "ui-toolkit-patches":
                     "UI Toolkit-based replacements for Unity's Animator state machine inspector, Prefab Overrides window, and override comparison popup.",
+                "modular-avatar-extensions":
+                    "Modular Avatar extensions for the animator, constraints, dynamics, reactive objects, icon generation and more.",
             },
             notes: {
                 localization:
                     "`BasicLocalization` and `BasicTranslate` live in `io.github.ykysnk.Localization`; every other page is editor-only (`io.github.ykysnk.Localization.Editor`).",
                 utils: "Every public type has its own page; the page title is the type name, so the sidebar is the type list.",
                 "ui-toolkit-patches": "The patches are enabled by default and can be turned off in Preferences.",
+                "modular-avatar-extensions":
+                    "Components are added from the **Modular Avatar EX** menu and are mostly converted to VRChat components or applied during avatar build with Modular Avatar.",
             },
         },
         group: {
@@ -44,6 +48,12 @@ export const labels = {
             "api-io": "API · Import and export",
             reference: "Reference",
             help: "Help",
+            transform: "Transform & Hierarchy",
+            reactive: "Reactive Objects",
+            constraints: "Constraints",
+            dynamics: "Dynamics",
+            avatar: "Avatar & Rendering",
+            icons: "Icon Generator",
         },
         footer: {message: "Released under the MIT License.", copyright},
         theme: {
@@ -70,12 +80,16 @@ export const labels = {
                 "yky-toolkit": "パッケージ管理、インポート追跡、フォルダーアイコン、テクスチャコンテナー、Animator カーブ、Unity リソースモニターのエディターウィンドウ。",
                 "ui-toolkit-patches":
                     "Unity の Animator ステートマシンインスペクター、Prefab Overrides ウィンドウ、オーバーライド比較ポップアップを UI Toolkit で置き換えます。",
+                "modular-avatar-extensions":
+                    "アニメーター、コンストレイント、ダイナミクス、リアクティブオブジェクト、アイコン生成などの Modular Avatar 拡張。",
             },
             notes: {
                 localization:
                     "`BasicLocalization` と `BasicTranslate` は `io.github.ykysnk.Localization`、それ以外のページはエディター専用（`io.github.ykysnk.Localization.Editor`）です。",
                 utils: "公開型ごとに 1 ページあります。ページのタイトルが型名なので、サイドバーがそのまま型一覧になります。",
                 "ui-toolkit-patches": "パッチは既定で有効になっており、環境設定（Preferences）で無効にできます。",
+                "modular-avatar-extensions":
+                    "コンポーネントは **Modular Avatar EX** メニューから追加し、ほとんどが VRChat コンポーネントに変換されるか、Modular Avatar によるアバタービルド時に適用されます。",
             },
         },
         group: {
@@ -94,6 +108,12 @@ export const labels = {
             "api-io": "API · インポートとエクスポート",
             reference: "リファレンス",
             help: "ヘルプ",
+            transform: "トランスフォームと階層",
+            reactive: "リアクティブオブジェクト",
+            constraints: "コンストレイント",
+            dynamics: "ダイナミクス",
+            avatar: "アバターとレンダリング",
+            icons: "アイコンジェネレーター",
         },
         footer: {message: "MIT ライセンスで公開しています。", copyright},
         theme: {
@@ -125,12 +145,16 @@ export const labels = {
                 utils: "其他包共用的编辑器工具。",
                 "yky-toolkit": "包管理、导入追踪、文件夹图标、纹理容器、Animator 曲线与 Unity 资源监控等编辑器窗口。",
                 "ui-toolkit-patches": "使用 UI Toolkit 替换 Unity 的 Animator 状态机检查器、Prefab Overrides 窗口与覆盖比较弹出窗口。",
+                "modular-avatar-extensions":
+                    "用于动画控制器、约束、动态骨骼、响应式对象与图标生成等功能的 Modular Avatar 扩展。",
             },
             notes: {
                 localization:
                     "`BasicLocalization` 与 `BasicTranslate` 位于 `io.github.ykysnk.Localization`，其余页面仅限编辑器（`io.github.ykysnk.Localization.Editor`）。",
                 utils: "每个公开类型各自一页，页面标题就是类名，因此侧边栏等同于类型清单。",
                 "ui-toolkit-patches": "补丁默认启用，可在 Preferences 中关闭。",
+                "modular-avatar-extensions":
+                    "组件可从 **Modular Avatar EX** 菜单添加，大多会转换为 VRChat 组件，或在配合 Modular Avatar 构建虚拟形象时应用。",
             },
         },
         group: {
@@ -149,6 +173,12 @@ export const labels = {
             "api-io": "API · 导入与导出",
             reference: "参考",
             help: "疑难解答",
+            transform: "变换与层级",
+            reactive: "响应式对象",
+            constraints: "约束",
+            dynamics: "动态骨骼与接触",
+            avatar: "虚拟形象与渲染",
+            icons: "图标生成器",
         },
         footer: {message: "以 MIT 授权发布。", copyright},
         theme: {
@@ -180,12 +210,16 @@ export const labels = {
                 utils: "其他套件共用的編輯器工具。",
                 "yky-toolkit": "套件管理、匯入追蹤、資料夾圖示、貼圖容器、Animator 曲線與 Unity 資源監控等編輯器視窗。",
                 "ui-toolkit-patches": "使用 UI Toolkit 取代 Unity 的 Animator 狀態機檢查器、Prefab Overrides 視窗與覆寫比較彈出視窗。",
+                "modular-avatar-extensions":
+                    "用於動畫控制器、約束、動態骨骼、響應式物件與圖示產生器等功能的 Modular Avatar 擴充。",
             },
             notes: {
                 localization:
                     "`BasicLocalization` 與 `BasicTranslate` 位於 `io.github.ykysnk.Localization`，其餘頁面僅限編輯器（`io.github.ykysnk.Localization.Editor`）。",
                 utils: "每個公開型別各自一頁，頁面標題就是類別名稱，因此側邊欄等同型別清單。",
                 "ui-toolkit-patches": "補丁預設啟用，可在 Preferences 中停用。",
+                "modular-avatar-extensions":
+                    "元件可從 **Modular Avatar EX** 選單新增，大多會轉換為 VRChat 元件，或在搭配 Modular Avatar 建置虛擬形象時套用。",
             },
         },
         group: {
@@ -204,6 +238,12 @@ export const labels = {
             "api-io": "API · 匯入與匯出",
             reference: "參考",
             help: "疑難排解",
+            transform: "變換與階層",
+            reactive: "響應式物件",
+            constraints: "約束",
+            dynamics: "動態骨骼與接觸",
+            avatar: "虛擬形象與渲染",
+            icons: "圖示產生器",
         },
         footer: {message: "以 MIT 授權發布。", copyright},
         theme: {
