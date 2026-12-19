@@ -8,7 +8,7 @@
 
 ## 安装之后
 
-组件会出现在 **Add Component &gt; Modular Avatar EX** 下。菜单中的分类包括 **Constraint** 和 **Reference Extra Datas**；其余组件直接位于 **Modular Avatar EX** 下。完整列表请参见 [概览](./Overview.md)，各个组件的说明请参见 [图标生成器](./Icons.md) 或 [变换与层级](./Transform-and-Hierarchy.md)。
+组件会出现在 **Add Component &gt; Modular Avatar EX** 下。菜单中的分类包括 **Constraint** 和 **Reference Extra Datas**；其余组件直接位于 **Modular Avatar EX** 下。完整组件列表以及指向每个组件页面的链接请参见 [概览](./Overview.md)。
 
 - 将组件添加到虚拟形象对象上，并在检视器中进行配置。大多数组件在应用其效果后会从构建后的虚拟形象中移除；至于是编辑器辅助工具、构建时包装器还是构建时更改，请参见各个页面。
 - **Layer Index Control** 是一个状态机行为。请从 Animator 的行为菜单将其添加到 Animator 层的状态机上。

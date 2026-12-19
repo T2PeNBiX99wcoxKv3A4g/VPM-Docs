@@ -8,7 +8,7 @@
 
 ## 安裝之後
 
-元件會出現在 **Add Component &gt; Modular Avatar EX** 底下。選單中的分類包括 **Constraint** 與 **Reference Extra Datas**；其餘元件直接位於 **Modular Avatar EX** 底下。完整清單請參見[概觀](./Overview.md)，個別元件請參見[圖示產生器](./Icons.md)或 [Transform 與階層](./Transform-and-Hierarchy.md)。
+元件會出現在 **Add Component &gt; Modular Avatar EX** 底下。選單中的分類包括 **Constraint** 與 **Reference Extra Datas**；其餘元件直接位於 **Modular Avatar EX** 底下。完整元件清單與各元件頁面的連結請參見[概觀](./Overview.md)。
 
 - 將元件加到虛擬形象物件上，並在檢視器中設定。大多數元件在效果套用後會從建置後的虛擬形象中移除；請參閱各頁面了解它是編輯器輔助工具、建置時期包裝器還是建置時期變更。
 - **Layer Index Control** 是狀態機行為。請從 Animator 的行為選單將它加到 Animator 圖層的狀態機。

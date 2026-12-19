@@ -8,7 +8,7 @@ ALCOM または VPM CLI にリポジトリを追加し、**Modular Avatar Extens
 
 ## インストール後
 
-コンポーネントは **Add Component &gt; Modular Avatar EX** に表示されます。メニューのカテゴリには **Constraint** と **Reference Extra Datas** があり、残りのコンポーネントは **Modular Avatar EX** の直下にあります。完全な一覧は [概要](./Overview.md) を、個々のコンポーネントは [アイコンジェネレーター](./Icons.md) または [Transform と階層](./Transform-and-Hierarchy.md) を参照してください。
+コンポーネントは **Add Component &gt; Modular Avatar EX** に表示されます。メニューのカテゴリには **Constraint** と **Reference Extra Datas** があり、残りのコンポーネントは **Modular Avatar EX** の直下にあります。完全な一覧と各コンポーネントページへのリンクは [概要](./Overview.md) を参照してください。
 
 - アバターのオブジェクトにコンポーネントを追加し、インスペクターで設定します。ほとんどのコンポーネントは効果が適用された後にビルドされたアバターから削除されます。エディターヘルパー、ビルド時のラッパー、ビルド時の変更のどれに当たるかは各ページを参照してください。
 - **Layer Index Control** はステートマシンビヘイビアです。Animator のビヘイビアメニューから Animator レイヤーのステートマシンに追加します。

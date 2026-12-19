@@ -2,18 +2,18 @@
 
 Modular Avatar Extensions は、Modular Avatar のアバターワークフロー向けに追加のコンポーネントとステートマシンビヘイビアを追加します。ほとんどのコンポーネントはエディター専用のヘルパーで、標準の VRChat コンポーネントに変換されるか、アバターのビルド時に適用され、その後ビルドされたアバターから削除されます。
 
-コンポーネントは **Add Component** の **Modular Avatar EX** メニューから利用できます。以下のページでは影響する対象ごとにグループ分けしています。
+コンポーネントは **Add Component** の **Modular Avatar EX** メニューから利用できます。各コンポーネントには個別のページがあります。以下の表では、影響する対象ごとに各コンポーネントへのリンクをまとめています。
 
 ## 含まれるもの
 
-| 分野 | コンポーネント | ページ |
-| --- | --- | --- |
-| Transform と階層 | Transform Lock、Transform Follower、Move To Root、Move To Root Of Reference、New Name、View Position、World Scale、Layer Index Control、MMD Layer Fix | [Transform と階層](./Transform-and-Hierarchy.md) |
-| リアクティブオブジェクト | Param-Only Object、Local Only Object、Friends-Only Object、Preview Mode-Only Object、Turn On In Build、Turn Off In Build、Editor Only、Constraint Disabler | [リアクティブオブジェクト](./Reactive-Objects.md) |
-| コンストレイント | Parent Constraint、Position Constraint、Rotation Constraint、Scale Constraint、Aim Constraint、Look At Constraint | [コンストレイント](./Constraints.md) |
-| ダイナミクス | Phys Bone、Phys Bone Collider、Phys Bone Root Transform Path（非推奨）、Phys Bone Collider Root Transform Path（非推奨）、Contact Sender、Contact Receiver、Contact Sender Root Transform Path（非推奨）、Contact Receiver Root Transform Path（非推奨） | [ダイナミクス](./Dynamics.md) |
-| アバターとレンダリング | Head Chop、Change Material In Build（非推奨）、d4rk Avatar Optimizer Exclude | [アバターとレンダリング](./Avatar-and-Rendering.md) |
-| アイコン | Icon Generator、Icon Generator Of Reference、Icon Generator Target、Extra Data - With Shape Key | [アイコンジェネレーター](./Icons.md) |
+| 分野 | コンポーネント |
+| --- | --- |
+| Transform と階層 | [Transform Lock](./Transform-Lock.md)、[Transform Follower](./Transform-Follower.md)、[Move To Root](./Move-To-Root.md)、[Move To Root Of Reference](./Move-To-Root-Of-Reference.md)、[New Name](./New-Name.md)、[View Position](./View-Position.md)、[World Scale](./World-Scale.md)、[Layer Index Control](./Layer-Index-Control.md)、[MMD Layer Fix](./MMD-Layer-Fix.md) |
+| リアクティブオブジェクト | [Param-Only Object](./Param-Only-Object.md)、[Local Only Object](./Local-Only-Object.md)、[Friends-Only Object](./Friends-Only-Object.md)、[Preview Mode-Only Object](./Preview-Mode-Only-Object.md)、[Turn On In Build](./Turn-On-In-Build.md)、[Turn Off In Build](./Turn-Off-In-Build.md)、[Editor Only](./Editor-Only.md)、[Constraint Disabler](./Constraint-Disabler.md) |
+| コンストレイント | [Parent Constraint](./Parent-Constraint.md)、[Position Constraint](./Position-Constraint.md)、[Rotation Constraint](./Rotation-Constraint.md)、[Scale Constraint](./Scale-Constraint.md)、[Aim Constraint](./Aim-Constraint.md)、[Look At Constraint](./Look-At-Constraint.md) |
+| ダイナミクス | [Phys Bone](./Phys-Bone.md)、[Phys Bone Collider](./Phys-Bone-Collider.md)、[Contact Sender](./Contact-Sender.md)、[Contact Receiver](./Contact-Receiver.md)、[Phys Bone Root Transform Path](./Phys-Bone-Root-Transform-Path.md)（非推奨）、[Phys Bone Collider Root Transform Path](./Phys-Bone-Collider-Root-Transform-Path.md)（非推奨）、[Contact Sender Root Transform Path](./Contact-Sender-Root-Transform-Path.md)（非推奨）、[Contact Receiver Root Transform Path](./Contact-Receiver-Root-Transform-Path.md)（非推奨） |
+| アバターとレンダリング | [Head Chop](./Head-Chop.md)、[Change Material In Build](./Change-Material-In-Build.md)（非推奨）、[d4rk Avatar Optimizer Exclude](./D4Rk-Avatar-Optimizer-Exclude.md) |
+| アイコン | [Icon Generator](./Icon-Generator.md)、[Icon Generator Of Reference](./Icon-Generator-Of-Reference.md)、[Icon Generator Target](./Icon-Generator-Target.md)、[Extra Data - With Shape Key](./Extra-Data-With-Shape-Key.md) |
 
 ## コンポーネントの仕組み
 

@@ -2,18 +2,18 @@
 
 Modular Avatar Extensions 為 Modular Avatar 虛擬形象工作流程新增額外元件與一個狀態機行為。大多數元件是僅限編輯器的輔助工具，會轉換成標準 VRChat 元件或在建置虛擬形象時套用，然後從建置後的虛擬形象中移除。
 
-這些元件可從 **Add Component** 中的 **Modular Avatar EX** 選單取得。下方頁面依其影響的範圍分組。
+這些元件可從 **Add Component** 中的 **Modular Avatar EX** 選單取得。每個元件都有各自的頁面；下表依其影響的範圍連結它們。
 
 ## 包含內容
 
-| 領域 | 元件 | 頁面 |
-| --- | --- | --- |
-| Transform 與階層 | Transform Lock、Transform Follower、Move To Root、Move To Root Of Reference、New Name、View Position、World Scale、Layer Index Control、MMD Layer Fix | [Transform 與階層](./Transform-and-Hierarchy.md) |
-| 反應式物件 | Param-Only Object、Local Only Object、Friends-Only Object、Preview Mode-Only Object、Turn On In Build、Turn Off In Build、Editor Only、Constraint Disabler | [反應式物件](./Reactive-Objects.md) |
-| 約束 | Parent Constraint、Position Constraint、Rotation Constraint、Scale Constraint、Aim Constraint、Look At Constraint | [約束](./Constraints.md) |
-| 動態 | Phys Bone、Phys Bone Collider、Phys Bone Root Transform Path（已棄用）、Phys Bone Collider Root Transform Path（已棄用）、Contact Sender、Contact Receiver、Contact Sender Root Transform Path（已棄用）、Contact Receiver Root Transform Path（已棄用） | [動態](./Dynamics.md) |
-| 虛擬形象與算繪 | Head Chop、Change Material In Build（已棄用）、d4rk Avatar Optimizer Exclude | [虛擬形象與算繪](./Avatar-and-Rendering.md) |
-| 圖示 | Icon Generator、Icon Generator Of Reference、Icon Generator Target、Extra Data - With Shape Key | [圖示產生器](./Icons.md) |
+| 領域 | 元件 |
+| --- | --- |
+| Transform 與階層 | [Transform Lock](./Transform-Lock.md)、[Transform Follower](./Transform-Follower.md)、[Move To Root](./Move-To-Root.md)、[Move To Root Of Reference](./Move-To-Root-Of-Reference.md)、[New Name](./New-Name.md)、[View Position](./View-Position.md)、[World Scale](./World-Scale.md)、[Layer Index Control](./Layer-Index-Control.md)、[MMD Layer Fix](./MMD-Layer-Fix.md) |
+| 反應式物件 | [Param-Only Object](./Param-Only-Object.md)、[Local Only Object](./Local-Only-Object.md)、[Friends-Only Object](./Friends-Only-Object.md)、[Preview Mode-Only Object](./Preview-Mode-Only-Object.md)、[Turn On In Build](./Turn-On-In-Build.md)、[Turn Off In Build](./Turn-Off-In-Build.md)、[Editor Only](./Editor-Only.md)、[Constraint Disabler](./Constraint-Disabler.md) |
+| 約束 | [Parent Constraint](./Parent-Constraint.md)、[Position Constraint](./Position-Constraint.md)、[Rotation Constraint](./Rotation-Constraint.md)、[Scale Constraint](./Scale-Constraint.md)、[Aim Constraint](./Aim-Constraint.md)、[Look At Constraint](./Look-At-Constraint.md) |
+| 動態 | [Phys Bone](./Phys-Bone.md)、[Phys Bone Collider](./Phys-Bone-Collider.md)、[Contact Sender](./Contact-Sender.md)、[Contact Receiver](./Contact-Receiver.md)、[Phys Bone Root Transform Path](./Phys-Bone-Root-Transform-Path.md)（已棄用）、[Phys Bone Collider Root Transform Path](./Phys-Bone-Collider-Root-Transform-Path.md)（已棄用）、[Contact Sender Root Transform Path](./Contact-Sender-Root-Transform-Path.md)（已棄用）、[Contact Receiver Root Transform Path](./Contact-Receiver-Root-Transform-Path.md)（已棄用） |
+| 虛擬形象與算繪 | [Head Chop](./Head-Chop.md)、[Change Material In Build](./Change-Material-In-Build.md)（已棄用）、[d4rk Avatar Optimizer Exclude](./D4Rk-Avatar-Optimizer-Exclude.md) |
+| 圖示產生器 | [Icon Generator](./Icon-Generator.md)、[Icon Generator Of Reference](./Icon-Generator-Of-Reference.md)、[Icon Generator Target](./Icon-Generator-Target.md)、[Extra Data - With Shape Key](./Extra-Data-With-Shape-Key.md) |
 
 ## 元件如何運作
 
