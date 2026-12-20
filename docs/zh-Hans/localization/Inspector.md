@@ -3,6 +3,8 @@
 打开一个 `BasicLocalization` 资源即可编辑一种语言。检视器本身由本包翻译，因此标签会随所选语言变化；本页按字段的作用来称呼它们，并在有帮助处给出
 `BasicLocalization` / `BasicTranslate` 中的字段名。
 
+![BasicLocalization 检视器](/localization/basic-localization-inspector.png)
+
 ## 设置卡片
 
 - **Localization id**（`localizationID`）—— 包中每种语言共享的 id。

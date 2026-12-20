@@ -3,6 +3,8 @@
 開啟 `BasicLocalization` 資產即可編輯一種語言。檢視器由套件本身翻譯，因此標籤會跟著所選語言改變；本頁以欄位的作用來說明，必要時附上它在
 `BasicLocalization` / `BasicTranslate` 中的名稱。
 
+![BasicLocalization 檢視器](/localization/basic-localization-inspector.png)
+
 ## 設定卡片
 
 - **Localization id**（`localizationID`）－ 套件中所有語言共用的 ID。

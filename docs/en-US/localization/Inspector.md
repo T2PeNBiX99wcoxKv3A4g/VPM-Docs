@@ -4,6 +4,8 @@ Open a `BasicLocalization` asset to edit one language. The inspector is translat
 labels follow the selected language; this page names the fields by what they do, with the field name in
 `BasicLocalization` / `BasicTranslate` where it helps.
 
+![BasicLocalization inspector](/localization/basic-localization-inspector.png)
+
 ## Settings card
 
 - **Localization id** (`localizationID`) - the id shared by every language of the package.

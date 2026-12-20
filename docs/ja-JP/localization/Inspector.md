@@ -4,6 +4,8 @@
 ラベルは選択中の言語に従います。このページではフィールドを役割で呼び、必要に応じて `BasicLocalization` /
 `BasicTranslate` でのフィールド名を添えます。
 
+![BasicLocalization インスペクター](/localization/basic-localization-inspector.png)
+
 ## 設定カード
 
 - **ローカライゼーション ID** (`localizationID`) - パッケージの全言語で共有する ID。
