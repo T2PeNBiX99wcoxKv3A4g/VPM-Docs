@@ -125,10 +125,10 @@ Same as assigning `SelectedLanguage`.
 ## CreateLanguagePicker
 
 ```csharp
-public LanguagePicker CreateLanguagePicker()
+public LanguagePicker CreateLanguagePicker(bool autoLanguage = true)
 ```
 
-A new `LanguagePicker` for this localization, ready to be added to a tree. See [`LanguagePicker`](./API-LanguagePicker.md) for what the control does once it is attached.
+A new `LanguagePicker` for this localization, ready to be added to a tree. `autoLanguage` defaults to `true`; pass `false` to omit the **Auto** entry. See [`LanguagePicker`](./API-LanguagePicker.md) for what the control does once it is attached.
 
 ```csharp
 settingsCard.Add(helper.CreateLanguagePicker());
@@ -137,18 +137,18 @@ settingsCard.Add(helper.CreateLanguagePicker());
 ## SelectLanguageGUI
 
 ```csharp
-public void SelectLanguageGUI()
+public void SelectLanguageGUI(bool autoLanguage = true)
 ```
 
-Draws the IMGUI language picker with `EditorGUILayout.Popup`, labelled with `label.language` and its tooltip. The first entry is **Auto** (`label.language_auto`); a stored language that is no longer listed displays Auto. A change goes through the same path as `SetLanguage`.
+Draws the IMGUI language picker with `EditorGUILayout.Popup`, labelled with `label.language` and its tooltip. The first entry is **Auto** (`label.language_auto`); a stored language that is no longer listed displays Auto. Pass `autoLanguage: false` to omit **Auto** and list only the localization's languages; a stored Auto selection then displays the language currently in effect. A change goes through the same path as `SetLanguage`.
 
 ## SelectLanguageElement
 
 ```csharp
-public void SelectLanguageElement(VisualElement element, int spaceHeight = 8)
+public void SelectLanguageElement(VisualElement element, int spaceHeight = 8, bool autoLanguage = true)
 ```
 
-Appends a gap of `spaceHeight` and a UI Toolkit `LanguagePicker` to `element`. The picker loads the assets on demand when the delayed first load has not run yet, starts its entries with **Auto**, and rebuilds when the localization assets are reloaded. A stored language that no longer exists falls back to Auto and repairs the preference without raising a change event. The picker's registrations are disposed when it leaves the panel.
+Appends a gap of `spaceHeight` and a UI Toolkit `LanguagePicker` to `element`. The picker loads the assets on demand when the delayed first load has not run yet, starts its entries with **Auto**, and rebuilds when the localization assets are reloaded. A stored language that no longer exists falls back to Auto and repairs the preference without raising a change event. Pass `autoLanguage: false` to omit the **Auto** entry and list only the localization's languages. The picker's registrations are disposed when it leaves the panel.
 
 Prefer `CreateLanguagePicker` when the control has to be placed or styled.
 
@@ -241,14 +241,14 @@ The `out` overload does not fall back at all and returns false when the entry do
 ## UILocalize
 
 ```csharp
-public void UILocalize(VisualElement elem, bool addLanguagePopup = true, int spaceHeight = 8)
+public void UILocalize(VisualElement elem, bool addLanguagePopup = true, int spaceHeight = 8, bool autoLanguage = true)
 ```
 
 Replaces the keys in the tree of `elem` with their translations and keeps them up to date. For every element the first of `text`, `label` and `headerTitle` that has a setter is read as the key and written back translated, and the tooltip is filled from the key's `:tooltip` entry. A key with the `unity:` prefix holds the English text that `L10n.Tr` translates, so it is resolved first and then passed through `L10n.Tr`; such a label is translated once and not registered, and a key without an entry logs a warning once and stays as the raw key.
 
 The tree is localized immediately, so keys never reach the screen, and once more on the next scheduler tick because the bindings that run after `UILocalize` can put the key back. Only the first pass registers, so an element whose text is not a known key is left alone and the second pass only rewrites what the first one registered. Registrations are disposed when an element is detached from the panel. With `addLanguagePopup` the language picker is appended below a gap of `spaceHeight`.
 
-Skipped: children named `unity-text-input` or `unity-content` (with their subtree), any subtree carrying the `localize-skip` class, and elements with `unity-base-field__inspector-field` or `unity-object-field-display__label`, which are skipped themselves but still have their children visited. An element with the `localize-tooltip` class is not given a tooltip from its label key; its existing `tooltip` is treated as a key, localized itself and kept registered on its own.
+Skipped: children named `unity-text-input` or `unity-content` (with their subtree), any subtree carrying the `localize-skip` class, and elements with `unity-base-field__inspector-field` or `unity-object-field-display__label`, which are skipped themselves but still have their children visited. An element with the `localize-tooltip` class is not given a tooltip from its label key; its existing `tooltip` is treated as a key, localized itself and kept registered on its own. With `autoLanguage: false` the appended picker omits the **Auto** entry.
 
 ```csharp
 var root = uxml.CloneTree();

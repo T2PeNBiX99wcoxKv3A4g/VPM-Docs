@@ -64,10 +64,10 @@ public static string Tooltip(this SerializedProperty property)
 
 ```csharp
 [MethodImpl(MethodImplOptions.NoInlining)]
-public static void UILocalize(this VisualElement element, bool addLanguagePopup = true, int spaceHeight = 8)
+public static void UILocalize(this VisualElement element, bool addLanguagePopup = true, int spaceHeight = 8, bool autoLanguage = true)
 ```
 
-`element` のツリー内のキーを翻訳で置き換え、最新の状態に保ちます。ツリーをバインドする前に呼んでください。ツリーは即座にローカライズされるためキーが画面に出ることはなく、バインドがキーを戻す可能性があるためバインド処理の後にもう一度実行されます。`addLanguagePopup` を指定すると `spaceHeight` の隙間の下に `LanguagePicker` が追加され、要素がパネルから外れると登録は破棄されます。読み取る属性、スキップされる要素、2 回目のパスについては [`LocalizationHelper`](./API-LocalizationHelper.md) を参照してください。
+`element` のツリー内のキーを翻訳で置き換え、最新の状態に保ちます。ツリーをバインドする前に呼んでください。ツリーは即座にローカライズされるためキーが画面に出ることはなく、バインドがキーを戻す可能性があるためバインド処理の後にもう一度実行されます。`addLanguagePopup` を指定すると `spaceHeight` の隙間の下に `LanguagePicker` が追加され、要素がパネルから外れると登録は破棄されます。`autoLanguage: false` を渡すと追加されるピッカーから **Auto** 項目が省かれます。読み取る属性、スキップされる要素、2 回目のパスについては [`LocalizationHelper`](./API-LocalizationHelper.md) を参照してください。
 
 ```csharp
 root.UILocalize();

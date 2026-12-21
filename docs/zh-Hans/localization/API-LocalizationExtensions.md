@@ -64,10 +64,10 @@ public static string Tooltip(this SerializedProperty property)
 
 ```csharp
 [MethodImpl(MethodImplOptions.NoInlining)]
-public static void UILocalize(this VisualElement element, bool addLanguagePopup = true, int spaceHeight = 8)
+public static void UILocalize(this VisualElement element, bool addLanguagePopup = true, int spaceHeight = 8, bool autoLanguage = true)
 ```
 
-把 `element` 树中的键替换成对应翻译并保持最新。请在绑定树之前调用：树会立即本地化，因此键不会出现在画面上；绑定过程可能把键写回去，所以绑定之后还会再执行一次。设置 `addLanguagePopup` 时，`LanguagePicker` 会附加在 `spaceHeight` 的间隔下方；元素离开面板时注册会被处置。它读取的属性、跳过的元素与第二遍处理见 [`LocalizationHelper`](./API-LocalizationHelper.md)。
+把 `element` 树中的键替换成对应翻译并保持最新。请在绑定树之前调用：树会立即本地化，因此键不会出现在画面上；绑定过程可能把键写回去，所以绑定之后还会再执行一次。设置 `addLanguagePopup` 时，`LanguagePicker` 会附加在 `spaceHeight` 的间隔下方；元素离开面板时注册会被处置。传入 `autoLanguage: false` 时追加的选择器会省略 **Auto** 条目。它读取的属性、跳过的元素与第二遍处理见 [`LocalizationHelper`](./API-LocalizationHelper.md)。
 
 ```csharp
 root.UILocalize();

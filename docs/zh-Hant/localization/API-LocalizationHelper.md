@@ -125,10 +125,10 @@ public void SetLanguage(string language)
 ## CreateLanguagePicker
 
 ```csharp
-public LanguagePicker CreateLanguagePicker()
+public LanguagePicker CreateLanguagePicker(bool autoLanguage = true)
 ```
 
-為這個在地化建立新的 `LanguagePicker`，可直接加入樹狀結構。控制項附加後的行為請見 [`LanguagePicker`](./API-LanguagePicker.md)。
+為這個在地化建立新的 `LanguagePicker`，可直接加入樹狀結構。`autoLanguage` 預設為 `true`；傳入 `false` 會省略 **Auto** 項目。控制項附加後的行為請見 [`LanguagePicker`](./API-LanguagePicker.md)。
 
 ```csharp
 settingsCard.Add(helper.CreateLanguagePicker());
@@ -137,18 +137,18 @@ settingsCard.Add(helper.CreateLanguagePicker());
 ## SelectLanguageGUI
 
 ```csharp
-public void SelectLanguageGUI()
+public void SelectLanguageGUI(bool autoLanguage = true)
 ```
 
-以 `EditorGUILayout.Popup` 繪製 IMGUI 語言選擇器，標籤為 `label.language` 及其工具提示。第一個項目是 **Auto**（`label.language_auto`）；已儲存的語言不在清單中時會顯示 Auto。變更則經過與 `SetLanguage` 相同的路徑。
+以 `EditorGUILayout.Popup` 繪製 IMGUI 語言選擇器，標籤為 `label.language` 及其工具提示。第一個項目是 **Auto**（`label.language_auto`）；已儲存的語言不在清單中時會顯示 Auto。傳入 `autoLanguage: false` 可省略 **Auto**，只列出該在地化的語言；已儲存的選擇為 Auto 時會顯示目前生效的語言。變更則經過與 `SetLanguage` 相同的路徑。
 
 ## SelectLanguageElement
 
 ```csharp
-public void SelectLanguageElement(VisualElement element, int spaceHeight = 8)
+public void SelectLanguageElement(VisualElement element, int spaceHeight = 8, bool autoLanguage = true)
 ```
 
-在 `element` 之後附加 `spaceHeight` 的間隔與 UI Toolkit `LanguagePicker`。選擇器會在延遲的首次載入尚未執行時按需載入資產，項目以 **Auto** 開頭，並在在地化資產重新載入時重建。已儲存的語言不存在時會後備到 Auto，並在不觸發變更事件的情況下修正該偏好設定。選擇器離開面板時，註冊會被處置。
+在 `element` 之後附加 `spaceHeight` 的間隔與 UI Toolkit `LanguagePicker`。選擇器會在延遲的首次載入尚未執行時按需載入資產，項目以 **Auto** 開頭，並在在地化資產重新載入時重建。已儲存的語言不存在時會後備到 Auto，並在不觸發變更事件的情況下修正該偏好設定。傳入 `autoLanguage: false` 可省略 **Auto** 項目，只列出該在地化的語言。選擇器離開面板時，註冊會被處置。
 
 若需要控制項的位置或樣式，建議改用 `CreateLanguagePicker`。
 
@@ -241,12 +241,12 @@ public string Tooltip(SerializedProperty property)
 ## UILocalize
 
 ```csharp
-public void UILocalize(VisualElement elem, bool addLanguagePopup = true, int spaceHeight = 8)
+public void UILocalize(VisualElement elem, bool addLanguagePopup = true, int spaceHeight = 8, bool autoLanguage = true)
 ```
 
 把 `elem` 樹狀結構中的鍵替換成對應的翻譯，並讓它們保持最新。對每個元素，會取 `text`、`label`、`headerTitle` 中第一個有 setter 的屬性作為鍵讀取，再寫回翻譯後的文字，工具提示則由該鍵的 `:tooltip` 項目填入。帶 `unity:` 前綴的鍵保存的是 `L10n.Tr` 要翻譯的英文文字，因此會先解析再交給 `L10n.Tr`；這類標籤只翻譯一次、不會註冊，而沒有項目的鍵會記錄一次警告並保留原始鍵。
 
-樹狀結構會立即在地化，因此鍵永遠不會出現在畫面上；在下一個排程器 tick 還會再執行一次，因為 `UILocalize` 之後執行的繫結可能把鍵寫回去。只有第一輪處理會註冊，因此文字不是已知鍵的元素會維持原樣，第二輪只改寫第一輪註冊過的元素。元素從面板卸離時，註冊會被處置。設定 `addLanguagePopup` 時，`LanguagePicker` 會附加在 `spaceHeight` 的間隔下方。
+樹狀結構會立即在地化，因此鍵永遠不會出現在畫面上；在下一個排程器 tick 還會再執行一次，因為 `UILocalize` 之後執行的繫結可能把鍵寫回去。只有第一輪處理會註冊，因此文字不是已知鍵的元素會維持原樣，第二輪只改寫第一輪註冊過的元素。元素從面板卸離時，註冊會被處置。設定 `addLanguagePopup` 時，`LanguagePicker` 會附加在 `spaceHeight` 的間隔下方；傳入 `autoLanguage: false` 時該選擇器會省略 **Auto** 項目。
 
 會略過：名為 `unity-text-input` 或 `unity-content` 的子元素（含其子樹）、任何帶有 `localize-skip` 類別的子樹，以及帶有 `unity-base-field__inspector-field` 或 `unity-object-field-display__label` 的元素——後兩者只略過元素本身，仍會處理其子元素。帶有 `localize-tooltip` 類別的元素不會從其標籤鍵取得工具提示；它現有的 `tooltip` 會被視為鍵，自行在地化並單獨保持註冊。
 

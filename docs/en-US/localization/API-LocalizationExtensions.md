@@ -64,10 +64,10 @@ Tooltip of `key`, that is the entry stored with the `:tooltip` suffix. A missing
 
 ```csharp
 [MethodImpl(MethodImplOptions.NoInlining)]
-public static void UILocalize(this VisualElement element, bool addLanguagePopup = true, int spaceHeight = 8)
+public static void UILocalize(this VisualElement element, bool addLanguagePopup = true, int spaceHeight = 8, bool autoLanguage = true)
 ```
 
-Replaces the keys in `element`'s tree with their translations and keeps them up to date. Call it before binding the tree: the tree is localized immediately, so keys never reach the screen, and once more after the binding pass because bindings can put the key back. With `addLanguagePopup` a `LanguagePicker` is appended below a gap of `spaceHeight`, and registrations are disposed when an element leaves the panel. See [`LocalizationHelper`](./API-LocalizationHelper.md) for the attributes it reads, the elements it skips and the second pass.
+Replaces the keys in `element`'s tree with their translations and keeps them up to date. Call it before binding the tree: the tree is localized immediately, so keys never reach the screen, and once more after the binding pass because bindings can put the key back. With `addLanguagePopup` a `LanguagePicker` is appended below a gap of `spaceHeight`, and registrations are disposed when an element leaves the panel. With `autoLanguage: false` the appended picker omits the **Auto** entry. See [`LocalizationHelper`](./API-LocalizationHelper.md) for the attributes it reads, the elements it skips and the second pass.
 
 ```csharp
 root.UILocalize();

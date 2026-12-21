@@ -125,10 +125,10 @@ public void SetLanguage(string language)
 ## CreateLanguagePicker
 
 ```csharp
-public LanguagePicker CreateLanguagePicker()
+public LanguagePicker CreateLanguagePicker(bool autoLanguage = true)
 ```
 
-このローカライゼーション用の新しい `LanguagePicker`。ツリーに追加できる状態です。接続後の動作は [`LanguagePicker`](./API-LanguagePicker.md) を参照してください。
+このローカライゼーション用の新しい `LanguagePicker`。ツリーに追加できる状態です。`autoLanguage` の既定は `true` で、`false` を渡すと **Auto** 項目を省きます。接続後の動作は [`LanguagePicker`](./API-LanguagePicker.md) を参照してください。
 
 ```csharp
 settingsCard.Add(helper.CreateLanguagePicker());
@@ -137,18 +137,18 @@ settingsCard.Add(helper.CreateLanguagePicker());
 ## SelectLanguageGUI
 
 ```csharp
-public void SelectLanguageGUI()
+public void SelectLanguageGUI(bool autoLanguage = true)
 ```
 
-`EditorGUILayout.Popup` で IMGUI の言語選択を描画します。ラベルは `label.language` とそのツールチップです。先頭の項目は **Auto**（`label.language_auto`）で、保存されている言語が一覧にない場合は Auto が表示されます。変更は `SetLanguage` と同じ経路で適用されます。
+`EditorGUILayout.Popup` で IMGUI の言語選択を描画します。ラベルは `label.language` とそのツールチップです。先頭の項目は **Auto**（`label.language_auto`）で、保存されている言語が一覧にない場合は Auto が表示されます。`autoLanguage: false` を渡すと **Auto** を省いてローカライゼーションの言語だけを一覧し、保存されている選択が Auto の場合は現在有効な言語が表示されます。変更は `SetLanguage` と同じ経路で適用されます。
 
 ## SelectLanguageElement
 
 ```csharp
-public void SelectLanguageElement(VisualElement element, int spaceHeight = 8)
+public void SelectLanguageElement(VisualElement element, int spaceHeight = 8, bool autoLanguage = true)
 ```
 
-`element` に `spaceHeight` の隙間と UI Toolkit の `LanguagePicker` を追加します。ピッカーは遅延された最初の読み込みがまだ実行されていない場合はオンデマンドでアセットを読み込み、項目は **Auto** から始まり、ローカライゼーションアセットが再読み込みされると作り直されます。保存されている言語が存在しない場合は Auto にフォールバックし、変更イベントを発生させずに設定を修復します。ピッカーがパネルから外れると登録は破棄されます。
+`element` に `spaceHeight` の隙間と UI Toolkit の `LanguagePicker` を追加します。ピッカーは遅延された最初の読み込みがまだ実行されていない場合はオンデマンドでアセットを読み込み、項目は **Auto** から始まり、ローカライゼーションアセットが再読み込みされると作り直されます。保存されている言語が存在しない場合は Auto にフォールバックし、変更イベントを発生させずに設定を修復します。`autoLanguage: false` を渡すと **Auto** 項目を省いてローカライゼーションの言語だけを一覧します。ピッカーがパネルから外れると登録は破棄されます。
 
 コントロールの配置やスタイルを指定する場合は `CreateLanguagePicker` を使ってください。
 
@@ -241,12 +241,12 @@ public string Tooltip(SerializedProperty property)
 ## UILocalize
 
 ```csharp
-public void UILocalize(VisualElement elem, bool addLanguagePopup = true, int spaceHeight = 8)
+public void UILocalize(VisualElement elem, bool addLanguagePopup = true, int spaceHeight = 8, bool autoLanguage = true)
 ```
 
 `elem` のツリー内のキーを翻訳で置き換え、最新の状態に保ちます。各要素では `text`、`label`、`headerTitle` のうち setter を持つ最初のものをキーとして読み、翻訳して書き戻します。ツールチップはキーの `:tooltip` 項目から埋めます。`unity:` 接頭辞を持つキーは `L10n.Tr` が翻訳する英語のテキストを保持しているため、まず解決してから `L10n.Tr` に渡します。このラベルは 1 回だけ翻訳され、登録はされません。項目がないキーは警告を 1 回記録し、生のキーのまま残ります。
 
-ツリーは即座にローカライズされるため、キーが画面に出ることはありません。さらに次のスケジューラーティックでもう一度実行されます。`UILocalize` の後に走るバインドがキーを戻す可能性があるためです。登録を行うのは最初のパスだけなので、既知のキーでないテキストを持つ要素はそのまま残り、2 回目のパスは 1 回目が登録したものだけを書き換えます。要素がパネルから外れると登録は破棄されます。`addLanguagePopup` を指定すると、`spaceHeight` の隙間の下に言語選択が追加されます。
+ツリーは即座にローカライズされるため、キーが画面に出ることはありません。さらに次のスケジューラーティックでもう一度実行されます。`UILocalize` の後に走るバインドがキーを戻す可能性があるためです。登録を行うのは最初のパスだけなので、既知のキーでないテキストを持つ要素はそのまま残り、2 回目のパスは 1 回目が登録したものだけを書き換えます。要素がパネルから外れると登録は破棄されます。`addLanguagePopup` を指定すると、`spaceHeight` の隙間の下に言語選択が追加されます。`autoLanguage: false` を渡すと、追加される選択から **Auto** 項目が省かれます。
 
 スキップされるもの: `unity-text-input` または `unity-content` という名前の子（そのサブツリーごと）、`localize-skip` クラスを持つサブツリー、`unity-base-field__inspector-field` または `unity-object-field-display__label` を持つ要素です。最後の 2 つはその要素だけがスキップされ、子は引き続き処理されます。`localize-tooltip` クラスを持つ要素には、ラベルのキーからツールチップは設定されません。既存の `tooltip` がキーとして扱われ、それ自体がローカライズされ、独自に登録されます。
 
