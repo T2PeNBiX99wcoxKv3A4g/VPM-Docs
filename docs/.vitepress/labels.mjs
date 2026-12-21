@@ -22,6 +22,8 @@ export const labels = {
                     "UI Toolkit-based replacements for Unity's Animator state machine inspector, Prefab Overrides window, and override comparison popup.",
                 "modular-avatar-extensions":
                     "Independent, unofficial Modular Avatar extensions for the animator, constraints, dynamics, reactive objects, icon generation and more.",
+                "vrcfury-disabler":
+                    "Opt-in Harmony switches for VRCFury: disable, fix or optimize individual avatar, controller, asset and hook behaviors, all off by default.",
             },
             notes: {
                 localization:
@@ -30,6 +32,8 @@ export const labels = {
                 "ui-toolkit-patches": "The patches are enabled by default and can be turned off in Preferences.",
                 "modular-avatar-extensions":
                     "> **Disclaimer:** Modular Avatar Extensions (MAEX) is an independent, unofficial package built from scratch. The MAEX project and the Modular Avatar (MA) project are completely separate and unrelated; MAEX is not an official Modular Avatar package and is not affiliated with or endorsed by the Modular Avatar project or its authors.\n\nComponents are added from the **Modular Avatar EX** menu and are mostly converted to VRChat components or applied during avatar build with Modular Avatar.",
+                "vrcfury-disabler":
+                    "> **Disclaimer:** If any VRCFury Disabler feature is enabled, do not report issues to the official VRCFury maintainers. Disable all features before reporting; every feature can be turned off. All switches default to off and each has its own page.",
             },
         },
         group: {
@@ -54,6 +58,20 @@ export const labels = {
             dynamics: "Dynamics",
             avatar: "Avatar & Rendering",
             icons: "Icon Generator",
+            window: "Progress Window",
+            optimize: "Optimization",
+            fixes: "Fixes",
+            controllers: "Controllers & Animations",
+            assets: "Menu, Assets & Physics",
+            hooks: "Auto Upgrades & Hooks",
+            "hook-av3": "Hooks · Av3Emulator",
+            "hook-other": "Hooks · Other packages",
+            "hook-sdk-ui": "Hooks · VRChat SDK UI",
+            "hook-unity-ui": "Hooks · Unity editor UI",
+            "hook-sdk-avatar": "Hooks · VRChat SDK avatars",
+            "hook-sdk-world": "Hooks · VRChat SDK worlds",
+            "hook-unity": "Hooks · Unity editor",
+            "hook-build": "Hooks · VRCFury build",
         },
         footer: {message: "Released under the MIT License.", copyright},
         theme: {
@@ -82,6 +100,8 @@ export const labels = {
                     "Unity の Animator ステートマシンインスペクター、Prefab Overrides ウィンドウ、オーバーライド比較ポップアップを UI Toolkit で置き換えます。",
                 "modular-avatar-extensions":
                     "アニメーター、コンストレイント、ダイナミクス、リアクティブオブジェクト、アイコン生成などのための、Modular Avatar 向けの独立した非公式拡張。",
+                "vrcfury-disabler":
+                    "VRCFury 向けのオプトイン Harmony スイッチ。アバター、コントローラー、アセット、フックの個別の動作を無効化・修正・最適化します。すべて既定でオフです。",
             },
             notes: {
                 localization:
@@ -90,6 +110,8 @@ export const labels = {
                 "ui-toolkit-patches": "パッチは既定で有効になっており、環境設定（Preferences）で無効にできます。",
                 "modular-avatar-extensions":
                     "> **免責事項:** Modular Avatar Extensions（MAEX）は、ゼロから作られた独立した非公式パッケージです。MAEX プロジェクトと Modular Avatar（MA）プロジェクトは完全に別個で無関係であり、MAEX は Modular Avatar の公式パッケージではなく、Modular Avatar プロジェクトやその作者とは提携・承認関係にありません。\n\nコンポーネントは **Modular Avatar EX** メニューから追加し、ほとんどが VRChat コンポーネントに変換されるか、Modular Avatar によるアバタービルド時に適用されます。",
+                "vrcfury-disabler":
+                    "> **免責事項:** VRCFury Disabler の機能を有効にしている間は、VRCFury 公式メンテナーへ問題を報告しないでください。報告前にすべての機能を無効にしてください。すべての機能はオフにできます。すべてのスイッチは既定でオフで、それぞれに専用ページがあります。",
             },
         },
         group: {
@@ -114,6 +136,20 @@ export const labels = {
             dynamics: "ダイナミクス",
             avatar: "アバターとレンダリング",
             icons: "アイコンジェネレーター",
+            window: "進捗ウィンドウ",
+            optimize: "最適化",
+            fixes: "修正",
+            controllers: "コントローラーとアニメーション",
+            assets: "メニュー・アセット・物理",
+            hooks: "自動アップグレードとフック",
+            "hook-av3": "フック · Av3Emulator",
+            "hook-other": "フック · その他のパッケージ",
+            "hook-sdk-ui": "フック · VRChat SDK UI",
+            "hook-unity-ui": "フック · Unity エディター UI",
+            "hook-sdk-avatar": "フック · VRChat SDK アバター",
+            "hook-sdk-world": "フック · VRChat SDK ワールド",
+            "hook-unity": "フック · Unity エディター",
+            "hook-build": "フック · VRCFury ビルド",
         },
         footer: {message: "MIT ライセンスで公開しています。", copyright},
         theme: {
@@ -147,6 +183,8 @@ export const labels = {
                 "ui-toolkit-patches": "使用 UI Toolkit 替换 Unity 的 Animator 状态机检查器、Prefab Overrides 窗口与覆盖比较弹出窗口。",
                 "modular-avatar-extensions":
                     "用于动画控制器、约束、动态骨骼、响应式对象与图标生成等功能的独立、非官方 Modular Avatar 扩展。",
+                "vrcfury-disabler":
+                    "面向 VRCFury 的可选 Harmony 开关：逐项禁用、修复或优化 Avatar、控制器、资源与钩子行为，全部默认关闭。",
             },
             notes: {
                 localization:
@@ -155,6 +193,8 @@ export const labels = {
                 "ui-toolkit-patches": "补丁默认启用，可在 Preferences 中关闭。",
                 "modular-avatar-extensions":
                     "> **免责声明：** Modular Avatar Extensions（MAEX）是一个从零开始开发的独立非官方包。MAEX 项目与 Modular Avatar（MA）项目完全独立且无关；MAEX 不是 Modular Avatar 的官方包，与 Modular Avatar 项目及其作者没有任何关联或背书关系。\n\n组件可从 **Modular Avatar EX** 菜单添加，大多会转换为 VRChat 组件，或在配合 Modular Avatar 构建虚拟形象时应用。",
+                "vrcfury-disabler":
+                    "> **免责声明：** 只要启用了 VRCFury Disabler 的任意功能，请不要向 VRCFury 官方维护者反馈问题。反馈前请关闭所有功能；所有功能都可以关闭。所有开关默认关闭，并各自拥有独立页面。",
             },
         },
         group: {
@@ -179,6 +219,20 @@ export const labels = {
             dynamics: "动态骨骼与接触",
             avatar: "虚拟形象与渲染",
             icons: "图标生成器",
+            window: "进度窗口",
+            optimize: "优化",
+            fixes: "修正",
+            controllers: "控制器与动画",
+            assets: "菜单、资源与物理",
+            hooks: "自动升级与钩子",
+            "hook-av3": "钩子 · Av3Emulator",
+            "hook-other": "钩子 · 其他包",
+            "hook-sdk-ui": "钩子 · VRChat SDK 界面",
+            "hook-unity-ui": "钩子 · Unity 编辑器界面",
+            "hook-sdk-avatar": "钩子 · VRChat SDK 虚拟形象",
+            "hook-sdk-world": "钩子 · VRChat SDK 世界",
+            "hook-unity": "钩子 · Unity 编辑器",
+            "hook-build": "钩子 · VRCFury 构建",
         },
         footer: {message: "以 MIT 授权发布。", copyright},
         theme: {
@@ -212,6 +266,8 @@ export const labels = {
                 "ui-toolkit-patches": "使用 UI Toolkit 取代 Unity 的 Animator 狀態機檢查器、Prefab Overrides 視窗與覆寫比較彈出視窗。",
                 "modular-avatar-extensions":
                     "用於動畫控制器、約束、動態骨骼、響應式物件與圖示產生器等功能的獨立、非官方 Modular Avatar 擴充。",
+                "vrcfury-disabler":
+                    "面向 VRCFury 的可選 Harmony 開關：逐項停用、修復或最佳化 Avatar、控制器、資源與鉤子行為，全部預設關閉。",
             },
             notes: {
                 localization:
@@ -220,6 +276,8 @@ export const labels = {
                 "ui-toolkit-patches": "補丁預設啟用，可在 Preferences 中停用。",
                 "modular-avatar-extensions":
                     "> **免責聲明：** Modular Avatar Extensions（MAEX）是一個從零開始開發的獨立非官方套件。MAEX 專案與 Modular Avatar（MA）專案完全獨立且無關；MAEX 不是 Modular Avatar 的官方套件，與 Modular Avatar 專案及其作者沒有任何關聯或背書關係。\n\n元件可從 **Modular Avatar EX** 選單新增，大多會轉換為 VRChat 元件，或在搭配 Modular Avatar 建置虛擬形象時套用。",
+                "vrcfury-disabler":
+                    "> **免責聲明：** 只要啟用了 VRCFury Disabler 的任意功能，請不要向 VRCFury 官方維護者回報問題。回報前請關閉所有功能；所有功能都可以關閉。所有開關預設關閉，並各自擁有獨立頁面。",
             },
         },
         group: {
@@ -244,6 +302,20 @@ export const labels = {
             dynamics: "動態骨骼與接觸",
             avatar: "虛擬形象與渲染",
             icons: "圖示產生器",
+            window: "進度視窗",
+            optimize: "最佳化",
+            fixes: "修正",
+            controllers: "控制器與動畫",
+            assets: "選單、資源與物理",
+            hooks: "自動升級與鉤子",
+            "hook-av3": "鉤子 · Av3Emulator",
+            "hook-other": "鉤子 · 其他套件",
+            "hook-sdk-ui": "鉤子 · VRChat SDK 介面",
+            "hook-unity-ui": "鉤子 · Unity 編輯器介面",
+            "hook-sdk-avatar": "鉤子 · VRChat SDK 虛擬形象",
+            "hook-sdk-world": "鉤子 · VRChat SDK 世界",
+            "hook-unity": "鉤子 · Unity 編輯器",
+            "hook-build": "鉤子 · VRCFury 建置",
         },
         footer: {message: "以 MIT 授權發布。", copyright},
         theme: {
