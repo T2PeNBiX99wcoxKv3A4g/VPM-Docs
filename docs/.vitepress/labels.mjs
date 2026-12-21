@@ -17,7 +17,7 @@ export const labels = {
                     "Editor localization for VPM packages: translation assets, a language picker and UI Toolkit helpers.",
                 utils: "Shared editor helpers used by the other packages.",
                 "yky-toolkit":
-                    "Editor windows for package management, import tracking, folder icons, texture containers, animator curves and the Unity resource monitor.",
+                    "Editor windows for package management, package import and security scanning, import tracking, folder icons, texture containers, animator curves and the Unity resource monitor.",
                 "ui-toolkit-patches":
                     "UI Toolkit-based replacements for Unity's Animator state machine inspector, Prefab Overrides window, and override comparison popup.",
                 "modular-avatar-extensions":
@@ -77,7 +77,7 @@ export const labels = {
                 localization:
                     "VPM パッケージ向けのエディタ localization。翻訳アセット、言語選択、UI Toolkit ヘルパー。",
                 utils: "他のパッケージが使う共有エディタヘルパー。",
-                "yky-toolkit": "パッケージ管理、インポート追跡、フォルダーアイコン、テクスチャコンテナー、Animator カーブ、Unity リソースモニターのエディターウィンドウ。",
+                "yky-toolkit": "パッケージ管理、パッケージのインポートとセキュリティスキャン、インポート追跡、フォルダーアイコン、テクスチャコンテナー、Animator カーブ、Unity リソースモニターのエディターウィンドウ。",
                 "ui-toolkit-patches":
                     "Unity の Animator ステートマシンインスペクター、Prefab Overrides ウィンドウ、オーバーライド比較ポップアップを UI Toolkit で置き換えます。",
                 "modular-avatar-extensions":
@@ -143,7 +143,7 @@ export const labels = {
             features: {
                 localization: "给 VPM 包用的编辑器本地化：翻译资源、语言选择器与 UI Toolkit 辅助方法。",
                 utils: "其他包共用的编辑器工具。",
-                "yky-toolkit": "包管理、导入追踪、文件夹图标、纹理容器、Animator 曲线与 Unity 资源监控等编辑器窗口。",
+                "yky-toolkit": "包管理、包导入与安全扫描、导入追踪、文件夹图标、纹理容器、Animator 曲线与 Unity 资源监控等编辑器窗口。",
                 "ui-toolkit-patches": "使用 UI Toolkit 替换 Unity 的 Animator 状态机检查器、Prefab Overrides 窗口与覆盖比较弹出窗口。",
                 "modular-avatar-extensions":
                     "用于动画控制器、约束、动态骨骼、响应式对象与图标生成等功能的独立、非官方 Modular Avatar 扩展。",
@@ -208,7 +208,7 @@ export const labels = {
             features: {
                 localization: "給 VPM 套件用的編輯器在地化：翻譯資產、語言選擇器與 UI Toolkit 輔助方法。",
                 utils: "其他套件共用的編輯器工具。",
-                "yky-toolkit": "套件管理、匯入追蹤、資料夾圖示、貼圖容器、Animator 曲線與 Unity 資源監控等編輯器視窗。",
+                "yky-toolkit": "套件管理、套件匯入與安全掃描、匯入追蹤、資料夾圖示、貼圖容器、Animator 曲線與 Unity 資源監控等編輯器視窗。",
                 "ui-toolkit-patches": "使用 UI Toolkit 取代 Unity 的 Animator 狀態機檢查器、Prefab Overrides 視窗與覆寫比較彈出視窗。",
                 "modular-avatar-extensions":
                     "用於動畫控制器、約束、動態骨骼、響應式物件與圖示產生器等功能的獨立、非官方 Modular Avatar 擴充。",

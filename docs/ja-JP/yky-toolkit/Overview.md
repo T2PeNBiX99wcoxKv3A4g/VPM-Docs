@@ -11,6 +11,8 @@ YKY Toolkit は、日常の Unity 作業のためのエディタウィンドウ�
 | ウィンドウ | 内容 |
 |------------|------|
 | [UPM インストーラー](./UPM-Installer.md) | UPM パッケージのインストール、削除、更新と、再利用できるパッケージリストの管理。 |
+| [パッケージインポート](./Package-Import.md) | Unity の Import Unity Package ダイアログを、プレビューと静的セキュリティスキャン付きで置き換えます。 |
+| [パッケージセキュリティルール](./Package-Security-Rules.md) | インポートのセキュリティスキャンの元になる JSON ルール。プロジェクトルールとグローバルのリモートリンクに対応。 |
 | [インポートウォッチャー](./Import-Watcher.md) | 何が、いつ、どこからインポートされたかを記録し、拡張子ごとに新しいアセットを強調表示します。 |
 | [フォルダアイコン](./Folder-Icons.md) | フォルダごとに、そのフォルダ内へ `FolderIcon.asset` とテクスチャとして保存されるアイコンを割り当てます。 |
 | [テクスチャコンテナ](./Texture-Containers.md) | 合成したレイヤーや詰め込んだマスクチャンネルから `Texture2D` アセットを生成します。 |
@@ -24,7 +26,7 @@ YKY Toolkit は、日常の Unity 作業のためのエディタウィンドウ�
 | [ツール](./Tools.md) | キャッシュの掃除、アセットのバックアップ、GUID のコピー、コンストレイントの変換、コンポーネントのコピー/貼り付け。 |
 | [Transform インスペクター](./Transform-Inspector.md) | 数式、整列、クリップボード、ロックを備えた拡張 Transform インスペクター。 |
 | Transform Expression Help | 式の構文のチートシート。検索とコピーできる例があります。 |
-| [環境設定](./Preferences.md) | 言語、アクセントカラー、削除保護、履歴の上限。 |
+| [環境設定](./Preferences.md) | 言語、アクセントカラー、削除保護、パッケージインポートのトグル、ルールへの入口、履歴の上限。 |
 
 ウィンドウの文字列は翻訳されます。言語の選択は [環境設定](./Preferences.md) ページの最初のカードにあります。
 
@@ -35,7 +37,8 @@ YKY Toolkit は、日常の Unity 作業のためのエディタウィンドウ�
 | `io.github.ykysnk.utils` | インスペクターの基底クラス、GUI ヘルパー、UPM クライアント。 |
 | `io.github.ykysnk.localization` | エディタの文字列。ウィンドウは翻訳されています。 |
 
-どちらも VPM 依存で、自動的に解決されます。VRChat Avatars SDK（`com.vrchat.avatars`）は任意で、[アバター一括アップローダー](./Avatar-Batch-Uploader.md) を使う場合にのみ必要です（自動ではインストールされません）。`jp.lilxyzw.editortoolbox` は `.unitypackage` のインポートにのみ任意です。
-入っている場合は `.unitypackage` ファイルのインポートにそのパッケージインポーターを使い、ない場合は Unity 標準の
-インポーターにフォールバックします。CC0 VRChat コンポーネントアイコン（lilxyzw 提供）はツールキットに同梱されている
-ため、アイコンの置き換えと [コンポーネントアイコン](./Preferences.md) のマッピングはなしでも動作します。
+どちらも VPM 依存で、自動的に解決されます。VRChat Avatars SDK（`com.vrchat.avatars`）は任意で、[アバター一括アップローダー](./Avatar-Batch-Uploader.md) を使う場合にのみ必要です（自動ではインストールされません）。`jp.lilxyzw.editortoolbox` は任意で、`.unitypackage` のインポートには必要ありません。
+ツールキットは Unity の Import Unity Package ダイアログを独自の [パッケージインポートウィンドウ](./Package-Import.md) に置き換えており、
+[環境設定](./Preferences.md) でオフにすると Unity のダイアログに戻せます。lilxyzw が提供する CC0 VRChat コンポーネント
+アイコンはツールキットに同梱されているため、アイコンの置き換えと [コンポーネントアイコン](./Preferences.md) のマッピングは
+なしでも動作します。

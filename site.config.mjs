@@ -135,6 +135,8 @@ export const site = {
                     id: "guide",
                     docs: [
                         "UPM-Installer",
+                        "Package-Import",
+                        "Package-Security-Rules",
                         "Import-Watcher",
                         "Folder-Icons",
                         "Texture-Containers",

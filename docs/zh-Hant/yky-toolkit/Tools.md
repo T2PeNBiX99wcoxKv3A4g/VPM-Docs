@@ -76,5 +76,6 @@ Discord SDK 動作（**Initialize / Restart / Shutdown**）控制選用的編輯
 
 ## 設定
 
-- **Tools &gt; YKYToolkit &gt; Preferences** 收納語言、主題色、刪除保護與各項歷史的上限。參見[偏好設定](./Preferences.md)。
+- **Tools &gt; YKYToolkit &gt; Preferences** 收納語言、主題色、一般開關（包括[套件匯入](./Package-Import.md)視窗開關）、[套件安全規則](./Package-Security-Rules.md)捷徑、刪除保護與各項歷史的上限。參見[偏好設定](./Preferences.md)。
+- **Tools &gt; YKYToolkit &gt; Package Security Rules** 會開啟規則管理員，用於全域遠端規則連結與專案規則。參見[套件安全規則](./Package-Security-Rules.md)。
 - **Tools &gt; YKYToolkit &gt; Import Watcher Settings** 會單獨開啟匯入醒目提示設定。參見[匯入監看器](./Import-Watcher.md)。

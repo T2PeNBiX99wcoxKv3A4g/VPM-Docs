@@ -10,6 +10,8 @@ YKY Toolkit 是一组面向日常 Unity 工作的编辑器窗口与右键菜单�
 | 窗口                                         | 功能                                                                       |
 |----------------------------------------------|----------------------------------------------------------------------------|
 | [UPM 安装器](./UPM-Installer.md)             | 安装、删除和更新 UPM 包，并维护可复用的包列表。                            |
+| [包导入窗口](./Package-Import.md)           | 用带预览和静态安全检查的窗口替换 Unity 的 Import Unity Package 对话框。    |
+| [包安全规则](./Package-Security-Rules.md)   | 导入安全检查背后的 JSON 规则，支持项目规则和全局远程链接。                |
 | [导入监视器](./Import-Watcher.md)            | 记录导入了什么、何时导入、来自何处，并按扩展名高亮新资源。                 |
 | [文件夹图标](./Folder-Icons.md)              | 为每个文件夹指定存储在文件夹内的 `FolderIcon.asset` 与贴图图标。           |
 | [贴图容器](./Texture-Containers.md)          | 从合成图层或打包的遮罩通道生成 `Texture2D` 资源。                          |
@@ -23,7 +25,7 @@ YKY Toolkit 是一组面向日常 Unity 工作的编辑器窗口与右键菜单�
 | [工具](./Tools.md)                           | 缓存清理、资源备份、GUID 复制、约束转换以及组件复制/粘贴。                 |
 | [Transform 检视器](./Transform-Inspector.md) | 支持表达式、对齐、剪贴板和锁定的增强版 Transform 检视器。                  |
 | Transform 表达式                             | 表达式语法的速查表，支持搜索与复制示例。                                   |
-| [首选项](./Preferences.md)                   | 语言、主题色、删除保护以及各历史记录的上限。                               |
+| [首选项](./Preferences.md)                   | 语言、主题色、删除保护、包导入开关、规则入口以及各历史记录的上限。         |
 
 窗口文字会随语言变化；语言选择器是 [首选项](./Preferences.md) 页面的第一张卡片。
 
@@ -34,6 +36,4 @@ YKY Toolkit 是一组面向日常 Unity 工作的编辑器窗口与右键菜单�
 | `io.github.ykysnk.utils`        | 检视器基类、GUI 辅助工具和 UPM 客户端。 |
 | `io.github.ykysnk.localization` | 编辑器文案；各窗口均已翻译。            |
 
-两者都是 VPM 依赖，会被自动解析。VRChat Avatars SDK（`com.vrchat.avatars`）是可选的，只有[虚拟形象批量上传器](./Avatar-Batch-Uploader.md)需要它，不会自动安装。`jp.lilxyzw.editortoolbox` 仅在导入 `.unitypackage` 时为可选项：安装后，工具包
-会使用它的包导入器处理 `.unitypackage` 文件，否则回退到 Unity 自带的导入器。CC0 VRChat 组件图标（由 lilxyzw 提供）
-已随工具包附带，因此图标替换和[组件图标](./Preferences.md)映射无需它即可使用。
+两者都是 VPM 依赖，会被自动解析。VRChat Avatars SDK（`com.vrchat.avatars`）是可选的，只有[虚拟形象批量上传器](./Avatar-Batch-Uploader.md)需要它，不会自动安装。`jp.lilxyzw.editortoolbox` 是可选的，导入 `.unitypackage` 并不需要它：工具包会用自带的[包导入窗口](./Package-Import.md)替换 Unity 的 Import Unity Package 对话框，可在[首选项](./Preferences.md)中关闭该替换以恢复 Unity 的对话框。由 lilxyzw 提供的 CC0 VRChat 组件图标已随工具包附带，因此图标替换和[组件图标](./Preferences.md)映射无需它即可使用。

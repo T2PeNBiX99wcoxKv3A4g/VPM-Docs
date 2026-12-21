@@ -76,5 +76,6 @@ Discord SDK 的相关操作（**Initialize / Restart / Shutdown**）控制可选
 
 ## 设置
 
-- **Tools &gt; YKYToolkit &gt; Preferences** 包含语言、主题色、删除保护以及各历史记录的上限。参见 [首选项](./Preferences.md)。
+- **Tools &gt; YKYToolkit &gt; Preferences** 包含语言、主题色、常规开关（包括[包导入窗口](./Package-Import.md)的开关）、[包安全规则](./Package-Security-Rules.md)快捷入口、删除保护以及各历史记录的上限。参见 [首选项](./Preferences.md)。
+- **Tools &gt; YKYToolkit &gt; Package Security Rules** 打开规则管理器，用于管理全局远程规则链接和项目规则。参见 [包安全规则](./Package-Security-Rules.md)。
 - **Tools &gt; YKYToolkit &gt; Import Watcher Settings** 单独打开导入高亮设置。参见 [导入监视器](./Import-Watcher.md)。

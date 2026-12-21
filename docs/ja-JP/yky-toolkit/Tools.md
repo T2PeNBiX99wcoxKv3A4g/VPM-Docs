@@ -79,7 +79,10 @@ Discord SDK の操作（**Initialize / Restart / Shutdown**）は任意のエデ
 
 ## 設定
 
-- **Tools &gt; YKYToolkit &gt; Preferences** では言語、アクセントカラー、削除保護、履歴の上限を設定できます。[環境設定](./Preferences.md)
-  を参照してください。
+- **Tools &gt; YKYToolkit &gt; Preferences** では言語、アクセントカラー、一般のトグル（[パッケージインポート](./Package-Import.md)
+  ウィンドウの切り替えを含む）、[パッケージセキュリティルール](./Package-Security-Rules.md) へのショートカット、削除保護、
+  履歴の上限を設定できます。[環境設定](./Preferences.md) を参照してください。
+- **Tools &gt; YKYToolkit &gt; Package Security Rules** は、グローバルのリモートルールリンクとプロジェクトルールを管理する
+  ルールマネージャーを開きます。[パッケージセキュリティルール](./Package-Security-Rules.md) を参照してください。
 - **Tools &gt; YKYToolkit &gt; Import Watcher Settings** はインポートのハイライト設定だけを開きます。[インポートウォッチャー](./Import-Watcher.md)
   を参照してください。

@@ -29,8 +29,15 @@ The reset button in the section header restores the shipped accent colour.
 | Enable Discord Rich Presence       | Shows the project and the current scene in the Discord status. On by default.               |
 | Enhanced Transform Inspector       | Replaces Unity's Transform inspector with the enhanced one. See [Transform Inspector](./Transform-Inspector.md). |
 | Replace VRChat component icons | Replaces Inspector component icons using bundled CC0 VRChat icons provided by lilxyzw (from lilEditorToolbox). On by default. When enabled, also disables lilEditorToolbox's duplicate icon patch if that package is installed. |
+| Use YKY Toolkit package import window | Replaces Unity's Import Unity Package dialog with the UI Toolkit window with asset previews and the static security scan. On by default; turn off to restore Unity's dialog. See [Package Import](./Package-Import.md). |
 
-The reset button restores all five toggles and clears the Component Icons list below.
+The reset button restores all six toggles and clears the Component Icons list below.
+
+## Package Security Rules
+
+The **Package Security Rules** card is an entry to the [Package Security Rules](./Package-Security-Rules.md) window:
+press **Open Rules Window** to manage global remote rule links and the rules active in this project. The card's hint
+notes that all JSON files under `UserSettings/YKYToolkit/SecurityRules` are loaded.
 
 ## Component Icons
 

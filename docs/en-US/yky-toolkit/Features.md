@@ -6,6 +6,11 @@ Everything the toolkit adds, grouped by where it appears. The linked pages docum
 
 - [**UPM Installer**](./UPM-Installer.md) — installs, removes and updates UPM packages; saved package lists per
   project; a maker that copies a list as JSON; an update check that adds only packages with a newer version.
+- [**Package Import**](./Package-Import.md) — replaces Unity's Import Unity Package dialog with a UI Toolkit window
+  showing the package tree, previews for textures, materials, models, prefabs and text, and a static security scan
+  before import.
+- [**Package Security Rules**](./Package-Security-Rules.md) — JSON-driven static rules behind the package security
+  scan, with 52 bundled built-in rules, per-project rules, a legacy rule loader and global remote rule links.
 - [**Import Watcher**](./Import-Watcher.md) — one log per editor session of the assets Unity imported, grouped by date
   and time; search, refresh and clear; missing assets are shown in red.
 - [**Import Watcher Settings**](./Import-Watcher.md) — highlight colour and duration, per-extension colours and the
@@ -32,8 +37,8 @@ Everything the toolkit adds, grouped by where it appears. The linked pages docum
   Avatar Upload Settings component, indexes avatar GameObjects placed in scenes with project tags, and batch
   uploads them for Windows, Android and iOS with automatic thumbnails, deferred retries, abort controls, crash
   recovery, progress and results.
-- [**Preferences**](./Preferences.md) — language, accent colour, the general toggles, delete protection and the
-  limits of both histories.
+- [**Preferences**](./Preferences.md) — language, accent colour, the general toggles, the package security rules
+  entry, delete protection and the limits of both histories.
 
 ## Tools menu
 
@@ -100,6 +105,9 @@ The default Transform inspector is replaced by an enhanced one:
 
 ## Editor behaviour
 
+- **Package import window**: opening a `.unitypackage` uses the [Package Import window](./Package-Import.md) with
+  previews and a static [Package Security Rules](./Package-Security-Rules.md) scan; High/Critical findings block import
+  unless explicitly overridden. Toggle it in [Preferences](./Preferences.md) to restore Unity's dialog.
 - **Delete protection**: `Assets` and `Packages` always refuse deletion, and extra directories can be added in
   [Preferences](./Preferences.md).
 - **Delete confirmation**: the dialog lists what will be removed and can be turned off.

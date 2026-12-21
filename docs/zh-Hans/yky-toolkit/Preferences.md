@@ -27,8 +27,13 @@
 | 启用 Discord Rich Presence | 在 Discord 状态中显示当前项目与场景。默认开启。         |
 | 增强的 Transform 检视器 | 用增强版替换 Unity 的 Transform 检视器。参见 [Transform 检视器](./Transform-Inspector.md)。 |
 | 替换 VRChat 组件图标 | 使用 lilxyzw 提供的随包附带的 CC0 VRChat 图标（来自 lilEditorToolbox）替换检视器中的组件图标。默认开启。启用后，如果已安装 lilEditorToolbox，还会禁用其重复的图标补丁。 |
+| 使用 YKY Toolkit 包导入窗口 | 用带资源预览和静态安全检查的 UI Toolkit 窗口替换 Unity 的 Import Unity Package 对话框。默认开启；关闭后恢复 Unity 的对话框。参见 [包导入窗口](./Package-Import.md)。 |
 
-重置按钮会恢复全部五个开关，并清空下方的组件图标列表。
+重置按钮会恢复全部六个开关，并清空下方的组件图标列表。
+
+## 包安全规则
+
+**包安全规则** 卡片是[包安全规则](./Package-Security-Rules.md)窗口的入口：按 **打开规则窗口** 管理全局远程规则链接以及当前项目启用的规则。卡片的提示会说明 `UserSettings/YKYToolkit/SecurityRules` 下的所有 JSON 文件都会被加载。
 
 ## 组件图标
 

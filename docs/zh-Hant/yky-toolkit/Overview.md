@@ -10,6 +10,8 @@ YKY Toolkit 是一組編輯器視窗與右鍵選單動作，用於日常 Unity �
 | 視窗                                         | 功能                                                          |
 |----------------------------------------------|---------------------------------------------------------------|
 | [UPM 安裝器](./UPM-Installer.md)             | 安裝、移除與更新 UPM 套件，並保存可重複使用的套件清單。       |
+| [套件匯入](./Package-Import.md)             | 以預覽與靜態安全性檢查取代 Unity 的 Import Unity Package 對話框。 |
+| [套件安全規則](./Package-Security-Rules.md) | 匯入安全性掃描背後的 JSON 規則，並包含專案規則與全域遠端連結。 |
 | [匯入監看器](./Import-Watcher.md)            | 記錄匯入了什麼、何時與從何處匯入，並依副檔名醒目提示新資產。  |
 | [資料夾圖示](./Folder-Icons.md)              | 指派儲存在資料夾內為 `FolderIcon.asset` 與貼圖的個別資料夾圖示。 |
 | [貼圖容器](./Texture-Containers.md)          | 從合成的圖層或打包的遮罩色版產生 `Texture2D` 資產。            |
@@ -23,7 +25,7 @@ YKY Toolkit 是一組編輯器視窗與右鍵選單動作，用於日常 Unity �
 | [工具](./Tools.md)                           | 快取清理、資產備份、GUID 複製、約束轉換與組件複製／貼上。     |
 | [Transform 檢視器](./Transform-Inspector.md) | 具備表達式、對齊、剪貼簿與鎖定的強化版 transform 檢視器。     |
 | Transform Expression Help                    | 表達式語法的速查表，可搜尋並複製範例。                        |
-| [偏好設定](./Preferences.md)                 | 語言、主題色、刪除保護與各項歷史的上限。                      |
+| [偏好設定](./Preferences.md)                 | 語言、主題色、刪除保護、套件匯入開關、規則入口與各項歷史的上限。 |
 
 視窗文字都有翻譯；語言選擇器是[偏好設定](./Preferences.md)頁面的第一張卡片。
 
@@ -34,6 +36,5 @@ YKY Toolkit 是一組編輯器視窗與右鍵選單動作，用於日常 Unity �
 | `io.github.ykysnk.utils`        | 檢視器基底類別、GUI 輔助工具與 UPM 用戶端。 |
 | `io.github.ykysnk.localization` | 編輯器字串；這些視窗都有翻譯。              |
 
-兩者都是 VPM 相依套件並會自動解析。VRChat Avatars SDK（`com.vrchat.avatars`）是選用的，只有[虛擬形象批次上傳器](./Avatar-Batch-Uploader.md)需要它，不會自動安裝。`jp.lilxyzw.editortoolbox` 僅在 `.unitypackage` 匯入時為選用：安裝之後，工具組
-會用它的套件匯入器處理 `.unitypackage` 檔案，否則退回 Unity 自己的匯入器。CC0 VRChat 元件圖示（由 lilxyzw 提供）
+兩者都是 VPM 相依套件並會自動解析。VRChat Avatars SDK（`com.vrchat.avatars`）是選用的，只有[虛擬形象批次上傳器](./Avatar-Batch-Uploader.md)需要它，不會自動安裝。`jp.lilxyzw.editortoolbox` 是選用的，且 `.unitypackage` 匯入不需要它：工具組會以自己的[套件匯入視窗](./Package-Import.md)取代 Unity 的 Import Unity Package 對話框，可在[偏好設定](./Preferences.md)中關閉以恢復 Unity 的對話框。CC0 VRChat 元件圖示（由 lilxyzw 提供）
 已隨工具組內建，因此圖示取代與[元件圖示](./Preferences.md)對應無需它即可使用。

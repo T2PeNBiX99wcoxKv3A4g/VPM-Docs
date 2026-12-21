@@ -88,7 +88,10 @@ automatic thumbnails, deferred retries, abort controls, crash recovery, progress
 
 ## Settings
 
-- **Tools &gt; YKYToolkit &gt; Preferences** holds the language, the accent colour, delete protection and the limits of
-  the histories. See [Preferences](./Preferences.md).
+- **Tools &gt; YKYToolkit &gt; Preferences** holds the language, the accent colour, the general toggles (including the
+  [Package Import](./Package-Import.md) window switch), the [Package Security Rules](./Package-Security-Rules.md)
+  shortcut, delete protection and the limits of the histories. See [Preferences](./Preferences.md).
+- **Tools &gt; YKYToolkit &gt; Package Security Rules** opens the rule manager for global remote rule links and
+  project rules. See [Package Security Rules](./Package-Security-Rules.md).
 - **Tools &gt; YKYToolkit &gt; Import Watcher Settings** opens the import highlight settings on their own. See
   [Import Watcher](./Import-Watcher.md).

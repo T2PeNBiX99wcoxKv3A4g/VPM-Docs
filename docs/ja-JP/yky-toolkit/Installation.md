@@ -8,6 +8,7 @@
 ウィンドウは **Tools &gt; YKYToolkit** に表示されます:
 
 - UPM Installer
+- Package Security Rules
 - Import Watcher と Import Watcher Settings
 - Delete History
 - Unity Resource Monitor
@@ -22,10 +23,17 @@
 - Clear Shader Cache、Force Clear Temp Files、Clear Empty Folder、Allow Async Compilation
 - Discord SDK Initialize / Restart / Shutdown
 
+また、`.unitypackage` をインポートすると、Unity の Import Unity Package ダイアログの代わりにツールキットの
+[パッケージインポートウィンドウ](./Package-Import.md) が開きます。プレビューと、[パッケージセキュリティルール](./Package-Security-Rules.md)
+による静的セキュリティチェックを備えています。[環境設定](./Preferences.md) で **YKY Toolkit のパッケージインポートウィンドウを使用**
+をオフにすると Unity のダイアログに戻ります。
+
 コンテキスト操作は **GameObject &gt; YKYToolkit**、**Assets &gt; YKYToolkit**、およびコンポーネントメニューに追加されます。また **Assets &gt; Create &gt; YKYToolkit** は Texture Container と Mask Texture Container アセットを追加します。[フォルダアイコン](./Folder-Icons.md)、[テクスチャコンテナ](./Texture-Containers.md)、[Animator パラメーターカーブ](./Animator-Parameter-Curves.md) を参照してください。
 
 [アバター一括アップローダー](./Avatar-Batch-Uploader.md) は VRChat Avatars SDK（`com.vrchat.avatars`）がインストールされている場合にのみ表示されます。ツールキットはこれに依存しておらず、なくても動作します。
 
 ## 任意: lilEditorToolbox
 
-`jp.lilxyzw.editortoolbox` は `.unitypackage` ファイルのインポートにのみ任意で必要です。インストールされている場合はそれを経由して `.unitypackage` ファイルをインポートし、ない場合は Unity 標準のインポーターにフォールバックします。VRChat コンポーネントアイコンと [コンポーネントアイコン](./Preferences.md) のマッピングはなしでも動作します。
+`jp.lilxyzw.editortoolbox` は任意です。ツールキットの [パッケージインポートウィンドウ](./Package-Import.md)、VRChat
+コンポーネントアイコン、[コンポーネントアイコン](./Preferences.md) のマッピングはすべてなしでも動作します。パッケージ
+インポートの置き換えは [環境設定](./Preferences.md) で切り替えられます。
