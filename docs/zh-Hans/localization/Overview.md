@@ -25,19 +25,20 @@ label.text = "label.my_window.title".S();
 
 ## 语言选择
 
-选中的语言按 id 存储在 `EditorPrefs` 中。切换语言会触发一个事件，所有通过 `UILocalize` 本地化、或通过 `UpdateRegister`
-注册的元素都会立即重写，不必重新打开任何窗口。
+选中的语言按 id 保存在 `EditorPrefs` 的 `{localizationID}_Language` 中。默认值为 `auto`，它会根据系统 UI 语言与文字/地区在包可用的语言中匹配，匹配失败时回退到 `en-US`，再回退到第一个语言。切换语言会触发一个事件，所有通过 `UILocalize` 本地化、或通过 `UpdateRegister` 注册的元素都会立即重写，不必重新打开任何窗口。
 
 ## 回退
 
-查找时先看选中的语言，再看英语：
+查找会先检查包自身的资源，再检查内置的公共资源：
 
-1. 选中语言中的文本，
-2. `en-US` 资源中的文本，
-3. 调用方传入的默认值，
-4. 键本身。
+1. 包所选（或自动解析）语言中的文本，
+2. 包自身 `en-US` 资源中的文本，
+3. 使用同一个已解析语言在 `io.github.ykysnk.localization.common` 中的文本，
+4. `io.github.ykysnk.localization.common` 中 `en-US` 的文本，
+5. 调用方传入的默认值，
+6. 键本身。
 
-缺少条目时不会抛出任何异常，所以只翻译了一半的包仍然能显示出可读的英文。
+内置公共资源位于 Localization 包自身，提供 `label.language`、`label.language_auto` 和 `label.common.*`（确定、取消、保存等）等共享 UI 键。各包会自动回退到它们，也仍然可以在自己的资源中覆盖任何键。缺少条目时不会抛出任何异常，所以只翻译了一半的包仍然能显示出可读的英文。
 
 ## Unity 自带的字符串
 

@@ -4,7 +4,7 @@
 
 Converts a `BasicLocalization` to and from the flat formats translation tools use. Every entry becomes `"key" = "translate"`; an entry that uses a tooltip adds a second pair under `key + tooltipSuffix`. Entries with an empty key are left out.
 
-Import merges by key and never deletes entries: new keys are appended, existing ones get the imported text. A key ending in a tooltip suffix is only read back as a tooltip when its base key exists in the file or the asset; otherwise it stays a normal entry, which keeps keys such as `label.basic_translate.tooltip` intact. The text is parsed completely before anything is written, so a failed import leaves the asset unchanged.
+Import merges by key and never deletes entries: new keys are appended, existing ones get the imported text. A key ending in a tooltip suffix is only read back as a tooltip when its base key exists in the file or the asset; otherwise it stays a normal entry, which keeps keys such as `label.basic_translate.tooltip` intact. The text is parsed completely before anything is written, so a failed import leaves the asset unchanged. Both importers accept an optional UTF-8 BOM at the start of the text.
 
 ## TooltipSuffixes
 

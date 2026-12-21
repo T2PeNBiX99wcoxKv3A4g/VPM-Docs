@@ -12,7 +12,8 @@ labels follow the selected language; this page names the fields by what they do,
 - **Display name** (`displayName`) - the name shown in the language picker.
 - **Language** - the selected language of this id, the same in every editor window.
 
-The picker is the ready-made `LanguagePicker` control; switching it updates every open inspector and window at once.
+The picker is the ready-made `LanguagePicker` control. Its entries start with **Auto** (`label.language_auto`),
+followed by the languages in display order; switching it updates every open inspector and window at once.
 
 ## Format conversion
 

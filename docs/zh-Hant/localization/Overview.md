@@ -25,19 +25,20 @@ label.text = "label.my_window.title".S();
 
 ## 語言選擇
 
-選定的語言會以 ID 為單位存放在 `EditorPrefs` 中。切換語言會觸發一個事件，所有透過 `UILocalize` 在地化、或以
-`UpdateRegister` 註冊的元素都會立即改寫，不需要重新開啟任何視窗。
+選定的語言會以 ID 為單位存放在 `EditorPrefs` 的 `{localizationID}_Language` 下。預設值為 `auto`，它會根據系統 UI 語言與文字／地區在套件可用的語言中比對，比對失敗時後備到 `en-US`，再後備到第一個語言。切換語言會觸發一個事件，所有透過 `UILocalize` 在地化、或以 `UpdateRegister` 註冊的元素都會立即改寫，不需要重新開啟任何視窗。
 
 ## 後備機制
 
-查詢時會先找英文，再找選定的語言：
+查詢時會先檢查套件自身的資產，再檢查內建的共用資產：
 
-1. 選定語言中的文字，
-2. `en-US` 資產中的文字，
-3. 呼叫端傳入的預設值，
-4. 鍵本身。
+1. 套件所選（或自動解析）語言中的文字，
+2. 套件自身 `en-US` 資產中的文字，
+3. 使用同一個已解析語言在 `io.github.ykysnk.localization.common` 中的文字，
+4. `io.github.ykysnk.localization.common` 中 `en-US` 的文字，
+5. 呼叫端傳入的預設值，
+6. 鍵本身。
 
-缺少項目時不會拋出任何例外，因此只翻譯了一半的套件仍然會顯示可讀的英文。
+內建共用資產位於 Localization 套件本身，提供 `label.language`、`label.language_auto` 與 `label.common.*`（確定、取消、儲存等）等共用 UI 鍵。各套件會自動後備到它們，也仍然可以在自己的資產中覆寫任何鍵。缺少項目時不會拋出任何例外，因此只翻譯了一半的套件仍然會顯示可讀的英文。
 
 ## Unity 自帶的字串
 

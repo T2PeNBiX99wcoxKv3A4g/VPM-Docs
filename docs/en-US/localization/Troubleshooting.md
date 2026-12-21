@@ -11,8 +11,9 @@ The same message is logged when a `unity:` key has no entry at all - see [Unity-
 
 ## The text is empty
 
-An entry with an empty `translate` counts as translated: English fallback does not kick in. Fill the English asset
-first; the other languages fall back to it automatically.
+An entry with an empty `translate` is treated as missing: the lookup falls back to the `en-US` asset, then to the
+bundled common assets, then to `defaultValue`, and finally to the key itself. Fill the English asset first; the other
+languages fall back to it automatically.
 
 ## The tooltip is empty
 
@@ -23,6 +24,12 @@ what the UI reads.
 
 The language list is built from the assets that share the id. Give every language asset the same `localizationID`
 and name the file after the language id.
+
+## `label.language_auto` or another common key shows as the raw key
+
+Shared keys (`label.language`, `label.language_auto`, `label.common.*`) come from the bundled
+`io.github.ykysnk.localization.common` assets. Localization 1.2.1 and newer always falls back to that fixed id and
+looks it up in the calling package's selected language. On an older version update the Localization package.
 
 ## Changes do not show up
 

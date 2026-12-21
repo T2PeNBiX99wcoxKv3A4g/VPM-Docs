@@ -36,7 +36,7 @@ Name shown in the language picker. `OnValidate` restores `English` when the fiel
 public List<BasicTranslate> translates = new();
 ```
 
-All translations of this language, in the order the inspector lists them. A new asset starts with the `label.language` entry, which the language picker needs.
+All translations of this language, in the order the inspector lists them. A new asset starts with the `label.language` and `label.language_auto` entries, which the language picker needs.
 
 ## jsonFile
 

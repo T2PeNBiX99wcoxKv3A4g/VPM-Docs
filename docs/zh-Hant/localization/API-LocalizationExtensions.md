@@ -15,7 +15,7 @@ public static string S(this string key)
 public static string S(this SerializedProperty property)
 ```
 
-`key` 在呼叫端程式集之在地化中的文字，後備順序與 `LocalizationHelper.S` 相同：所選語言、英文、鍵本身，因此缺少翻譯也不會拋出例外。`SerializedProperty` 多載會以目標型別名稱與欄位名稱組成 `label.{Type}.{field}`，兩者都轉成小寫加底線的形式，因此 `MyWindow` 上的 `displayName` 欄位就是 `label.my_window.display_name`。
+`key` 在呼叫端程式集之在地化中的文字，後備順序與 `LocalizationHelper.S` 相同：套件所選或自動解析的語言、套件自身英文、使用同一個已解析語言的內建 `io.github.ykysnk.localization.common`、共用英文、鍵本身，因此缺少翻譯也不會拋出例外。`SerializedProperty` 多載會以目標型別名稱與欄位名稱組成 `label.{Type}.{field}`，兩者都轉成小寫加底線的形式，因此 `MyWindow` 上的 `displayName` 欄位就是 `label.my_window.display_name`。
 
 ```csharp
 label.text = "label.my_window.title".S();
@@ -67,7 +67,7 @@ public static string Tooltip(this SerializedProperty property)
 public static void UILocalize(this VisualElement element, bool addLanguagePopup = true, int spaceHeight = 8)
 ```
 
-把 `element` 樹狀結構中的鍵替換成對應翻譯並保持最新。請在繫結樹狀結構之前呼叫：樹狀結構會立即在地化，因此鍵不會出現在畫面上；繫結可能把鍵寫回去，所以繫結之後會再執行一次。設定 `addLanguagePopup` 時，語言選擇器會附加在 `spaceHeight` 的間隔下方；元素離開面板時註冊會被處置。它讀取的屬性、略過的元素與第二輪處理請見 [`LocalizationHelper`](./API-LocalizationHelper.md)。
+把 `element` 樹狀結構中的鍵替換成對應翻譯並保持最新。請在繫結樹狀結構之前呼叫：樹狀結構會立即在地化，因此鍵不會出現在畫面上；繫結可能把鍵寫回去，所以繫結之後會再執行一次。設定 `addLanguagePopup` 時，`LanguagePicker` 會附加在 `spaceHeight` 的間隔下方；元素離開面板時註冊會被處置。它讀取的屬性、略過的元素與第二輪處理請見 [`LocalizationHelper`](./API-LocalizationHelper.md)。
 
 ```csharp
 root.UILocalize();

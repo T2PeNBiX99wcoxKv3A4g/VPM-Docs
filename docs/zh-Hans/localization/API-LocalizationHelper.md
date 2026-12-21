@@ -20,13 +20,37 @@ public LocalizationHelper(string localizationID)
 public string SelectedLanguage { get; set; }
 ```
 
-当前选中的语言 id，例如 `ja-JP`。该值保存在 `EditorPrefs` 的 `{localizationID}_Language` 下，默认值为 `en-US`。
+当前选中的语言 id，例如 `ja-JP`，或 `AutoLanguage`（`"auto"`）。该值保存在 `EditorPrefs` 的 `{localizationID}_Language` 下，默认值为 `auto`。取值器会在延迟的首次加载尚未执行时按需加载本地化，并且只在 id 完全没有任何资源时抛出 `ArgumentException`。
 
-赋值会切换语言，重写所有通过 `UILocalize` 或 `UpdateRegister` 本地化的元素，然后触发 `OnLocalizationChanged`。当该 id 没有加载任何资源时，取值器会抛出 `ArgumentException`；当语言不在 `Languages` 中时，赋值器也会抛出。
+赋值会切换语言，重写所有通过 `UILocalize` 或 `UpdateRegister` 本地化的元素，然后触发 `OnLocalizationChanged`。当语言不在 `Languages` 中时，赋值器也会抛出；但赋值 `AutoLanguage` 始终允许。
 
 ```csharp
 helper.SelectedLanguage = "ja-JP";
 ```
+
+## AutoLanguage
+
+```csharp
+public const string AutoLanguage = "auto";
+```
+
+根据系统 UI 语言与文字/地区在本本地化的可用语言中匹配，匹配失败时回退到 `en-US`，再回退到第一个语言的存储值。
+
+## IsAuto
+
+```csharp
+public bool IsAuto { get; }
+```
+
+`SelectedLanguage` 是否为 `AutoLanguage`。
+
+## EffectiveLanguage
+
+```csharp
+public string EffectiveLanguage { get; }
+```
+
+实际用于查找的语言 id：`SelectedLanguage` 为显式语言时就是它本身，为 `AutoLanguage` 时则是自动解析出的语言。自动结果每次读取时都会根据当前系统区域性与 `Application.systemLanguage` 重新计算。
 
 ## Languages
 
@@ -116,7 +140,7 @@ settingsCard.Add(helper.CreateLanguagePicker());
 public void SelectLanguageGUI()
 ```
 
-用 `EditorGUILayout.Popup` 绘制 IMGUI 语言选择器，标签为 `label.language` 及其工具提示。已保存的语言不在列表中时会选中第一项，更改经过与 `SetLanguage` 相同的路径。
+用 `EditorGUILayout.Popup` 绘制 IMGUI 语言选择器，标签为 `label.language` 及其工具提示。第一项是 **Auto**（`label.language_auto`）；已保存的语言不在列表中时会显示 Auto。更改经过与 `SetLanguage` 相同的路径。
 
 ## SelectLanguageElement
 
@@ -124,7 +148,7 @@ public void SelectLanguageGUI()
 public void SelectLanguageElement(VisualElement element, int spaceHeight = 8)
 ```
 
-向 `element` 追加一个高度为 `spaceHeight` 的间隔和一个 UI Toolkit 语言弹出菜单。延迟的首次加载尚未执行时，会当场加载资源；已保存的语言不存在时回退到第一个语言，并在不触发变化事件的情况下修复该偏好设置。弹出菜单离开面板时，标签注册会被释放。
+向 `element` 追加一个高度为 `spaceHeight` 的间隔和一个 UI Toolkit `LanguagePicker`。选择器会在延迟的首次加载尚未执行时按需加载资源，条目以 **Auto** 开头，并在本地化资源重新加载时重建。已保存的语言不存在时会回退到 Auto，并在不触发变化事件的情况下修复该偏好设置。选择器离开面板时，注册会被释放。
 
 当需要放置控件或为其设置样式时，优先使用 `CreateLanguagePicker`。
 
@@ -163,9 +187,9 @@ public bool S(string key, out string? localizationString)
 public string S(SerializedProperty property)
 ```
 
-`S(key, defaultValue)` 返回选中语言下 `key` 的文本，依次回退到 `en-US` 的文本、`defaultValue`，最后回退到键本身，因此缺少翻译时永远不会抛出异常。选中语言中的空文本同样会回退到英语。
+`S(key, defaultValue)` 会按需加载本地化，并返回所选或自动解析语言下 `key` 的文本，依次回退到包自身 `en-US` 的文本、使用同一个已解析语言的内置 `io.github.ykysnk.localization.common`、公共 `en-US`、`defaultValue`，最后回退到键本身，因此缺少翻译时永远不会抛出异常。每一步中的空文本都视为缺失。
 
-`S(key, out localizationString)` 先在选中语言、再在 `en-US` 中查找该键，但不会回退到键本身。两者都没有条目时返回 false，`localizationString` 保持为 null，`unity:` 键与普通文本正是靠这一点区分。
+`S(key, out localizationString)` 使用相同的先包后公共的语言顺序，但不会回退到 `defaultValue` 或键本身。包与公共资源中都没有条目时返回 false，`localizationString` 保持为 null，`unity:` 键与普通文本正是靠这一点区分。
 
 `S(property)` 使用由属性推导出的键 `label.{Type}.{field}`，其中 `Type` 是 `property.serializedObject.targetObject` 的类型名，两部分按同样的规则转换（`UIText` 变成 `ui_text`，`HPBar` 变成 `hp_bar`，`localizationID` 变成 `localization_id`，符号和标点变成 `_`）。因此 `MyWindow` 上的 `displayName` 字段是 `label.my_window.display_name`。
 
@@ -222,7 +246,7 @@ public void UILocalize(VisualElement elem, bool addLanguagePopup = true, int spa
 
 把 `elem` 的树中的键替换为对应的翻译，并保持同步更新。对每个元素，会把 `text`、`label` 和 `headerTitle` 中第一个带有 setter 的属性读作键，并写回翻译后的文本；工具提示则从该键的 `:tooltip` 条目填入。带 `unity:` 前缀的键保存的是 `L10n.Tr` 要翻译的英文文本，因此会先解析再交给 `L10n.Tr`；这类标签只翻译一次、不会注册，而没有任何条目的键会记录一次警告并保留原始键。
 
-树会立即被本地化，因此键永远不会出现在屏幕上；在下一个调度器 tick 还会再执行一次，因为在 `UILocalize` 之后运行的绑定可能把键写回去。只有第一次处理会注册，因此文本不是已知键的元素会被原样保留，第二次处理只重写第一次注册过的元素。元素从面板分离时，注册会被释放。启用 `addLanguagePopup` 时，会在高度为 `spaceHeight` 的间隔下方追加语言选择器。
+树会立即被本地化，因此键永远不会出现在屏幕上；在下一个调度器 tick 还会再执行一次，因为在 `UILocalize` 之后运行的绑定可能把键写回去。只有第一次处理会注册，因此文本不是已知键的元素会被原样保留，第二次处理只重写第一次注册过的元素。元素从面板分离时，注册会被释放。启用 `addLanguagePopup` 时，会在高度为 `spaceHeight` 的间隔下方追加 `LanguagePicker`。
 
 会被跳过：名为 `unity-text-input` 或 `unity-content` 的子元素（连同其子树）、任何带有 `localize-skip` 类的子树，以及带有 `unity-base-field__inspector-field` 或 `unity-object-field-display__label` 的元素——后两者只跳过元素本身，仍然会处理它们的子元素。带有 `localize-tooltip` 类的元素不会从其标签键获得工具提示；它现有的 `tooltip` 会被当作键，自行本地化并单独保持注册。
 

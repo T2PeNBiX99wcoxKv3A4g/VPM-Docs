@@ -11,7 +11,7 @@
 
 ## 文本为空
 
-`translate` 为空的条目会被视为已翻译：英语回退不会生效。请先填写英语资源；其他语言会自动回退到它。
+`translate` 为空的条目会被视为缺失：查找会依次回退到 `en-US` 资源、内置公共资源、`defaultValue`，最后回退到键本身。请先填写英语资源；其他语言会自动回退到它。
 
 ## 工具提示为空
 
@@ -20,6 +20,10 @@
 ## 语言选择器为空
 
 语言列表由共享同一 id 的资源构建。给每个语言资源设置相同的 `localizationID`，并以语言 id 命名文件。
+
+## `label.language_auto` 或其他公共键显示为原始键
+
+共享键（`label.language`、`label.language_auto`、`label.common.*`）来自内置的 `io.github.ykysnk.localization.common` 资源。Localization 1.2.1 及更新版本始终回退到这个固定 id，并使用调用包当前选中的语言查找。旧版本请更新 Localization 包。
 
 ## 更改没有生效
 

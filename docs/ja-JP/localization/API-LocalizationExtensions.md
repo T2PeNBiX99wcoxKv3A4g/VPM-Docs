@@ -15,7 +15,7 @@ public static string S(this string key)
 public static string S(this SerializedProperty property)
 ```
 
-呼び出し元アセンブリのローカライゼーションでの `key` のテキストです。フォールバックは `LocalizationHelper.S` と同じで、選択中の言語、英語、キー自身の順に試すため、翻訳が無くても例外にはなりません。`SerializedProperty` のオーバーロードは、対象の型名とフィールド名から `label.{Type}.{field}` を組み立てます。どちらもローワースネークケースに変換されるため、`MyWindow` の `displayName` フィールドは `label.my_window.display_name` になります。
+呼び出し元アセンブリのローカライゼーションでの `key` のテキストです。フォールバックは `LocalizationHelper.S` と同じで、パッケージの選択中または自動解決された言語、パッケージの英語、同じ解決済み言語を使った同梱の `io.github.ykysnk.localization.common`、共通の英語、キー自身の順に試すため、翻訳が無くても例外にはなりません。`SerializedProperty` のオーバーロードは、対象の型名とフィールド名から `label.{Type}.{field}` を組み立てます。どちらもローワースネークケースに変換されるため、`MyWindow` の `displayName` フィールドは `label.my_window.display_name` になります。
 
 ```csharp
 label.text = "label.my_window.title".S();
@@ -67,7 +67,7 @@ public static string Tooltip(this SerializedProperty property)
 public static void UILocalize(this VisualElement element, bool addLanguagePopup = true, int spaceHeight = 8)
 ```
 
-`element` のツリー内のキーを翻訳で置き換え、最新の状態に保ちます。ツリーをバインドする前に呼んでください。ツリーは即座にローカライズされるためキーが画面に出ることはなく、バインドがキーを戻す可能性があるためバインド処理の後にもう一度実行されます。`addLanguagePopup` を指定すると `spaceHeight` の隙間の下に言語選択が追加され、要素がパネルから外れると登録は破棄されます。読み取る属性、スキップされる要素、2 回目のパスについては [`LocalizationHelper`](./API-LocalizationHelper.md) を参照してください。
+`element` のツリー内のキーを翻訳で置き換え、最新の状態に保ちます。ツリーをバインドする前に呼んでください。ツリーは即座にローカライズされるためキーが画面に出ることはなく、バインドがキーを戻す可能性があるためバインド処理の後にもう一度実行されます。`addLanguagePopup` を指定すると `spaceHeight` の隙間の下に `LanguagePicker` が追加され、要素がパネルから外れると登録は破棄されます。読み取る属性、スキップされる要素、2 回目のパスについては [`LocalizationHelper`](./API-LocalizationHelper.md) を参照してください。
 
 ```csharp
 root.UILocalize();

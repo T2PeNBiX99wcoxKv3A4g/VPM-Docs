@@ -20,13 +20,37 @@ public LocalizationHelper(string localizationID)
 public string SelectedLanguage { get; set; }
 ```
 
-現在選択されている言語 ID（例: `ja-JP`）。値は `EditorPrefs` の `{localizationID}_Language` に保存され、既定値は `en-US` です。
+現在選択されている言語 ID（例: `ja-JP`）、または `AutoLanguage`（`"auto"`）。値は `EditorPrefs` の `{localizationID}_Language` に保存され、既定値は `auto` です。getter は遅延された最初の読み込みがまだ実行されていなければオンデマンドでローカライゼーションを読み込み、ID にアセットがまったくない場合だけ `ArgumentException` を投げます。
 
-代入すると言語が切り替わり、`UILocalize` または `UpdateRegister` でローカライズされたすべての要素が書き換わったあと、`OnLocalizationChanged` が発生します。ID にアセットが読み込まれていない場合、getter は `ArgumentException` を投げます。言語が `Languages` にない場合、setter も例外を投げます。
+代入すると言語が切り替わり、`UILocalize` または `UpdateRegister` でローカライズされたすべての要素が書き換わったあと、`OnLocalizationChanged` が発生します。言語が `Languages` にない場合、setter も例外を投げますが、`AutoLanguage` の代入は常に受け付けられます。
 
 ```csharp
 helper.SelectedLanguage = "ja-JP";
 ```
+
+## AutoLanguage
+
+```csharp
+public const string AutoLanguage = "auto";
+```
+
+このローカライゼーションにある言語を使ってシステムの UI 言語と script/region に従い、`en-US`、次に最初の言語へフォールバックする保存値です。
+
+## IsAuto
+
+```csharp
+public bool IsAuto { get; }
+```
+
+`SelectedLanguage` が `AutoLanguage` かどうか。
+
+## EffectiveLanguage
+
+```csharp
+public string EffectiveLanguage { get; }
+```
+
+検索に実際に使われる言語 ID です。`SelectedLanguage` が明示的な場合はその値、`AutoLanguage` の場合は自動解決された言語になります。自動解決の結果は読み取りのたびに現在のシステムカルチャーと `Application.systemLanguage` から再計算されます。
 
 ## Languages
 
@@ -116,7 +140,7 @@ settingsCard.Add(helper.CreateLanguagePicker());
 public void SelectLanguageGUI()
 ```
 
-`EditorGUILayout.Popup` で IMGUI の言語選択を描画します。ラベルは `label.language` とそのツールチップです。保存されている言語が一覧にない場合は先頭の項目が選ばれ、変更は `SetLanguage` と同じ経路で適用されます。
+`EditorGUILayout.Popup` で IMGUI の言語選択を描画します。ラベルは `label.language` とそのツールチップです。先頭の項目は **Auto**（`label.language_auto`）で、保存されている言語が一覧にない場合は Auto が表示されます。変更は `SetLanguage` と同じ経路で適用されます。
 
 ## SelectLanguageElement
 
@@ -124,7 +148,7 @@ public void SelectLanguageGUI()
 public void SelectLanguageElement(VisualElement element, int spaceHeight = 8)
 ```
 
-`element` に `spaceHeight` の隙間と UI Toolkit の言語ポップアップを追加します。遅延された最初の読み込みがまだ実行されていない場合はその場でアセットを読み込み、保存されている言語が存在しない場合は最初の言語にフォールバックして、変更イベントを発生させずに設定を修復します。ポップアップがパネルから外れるとラベルの登録は破棄されます。
+`element` に `spaceHeight` の隙間と UI Toolkit の `LanguagePicker` を追加します。ピッカーは遅延された最初の読み込みがまだ実行されていない場合はオンデマンドでアセットを読み込み、項目は **Auto** から始まり、ローカライゼーションアセットが再読み込みされると作り直されます。保存されている言語が存在しない場合は Auto にフォールバックし、変更イベントを発生させずに設定を修復します。ピッカーがパネルから外れると登録は破棄されます。
 
 コントロールの配置やスタイルを指定する場合は `CreateLanguagePicker` を使ってください。
 
@@ -163,9 +187,9 @@ public bool S(string key, out string? localizationString)
 public string S(SerializedProperty property)
 ```
 
-`S(key, defaultValue)` は選択中の言語での `key` のテキストを返します。`en-US` のテキスト、次に `defaultValue`、最後にキー自体へフォールバックするため、翻訳が欠けても例外は発生しません。選択中の言語のテキストが空の場合も英語へフォールバックします。
+`S(key, defaultValue)` はオンデマンドでローカライゼーションを読み込み、選択中または自動解決された言語での `key` のテキストを返します。パッケージの `en-US`、同じ解決済み言語を使った同梱の `io.github.ykysnk.localization.common`、共通の `en-US`、`defaultValue`、キー自体の順へフォールバックするため、翻訳が欠けても例外は発生しません。各段階で空のテキストは未翻訳として扱われます。
 
-`S(key, out localizationString)` は選択中の言語、次に `en-US` でキーを引き、キー自体へはフォールバックしません。どちらにも項目がない場合は false を返し、`localizationString` は null のままです。`unity:` キーとリテラル文字列はこれで区別されます。
+`S(key, out localizationString)` もパッケージ、共通の順で同じ言語解決を使い、`defaultValue` やキー自体へはフォールバックしません。パッケージにも共通アセットにも項目がない場合は false を返し、`localizationString` は null のままです。`unity:` キーとリテラル文字列はこれで区別されます。
 
 `S(property)` はプロパティから導出したキー `label.{Type}.{field}` を使います。`Type` は `property.serializedObject.targetObject` の型名で、両方の部分が同じ規則で変換されます（`UIText` は `ui_text`、`HPBar` は `hp_bar`、`localizationID` は `localization_id`、記号と句読点は `_`）。したがって `MyWindow` の `displayName` フィールドは `label.my_window.display_name` です。
 

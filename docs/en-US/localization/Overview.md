@@ -26,20 +26,26 @@ label.text = "label.my_window.title".S();
 
 ## Language selection
 
-The selected language is stored per id with `EditorPrefs`. Changing it raises one event, and every element that was
-localized through `UILocalize` or registered with `UpdateRegister` is rewritten immediately - no window has to be
-reopened.
+The selected language is stored per id in `EditorPrefs` under `{localizationID}_Language`. Its default is `auto`,
+which follows the system UI language and script/region against the package's available languages and falls back to
+`en-US`, then to the first language. Changing the language raises one event, and every element that was localized
+through `UILocalize` or registered with `UpdateRegister` is rewritten immediately - no window has to be reopened.
 
 ## Fallbacks
 
-A lookup walks English first, then the selected language:
+A lookup checks the package's own assets, then the bundled common assets:
 
-1. the text in the selected language,
-2. the text in the `en-US` asset,
-3. the default value passed by the caller,
-4. the key itself.
+1. the text in the package's selected (or auto-resolved) language,
+2. the text in the package's `en-US` asset,
+3. the text in `io.github.ykysnk.localization.common` using the package's same resolved language,
+4. the text in `io.github.ykysnk.localization.common` in `en-US`,
+5. the default value passed by the caller,
+6. the key itself.
 
-Nothing throws on a missing entry, so a half-translated package still shows readable English.
+The bundled common assets live in the Localization package itself and provide shared UI keys such as
+`label.language`, `label.language_auto` and `label.common.*` (OK, Cancel, Save, and more). Packages fall back to them
+automatically and can still override any key in their own assets. Nothing throws on a missing entry, so a
+half-translated package still shows readable English.
 
 ## Unity's own strings
 

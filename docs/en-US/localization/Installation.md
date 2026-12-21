@@ -30,8 +30,17 @@ this package, so the labels you see follow the selected language; the field name
 | `tooltipSuffix` | Suffix of the tooltip key, `:tooltip` by default.               |
 | `tooltip`       | The tooltip text.                                               |
 
-The `en-US` asset should contain **every** key: it is the fallback for the other languages and the source text for
-`unity:` entries.
+The `en-US` asset should contain every package-specific key: it is the fallback for the other languages and the
+source text for `unity:` entries. Shared UI keys do not have to be copied into every package; see the bundled common
+assets below.
+
+## Shared common strings
+
+The Localization package itself ships four `io.github.ykysnk.localization.common` assets. Lookups fall back to them
+after the package's own assets, using the calling package's selected (or auto-resolved) language and then `en-US`.
+They carry `label.language`, `label.language_auto` and the `label.common.*` messages (OK, Cancel, Apply, Save, Copy,
+Paste, Loading..., and more). Do not create per-package `.common` ids; packages can override any common key by adding
+it to their own assets.
 
 ## Connect the package
 
@@ -62,7 +71,8 @@ Keys are written in the UXML attributes, so nothing else is needed:
 ## Import and export
 
 The **Format conversion** foldout exports the asset as JSON or PO next to the asset and can import both back. Import
-merges by key and never deletes entries, so it is safe to run over a file produced by a translation tool.
+merges by key and never deletes entries, so it is safe to run over a file produced by a translation tool. Both
+importers accept files with or without a UTF-8 BOM.
 
 ```json
 {

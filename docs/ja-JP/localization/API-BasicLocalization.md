@@ -36,7 +36,7 @@ public string displayName = "English";
 public List<BasicTranslate> translates = new();
 ```
 
-この言語のすべての翻訳で、インスペクターに並ぶ順序のままです。新しいアセットは `label.language` 項目から始まり、言語ピッカーはこの項目を必要とします。
+この言語のすべての翻訳で、インスペクターに並ぶ順序のままです。新しいアセットは `label.language` と `label.language_auto` 項目から始まり、言語ピッカーはこれらの項目を必要とします。
 
 ## jsonFile
 

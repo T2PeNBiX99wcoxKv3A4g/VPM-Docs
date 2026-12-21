@@ -15,7 +15,7 @@ public static string S(this string key)
 public static string S(this SerializedProperty property)
 ```
 
-Text of `key` in the calling assembly's localization, with the same fallback as `LocalizationHelper.S`: the selected language, then English, then the key itself, so a missing translation never throws. The `SerializedProperty` overload builds `label.{Type}.{field}` from the target type name and the field name, both converted to lower snake case, so a `displayName` field on `MyWindow` is `label.my_window.display_name`.
+Text of `key` in the calling assembly's localization, with the same fallback as `LocalizationHelper.S`: the package's selected or auto-resolved language, then package English, then the bundled `io.github.ykysnk.localization.common` assets in the same resolved language, then common English, then the key itself, so a missing translation never throws. The `SerializedProperty` overload builds `label.{Type}.{field}` from the target type name and the field name, both converted to lower snake case, so a `displayName` field on `MyWindow` is `label.my_window.display_name`.
 
 ```csharp
 label.text = "label.my_window.title".S();
@@ -67,7 +67,7 @@ Tooltip of `key`, that is the entry stored with the `:tooltip` suffix. A missing
 public static void UILocalize(this VisualElement element, bool addLanguagePopup = true, int spaceHeight = 8)
 ```
 
-Replaces the keys in `element`'s tree with their translations and keeps them up to date. Call it before binding the tree: the tree is localized immediately, so keys never reach the screen, and once more after the binding pass because bindings can put the key back. With `addLanguagePopup` the language picker is appended below a gap of `spaceHeight`, and registrations are disposed when an element leaves the panel. See [`LocalizationHelper`](./API-LocalizationHelper.md) for the attributes it reads, the elements it skips and the second pass.
+Replaces the keys in `element`'s tree with their translations and keeps them up to date. Call it before binding the tree: the tree is localized immediately, so keys never reach the screen, and once more after the binding pass because bindings can put the key back. With `addLanguagePopup` a `LanguagePicker` is appended below a gap of `spaceHeight`, and registrations are disposed when an element leaves the panel. See [`LocalizationHelper`](./API-LocalizationHelper.md) for the attributes it reads, the elements it skips and the second pass.
 
 ```csharp
 root.UILocalize();

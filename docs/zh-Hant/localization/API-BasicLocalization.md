@@ -36,7 +36,7 @@ public string displayName = "English";
 public List<BasicTranslate> translates = new();
 ```
 
-這個語言的所有翻譯，順序與檢視器中的清單一致。新資產會從 `label.language` 項目開始，語言選擇器需要這個項目。
+這個語言的所有翻譯，順序與檢視器中的清單一致。新資產會從 `label.language` 與 `label.language_auto` 項目開始，語言選擇器需要這些項目。
 
 ## jsonFile
 

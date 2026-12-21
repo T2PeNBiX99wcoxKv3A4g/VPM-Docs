@@ -20,13 +20,37 @@ Creates a helper for one localization id. Prefer `For(Assembly)` or `For(Type)`,
 public string SelectedLanguage { get; set; }
 ```
 
-Language id selected now, for example `ja-JP`. The value is persisted in `EditorPrefs` under `{localizationID}_Language` with `en-US` as the default.
+Language id selected now, for example `ja-JP`, or `AutoLanguage` (`"auto"`). The value is persisted in `EditorPrefs` under `{localizationID}_Language`, with `auto` as the default. The getter loads the localization on demand when the delayed first load has not run yet and throws `ArgumentException` only when the id has no assets at all.
 
-Assigning switches the language, rewrites every element localized through `UILocalize` or `UpdateRegister` and then raises `OnLocalizationChanged`. The getter throws `ArgumentException` when the id has no assets loaded; the setter also throws when the language is not in `Languages`.
+Assigning switches the language, rewrites every element localized through `UILocalize` or `UpdateRegister` and then raises `OnLocalizationChanged`. The setter also throws when the language is not in `Languages`; assigning `AutoLanguage` is always accepted.
 
 ```csharp
 helper.SelectedLanguage = "ja-JP";
 ```
+
+## AutoLanguage
+
+```csharp
+public const string AutoLanguage = "auto";
+```
+
+Stored value that follows the system UI language and script/region against this localization's available languages, falling back to `en-US` and then the first language.
+
+## IsAuto
+
+```csharp
+public bool IsAuto { get; }
+```
+
+Whether `SelectedLanguage` is `AutoLanguage`.
+
+## EffectiveLanguage
+
+```csharp
+public string EffectiveLanguage { get; }
+```
+
+Language id actually used for lookups: `SelectedLanguage` when it is explicit, or the auto-resolved language when it is `AutoLanguage`. The auto result is recomputed on each read from the current system culture and `Application.systemLanguage`.
 
 ## Languages
 
@@ -116,7 +140,7 @@ settingsCard.Add(helper.CreateLanguagePicker());
 public void SelectLanguageGUI()
 ```
 
-Draws the IMGUI language picker with `EditorGUILayout.Popup`, labelled with `label.language` and its tooltip. A stored language that is no longer listed selects the first entry, and a change goes through the same path as `SetLanguage`.
+Draws the IMGUI language picker with `EditorGUILayout.Popup`, labelled with `label.language` and its tooltip. The first entry is **Auto** (`label.language_auto`); a stored language that is no longer listed displays Auto. A change goes through the same path as `SetLanguage`.
 
 ## SelectLanguageElement
 
@@ -124,7 +148,7 @@ Draws the IMGUI language picker with `EditorGUILayout.Popup`, labelled with `lab
 public void SelectLanguageElement(VisualElement element, int spaceHeight = 8)
 ```
 
-Appends a gap of `spaceHeight` and a UI Toolkit language popup to `element`. The assets are loaded on the spot when the delayed first load has not run yet, and a stored language that no longer exists falls back to the first language and repairs the preference without raising a change event. The label registration is disposed when the popup leaves the panel.
+Appends a gap of `spaceHeight` and a UI Toolkit `LanguagePicker` to `element`. The picker loads the assets on demand when the delayed first load has not run yet, starts its entries with **Auto**, and rebuilds when the localization assets are reloaded. A stored language that no longer exists falls back to Auto and repairs the preference without raising a change event. The picker's registrations are disposed when it leaves the panel.
 
 Prefer `CreateLanguagePicker` when the control has to be placed or styled.
 
@@ -163,9 +187,9 @@ public bool S(string key, out string? localizationString)
 public string S(SerializedProperty property)
 ```
 
-`S(key, defaultValue)` returns the text of `key` in the selected language, falling back to the `en-US` text, then to `defaultValue`, then to the key itself, so a missing translation never throws. An empty text in the selected language also falls back to English.
+`S(key, defaultValue)` loads the localization on demand and returns the text of `key` in the selected or auto-resolved language, falling back to the package's `en-US` text, then to the bundled `io.github.ykysnk.localization.common` assets in the same resolved language, then to common `en-US`, then to `defaultValue`, then to the key itself, so a missing translation never throws. An empty text counts as missing at every step.
 
-`S(key, out localizationString)` looks the key up in the selected language and then in `en-US`, without falling back to the key itself. It returns false and leaves `localizationString` null when neither has an entry, which is how a `unity:` key is told apart from a literal text.
+`S(key, out localizationString)` uses the same package-then-common language order, without falling back to `defaultValue` or the key itself. It returns false and leaves `localizationString` null when neither the package nor the common assets has an entry, which is how a `unity:` key is told apart from a literal text.
 
 `S(property)` uses the key derived from the property: `label.{Type}.{field}`, where `Type` is the type name of `property.serializedObject.targetObject` and both parts go through the same name conversion (`UIText` becomes `ui_text`, `HPBar` becomes `hp_bar`, `localizationID` becomes `localization_id`, symbols and punctuation become `_`). A `displayName` field on `MyWindow` is therefore `label.my_window.display_name`.
 

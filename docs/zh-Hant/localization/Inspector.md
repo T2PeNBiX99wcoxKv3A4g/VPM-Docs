@@ -11,7 +11,7 @@
 - **Display name**（`displayName`）－ 語言選擇器中顯示的名稱。
 - **Language** － 這個 ID 目前選取的語言，在所有編輯器視窗中都相同。
 
-選擇器就是現成的 `LanguagePicker` 控制項；切換它會同時更新所有已開啟的檢視器與視窗。
+選擇器就是現成的 `LanguagePicker` 控制項。它的項目以 **Auto**（`label.language_auto`）開頭，接著依顯示順序列出各種語言；切換它會同時更新所有已開啟的檢視器與視窗。
 
 ## 格式轉換
 

@@ -11,7 +11,7 @@
 - **Display name**（`displayName`）—— 语言选择器中显示的名称。
 - **Language** —— 该 id 当前选中的语言，在所有编辑器窗口中都相同。
 
-选择器就是现成的 `LanguagePicker` 控件；切换它会立即更新每一个打开的检视器和窗口。
+选择器就是现成的 `LanguagePicker` 控件。它的条目以 **Auto**（`label.language_auto`）开头，随后按显示顺序列出各语言；切换它会立即更新每一个打开的检视器和窗口。
 
 ## 格式转换（Format conversion）
 

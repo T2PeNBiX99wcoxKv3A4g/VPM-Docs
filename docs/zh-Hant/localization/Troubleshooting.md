@@ -11,7 +11,7 @@
 
 ## 文字是空的
 
-`translate` 為空的項目仍算已翻譯：不會啟用英文後備。請先填好英文資產，其他語言會自動以它為後備。
+`translate` 為空的項目會被視為缺少：查詢會依序後備到 `en-US` 資產、內建共用資產、`defaultValue`，最後後備到鍵本身。請先填好英文資產，其他語言會自動以它為後備。
 
 ## 工具提示是空的
 
@@ -20,6 +20,10 @@
 ## 語言選擇器是空的
 
 語言清單是由共用同一個 ID 的資產組成的。請讓每個語言資產都有相同的 `localizationID`，並以語言 ID 命名檔案。
+
+## `label.language_auto` 或其他共用鍵顯示成原始鍵
+
+共用鍵（`label.language`、`label.language_auto`、`label.common.*`）來自內建的 `io.github.ykysnk.localization.common` 資產。Localization 1.2.1 及更新版本一律後備到這個固定 ID，並使用呼叫端套件目前選取的語言查詢。較舊版本請更新 Localization 套件。
 
 ## 變更沒有顯示出來
 
