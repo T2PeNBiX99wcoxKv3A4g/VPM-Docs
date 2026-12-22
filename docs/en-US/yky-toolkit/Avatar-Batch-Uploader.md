@@ -197,6 +197,7 @@ skipped.
 - **Include** and **Exclude** each show every project tag with its avatar count. Click tags to toggle a multi-select
   filter: included tags show avatars that have at least one selected tag, excluded tags hide avatars that have any
   selected tag, and an avatar that matches both is excluded. Clicking a tag in one row removes it from the other.
+  Excluded tags are saved in the project registry; included tags are kept only while the window is open.
 - The search box matches avatar name, scene asset path, hierarchy path, registry ID and project tags, ignoring case.
 - The tag text field with **Add Tag** adds project tags to the registry.
 - The **Manage Project Tags (N)** foldout lists every project tag with its avatar count and a **Delete** button.
