@@ -194,16 +194,18 @@ skipped.
 
 ### Filter and list
 
-- The **Tag** dropdown switches between **All Avatars (N)** and each project tag with its avatar count.
+- **Include** and **Exclude** each show every project tag with its avatar count. Click tags to toggle a multi-select
+  filter: included tags show avatars that have at least one selected tag, excluded tags hide avatars that have any
+  selected tag, and an avatar that matches both is excluded. Clicking a tag in one row removes it from the other.
 - The search box matches avatar name, scene asset path, hierarchy path, registry ID and project tags, ignoring case.
 - The tag text field with **Add Tag** adds project tags to the registry.
 - The **Manage Project Tags (N)** foldout lists every project tag with its avatar count and a **Delete** button.
   **Delete** removes the tag from the registry and cached entries and from every avatar in all saved scenes by
   scanning open scenes and opening closed scenes additively one at a time, saving modified scenes, then closing the
   scenes again with memory cleanup and GC. Deleting is disabled while an upload is running.
-- Each list row shows the thumbnail (or a placeholder), avatar name, **Scene** badge, scene asset path, hierarchy path
-  and `#` project tags.
-- Selecting a row fills the detail card with the thumbnail, name, scene and location, project tags and **Ping**.
+- Each list row shows the thumbnail (or a placeholder), avatar name, a badge with the scene name (**Unsaved Scene**
+  when the scene has no asset path yet), scene asset path, hierarchy path and `#` project tags.
+- Selecting a row fills the detail card with the thumbnail, name, scene name and location, project tags and **Ping**.
   Double-clicking a row also runs **Ping**.
 - **Ping** reveals the scene asset in the Project window. The list is derived from scene GameObjects with
   `AvatarUploadSettings`; entries appear and disappear automatically as components are added or removed and the scene
