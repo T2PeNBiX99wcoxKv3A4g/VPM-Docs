@@ -102,9 +102,10 @@ The **Thumbnail** section shows the current preview and asset path (or **No thum
   avatar. Pick any scene GameObject with the object field and press **Add**, or remove it with **Remove**. Existing
   entries are read-only object fields; clicking one selects and pings that GameObject in the Scene. Use it for
   background objects or props that should remain in the thumbnail; whitelisted objects keep their full hierarchy
-  visible. Prefab assets are rejected; select scene objects only. When the component is added, or when you press
-  **Auto Detect**, scene lights and Reflection Probes in the same scene outside the avatar are added to the whitelist
-  automatically so scene lighting is not hidden during capture.
+  visible. Prefab assets are rejected; select scene objects only. Whitelist entries are stored as scene hierarchy
+  paths, so prefab variants can keep them across scenes; unresolved paths show as **(Missing)**. When the component is
+  added, or when you press **Auto Detect**, scene lights and Reflection Probes in the same scene outside the avatar are
+  added to the whitelist automatically so scene lighting is not hidden during capture.
 - **Create Scene Capture Camera** — creates or reuses a scene-root object named `Avatar Upload Thumbnail Camera`
   with a Camera component in the avatar's scene, outside the avatar (never as a child of the avatar), assigns it and
   positions it from the `VRCAvatarDescriptor` portrait camera offsets when available (otherwise position
