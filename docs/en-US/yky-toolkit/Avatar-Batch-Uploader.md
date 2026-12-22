@@ -200,6 +200,10 @@ skipped.
   Excluded tags are saved in the project registry; included tags are kept only while the window is open.
 - The search box matches avatar name, scene asset path, hierarchy path, registry ID and project tags, ignoring case.
 - The tag text field with **Add Tag** adds project tags to the registry.
+- **Export Tags** saves all project tags to a JSON file (`version` and `tags`). **Import Tags** reads such a file
+  and merges its tags into the project registry; existing tags are kept and duplicates are ignored. Importing adds
+  tags to the registry only and never assigns them to avatars; assign them in each avatar's Inspector or with
+  **Add**.
 - The **Manage Project Tags (N)** foldout lists every project tag with its avatar count and a **Delete** button.
   **Delete** removes the tag from the registry and cached entries and from every avatar in all saved scenes by
   scanning open scenes and opening closed scenes additively one at a time, saving modified scenes, then closing the
