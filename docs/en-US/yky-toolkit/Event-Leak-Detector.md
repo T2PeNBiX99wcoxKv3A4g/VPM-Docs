@@ -16,8 +16,9 @@ Open **Tools &gt; YKYToolkit &gt; Event Leak Detector**.
 | Selected assets and folders | The selected prefabs and ScriptableObjects; a selected folder scans the prefabs and ScriptableObjects inside it. |
 | All prefabs in Assets/ | Every prefab asset under `Assets/`. |
 
-Choose at least one scope and press **Scan**. A progress bar shows the current object or asset and can be cancelled; a
-cancelled scan keeps the partial results it found.
+Choose at least one scope and press **Scan**. An inline progress bar in the window shows the current object or asset
+and has a **Cancel** button; the scan is split across editor updates so the window stays responsive. A cancelled
+scan keeps the partial results it found.
 
 ## Findings
 
