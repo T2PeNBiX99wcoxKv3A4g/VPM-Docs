@@ -110,8 +110,9 @@ The **Thumbnail** section shows the current preview and asset path (or **No thum
   with a Camera component in the avatar's scene, outside the avatar (never as a child of the avatar), assigns it and
   positions it from the `VRCAvatarDescriptor` portrait camera offsets when available (otherwise position
   `(0, 1.3, 1.2)` and rotation `(0, 180, 0)` relative to the avatar root). On a prefab instance placed in a scene,
-  the camera assignment is stored as an override on that scene instance. Selecting a prefab asset shows a warning
-  instead of creating a camera.
+  the camera assignment is stored as a scene hierarchy path, so prefab variants can keep it and the assignment is
+  stored as an override on that scene instance. Selecting a prefab asset shows a warning instead of creating a
+  camera.
 
 Every avatar gets its own unique thumbnail asset `<sanitized avatar name>_<uploaderId>.png` under
 `Assets/YKYToolkit/AvatarUploader/Thumbnails/`. Assigning a shared or inherited thumbnail, or uploading one, copies
