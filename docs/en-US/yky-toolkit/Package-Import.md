@@ -46,7 +46,7 @@ Select a file in the tree to preview it:
 | Materials | A lit material ball rendered in the editor; drag to rotate it, hold `Shift` for faster rotation and double-click to reset. |
 | Models (`.fbx`, `.obj`, `.mesh`) | A static triangle preview; drag, `Shift` and double-click work the same as for materials. |
 | Prefabs | The preview image stored in the package. |
-| Text assets | The full file text, when it decodes as text. |
+| Text assets | The full file text with line numbers, when it decodes as text. |
 | Other types | A type icon and a short message when no preview exists. |
 
 Large files are read from the package only when selected rather than decoding the whole package up front. If an
