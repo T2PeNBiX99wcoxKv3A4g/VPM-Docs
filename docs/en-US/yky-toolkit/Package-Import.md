@@ -64,7 +64,7 @@ bundled [Package Security Rules](./Package-Security-Rules.md).
 - When findings exist, the summary shows the **Critical / High / Warning** counts and the list shows each finding with
   its severity, rule, file, line number where available and evidence.
 - **WARN** marks findings up to Warning; **RISK** marks High or Critical findings on that file.
-- Click a finding to expand its file in the tree and open its preview.
+- Click a finding to jump to its file in the tree and open a popup with the complete finding details and the matched source snippet.
 - When the highest severity is **High** or **Critical**, the import is blocked: **Import** stays disabled until
   **Import anyway (not recommended)** is checked. Warning-only packages can be imported normally.
 
