@@ -30,8 +30,9 @@ The reset button in the section header restores the shipped accent colour.
 | Enhanced Transform Inspector       | Replaces Unity's Transform inspector with the enhanced one. See [Transform Inspector](./Transform-Inspector.md). |
 | Replace VRChat component icons | Replaces Inspector component icons using bundled CC0 VRChat icons provided by lilxyzw (from lilEditorToolbox). On by default. When enabled, also disables lilEditorToolbox's duplicate icon patch if that package is installed. |
 | Use YKY Toolkit package import window | Replaces Unity's Import Unity Package dialog with the UI Toolkit window with asset previews and the static security scan. On by default; turn off to restore Unity's dialog. See [Package Import](./Package-Import.md). |
+| Show package import hierarchy lines | Draws folder hierarchy guide lines in the package import tree. On by default. |
 
-The reset button restores all six toggles and clears the Component Icons list below.
+The reset button restores all toggles and clears the Component Icons list below.
 
 ## Package Security Rules
 

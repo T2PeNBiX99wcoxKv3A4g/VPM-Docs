@@ -29,7 +29,8 @@ The window has two columns and a footer:
 - **Left — package contents**: the tree of imported assets and, for packages that override project settings, the
   **Import Settings Overrides** folder. **All** and **None** select or clear every item. Each row shows status badges
   such as **New**, **Changed** or **Override**, and **WARN** or **RISK** when the security scan has findings for that
-  file. Click a row to preview it and toggle whether it is included in the import.
+  file. Click a row to preview it and toggle whether it is included in the import. Folder hierarchy guide lines are
+  shown by default and can be turned off in [Preferences](./Preferences.md).
 - **Right — preview and security check**: the **Preview** card shows the selected item, and the **Security Check** card
   shows the result of the static scan for the whole package.
 - **Footer**: **Cancel** closes the import without changing the project. Single-step packages show **Import**; packages
@@ -63,6 +64,7 @@ bundled [Package Security Rules](./Package-Security-Rules.md).
 - When findings exist, the summary shows the **Critical / High / Warning** counts and the list shows each finding with
   its severity, rule, file, line number where available and evidence.
 - **WARN** marks findings up to Warning; **RISK** marks High or Critical findings on that file.
+- Click a finding to expand its file in the tree and open its preview.
 - When the highest severity is **High** or **Critical**, the import is blocked: **Import** stays disabled until
   **Import anyway (not recommended)** is checked. Warning-only packages can be imported normally.
 
