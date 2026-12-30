@@ -8,11 +8,14 @@
 
 套件會自動啟用，不會新增需要開啟的選單項目。在使用已修補的 Unity 編輯器時，其 UI Toolkit 檢視會隨之出現：
 
-- 選取 `AnimatorStateMachine`（例如 Animator Controller 中的圖層或子狀態機）以查看 [Animator 狀態機檢視器](./Animator-State-Machine-Inspector.md)。
-- 從檢視器開啟 Prefab 實例的覆寫以查看 [Prefab 覆寫視窗](./Prefab-Overrides-Window.md)，並選取一列以開啟 [Prefab 比較](./Prefab-Comparison.md)彈出視窗。
-- 在 Windows 開啟 **Edit &gt; Preferences &gt; UI Toolkit Patches**，或在 macOS 開啟 **Unity &gt; Preferences &gt; UI Toolkit Patches** 以變更[偏好設定](./Preferences.md)。
+- 選取 `AnimatorStateMachine` 以查看 [Animator 狀態機檢視器](./Animator-State-Machine-Inspector.md)。
+- 開啟 Prefab 實例的覆寫以查看 [Prefab 覆寫視窗](./Prefab-Overrides-Window.md)與 [Prefab 比較](./Prefab-Comparison.md)。
+- 在[偏好設定](./Preferences.md)開啟 **重寫 Project 瀏覽器（試驗）** 以使用 [Project 瀏覽器](./Project-Browser.md)。
+- 在偏好設定開啟 **重寫 Console 視窗** 以使用 [Console 視窗](./Console-Window.md)。
+- 開啟 **Use UI Toolkit Context Menus** 或 **Override Native Unity Dialogs** 以使用[內容選單與對話框](./Context-Menus.md)。
+- 在 Windows 開啟 **Edit &gt; Preferences &gt; UI Toolkit Patches**，或在 macOS 開啟 **Unity &gt; Preferences &gt; UI Toolkit Patches** 以變更所有[偏好設定](./Preferences.md)。
 
-兩項覆寫預設皆為啟用。若要讓某項功能回到 Unity 原生的 IMGUI 編輯器，請在[偏好設定](./Preferences.md)中關閉其開關。
+Animator 與 Prefab 覆寫預設啟用；Project 瀏覽器、Console、內容選單與對話框取代預設關閉。
 
 ## 更新
 

@@ -164,7 +164,7 @@ export const site = {
             // Sidebar order of the pages under docs/ui-toolkit-patches/<language>/.
             groups: [
                 {id: "starting", docs: ["Overview", "Installation"]},
-                {id: "guide", docs: ["Animator-State-Machine-Inspector", "Prefab-Overrides-Window", "Prefab-Comparison", "Preferences"]},
+                {id: "guide", docs: ["Animator-State-Machine-Inspector", "Prefab-Overrides-Window", "Prefab-Comparison", "Project-Browser", "Console-Window", "Context-Menus", "Preferences"]},
                 {id: "reference", docs: ["Features"]},
             ],
         },

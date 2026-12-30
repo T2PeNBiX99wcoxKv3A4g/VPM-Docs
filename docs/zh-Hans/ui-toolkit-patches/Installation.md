@@ -1,19 +1,22 @@
 # 安装
 
-该包名为 `io.github.ykysnk.ui-toolkit-patches`，通过仓库 [https://t2penbix99wcoxkv3a4g.github.io/VPM.UIToolkitPatches/](https://t2penbix99wcoxkv3a4g.github.io/VPM.UIToolkitPatches/) 分发。
+包名为 `io.github.ykysnk.ui-toolkit-patches`，通过位于 <https://t2penbix99wcoxkv3a4g.github.io/VPM.UIToolkitPatches/> 的仓库发布。
 
-将仓库添加到 ALCOM 或 VPM CLI，然后安装 **UI Toolkit Patches**。它的 VPM 依赖 `io.github.ykysnk.utils` 和 `io.github.ykysnk.localization` 会自动安装。需要 Unity 2022.3 或更高版本。
+将该仓库添加到 ALCOM 或 VPM CLI，然后安装 **UI Toolkit Patches**。其 VPM 依赖 `io.github.ykysnk.utils` 与 `io.github.ykysnk.localization` 会自动安装。需要 Unity 2022.3 或更新版本。
 
 ## 安装之后
 
-该包会自动启用，不会添加需要打开的菜单项。在使用被补丁替换的 Unity 编辑器时，其 UI Toolkit 视图会相应出现：
+包会自动启用，不会添加需要打开的菜单项。使用已修补的 Unity 编辑器时，其 UI Toolkit 视图会出现：
 
-- 选中单个 `AnimatorStateMachine`（例如 Animator Controller 中的层或子状态机）即可看到 [Animator 状态机检视器](./Animator-State-Machine-Inspector.md)。
-- 从检视器打开某个预制体实例的覆盖项即可看到 [预制体覆盖窗口](./Prefab-Overrides-Window.md)，选中一行会打开 [预制体比较](./Prefab-Comparison.md) 弹出窗口。
-- 在 Windows 上打开 **Edit &gt; Preferences &gt; UI Toolkit Patches**，或在 macOS 上打开 **Unity &gt; Preferences &gt; UI Toolkit Patches**，以更改[首选项](./Preferences.md)。
+- 选择 `AnimatorStateMachine` 以查看 [Animator 状态机检查器](./Animator-State-Machine-Inspector.md)。
+- 打开 Prefab 实例的覆盖以查看 [Prefab 覆盖窗口](./Prefab-Overrides-Window.md)与 [Prefab 比较](./Prefab-Comparison.md)。
+- 在[首选项](./Preferences.md)开启 **重写 Project 浏览器（试验）** 以使用 [Project 浏览器](./Project-Browser.md)。
+- 在首选项开启 **重写 Console 窗口** 以使用 [Console 窗口](./Console-Window.md)。
+- 开启 **Use UI Toolkit Context Menus** 或 **Override Native Unity Dialogs** 以使用[上下文菜单与对话框](./Context-Menus.md)。
+- 在 Windows 打开 **Edit &gt; Preferences &gt; UI Toolkit Patches**，或在 macOS 打开 **Unity &gt; Preferences &gt; UI Toolkit Patches** 以更改所有[首选项](./Preferences.md)。
 
-两项覆盖默认均处于启用状态。若要让某项功能回到 Unity 原生的 IMGUI 编辑器，请在[首选项](./Preferences.md)中关闭对应开关。
+Animator 与 Prefab 覆盖默认开启；Project 浏览器、Console、上下文菜单与对话框替换默认关闭。
 
 ## 更新
 
-像往常一样通过 VPM 客户端更新该包。已安装的视图会跟随 VPM 选择的版本；该包不会创建项目资源。
+照常通过 VPM 客户端更新包。已安装的视图跟随 VPM 选择的版本；包不会创建项目资源。

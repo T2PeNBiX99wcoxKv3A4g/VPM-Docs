@@ -6,13 +6,16 @@ Add the repository to ALCOM or the VPM CLI, then install **UI Toolkit Patches**.
 
 ## After installing
 
-The package is enabled automatically and does not add a menu item to open. Its UI Toolkit views appear wherever the patched Unity editors are used:
+The package is enabled automatically and does not add a menu item to open. Its views appear wherever the patched Unity editors are used:
 
-- Select an `AnimatorStateMachine` (for example a layer or sub-state machine in an Animator Controller) to see the [Animator State Machine Inspector](./Animator-State-Machine-Inspector.md).
-- Open a Prefab instance's overrides from the Inspector to see the [Prefab Overrides Window](./Prefab-Overrides-Window.md), and select a row to open the [Prefab Comparison](./Prefab-Comparison.md) popup.
-- Open **Edit &gt; Preferences &gt; UI Toolkit Patches** on Windows or **Unity &gt; Preferences &gt; UI Toolkit Patches** on macOS to change the [Preferences](./Preferences.md).
+- Select an `AnimatorStateMachine` to see the [Animator State Machine Inspector](./Animator-State-Machine-Inspector.md).
+- Open a Prefab instance's overrides to see the [Prefab Overrides Window](./Prefab-Overrides-Window.md) and [Prefab Comparison](./Prefab-Comparison.md).
+- Turn on **Rewrite Project Browser (Trial)** in [Preferences](./Preferences.md) to use the [Project Browser](./Project-Browser.md).
+- Turn on **Rewrite Console Window** in Preferences to use the [Console Window](./Console-Window.md).
+- Turn on **Use UI Toolkit Context Menus** or **Override Native Unity Dialogs** for [Context Menus & Dialogs](./Context-Menus.md).
+- Open **Edit &gt; Preferences &gt; UI Toolkit Patches** on Windows or **Unity &gt; Preferences &gt; UI Toolkit Patches** on macOS to change all [Preferences](./Preferences.md).
 
-Both overrides are enabled by default. To return to Unity's native IMGUI editor for one feature, turn off its toggle in [Preferences](./Preferences.md).
+The Animator and Prefab overrides are enabled by default. The Project Browser, Console, context menu and dialog replacements are off by default.
 
 ## Updating
 
