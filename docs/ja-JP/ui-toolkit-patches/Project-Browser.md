@@ -11,7 +11,7 @@ Project ブラウザーは Project ウィンドウの IMGUI 内容を UI Toolkit
 - 左側の**フォルダーツリー**は Favorites、Tags、Assets、Packages セクションを持ちます。
 - **パンくずバー**はクリック可能なフォルダー区切りとサブフォルダーの矢印メニューを持ちます。
 - 右側は**アセット一覧またはグリッド**で、下部には選択パスとアイコンサイズスライダーがあります。
-- **Create**（`+`）ボタンとドロップダウン、**Back**／**Forward** 履歴ボタン（`Ctrl+[`／`Ctrl+]`）、**Favorite** 切替、**Asset Marker** パレット、**Tags** ボタン、lilEditorToolbox の **Unitypackage** セレクター。
+- **Create**（`+`）ボタンとドロップダウン、**Back**／**Forward** 履歴ボタン（`Ctrl+[`／`Ctrl+]`）、**Favorite** 切替、**Asset Marker** パレット、**Tags** ボタン。
 - クリアボタン付き**検索**フィールドと詳細 Search ウィンドウボタン。検索範囲は **All**、**In Packages**、**In Assets**、**Selected Folder**。タイプ、ラベル、インポートログのフィルターを組み合わせられ、検索を保存できます。
 - **非表示パッケージ**の表示切替と件数。状態とフォルダーツリーの幅はプロジェクトごとに保存されます。
 
@@ -36,8 +36,9 @@ Favorites は Unity ネイティブの保存検索ツリー（All Materials、Al
 - **Asset Markers** はプロジェクトごとの色でリスト行とグリッドアイコンを着色します。ツールバーのマーカーパレットはプリセット色と Unity Color Picker を開くカスタム色四角を提供し、**Apply** で選択アセット／フォルダーに設定、**Remove Marker** で解除します。
 - **Project Tags** は名前と色（カラーピッカー／16 進値）を持つタグを作成し、選択アセット／フォルダーへの付与・解除、削除を行えます。タグはアセット行の色付きバッジとフォルダーツリーの **Tags** セクションに表示され、タグを選択すると右ペインがそのアセットに絞り込まれます。
 - **Prefab Info Badges** は通常／バリアント種別と親を表示し、マテリアル行には **Material Variant**、**Render Queue**（`Q: ...`）、**Shader** バッジが付きます。
-- **Folder Content Overlay**、**Custom Icon Overlays**（lilEditorToolbox データ）、**Alternating Row Backgrounds**、**Folder & Subasset Hierarchy Lines**、**Unitypackage Import Highlight**、**Show File Suffix** は[環境設定](./Preferences.md)で切り替えられます。
-- 書き換え中は lilEditorToolbox 自身の Project Extension IMGUI 描画と asset-marker／unitypackage ツールバーボタンが UI Toolkit 版に置き換わります。
+- **Folder Content Overlay**、**Custom Icon Overlays**（lilEditorToolbox 導入時は Icon Overlay データを読み込み）、**Alternating Row Backgrounds**、**Folder & Subasset Hierarchy Lines**、**Unitypackage Import Highlight**、**Show File Suffix** は[環境設定](./Preferences.md)で切り替えられます。
+- [lilEditorToolbox](https://github.com/lilxyzw/lilEditorToolbox) がインストールされている場合、その Unitypackage セレクターは同じアイコン、インポート履歴、ポップアップ動作を持つ UI Toolkit ツールバーボタンとして表示されます。lilEditorToolbox が未インストールの場合は表示されません。
+- lilEditorToolbox がインストールされている場合、書き換え中は二重描画を避けるため lilEditorToolbox 自身の Project Extension IMGUI 描画と asset-marker／unitypackage ツールバーボタンを非表示にします。カスタムのプロジェクト拡張コールバックは引き続き動作します。
 
 ## 操作とショートカット
 

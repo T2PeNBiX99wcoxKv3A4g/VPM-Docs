@@ -11,7 +11,7 @@ Project 瀏覽器會以 UI Toolkit 檢視取代 Project 視窗的 IMGUI 內容�
 - 左側**資料夾樹**包含 Favorites、Tags、Assets 與 Packages 區塊。
 - **路徑列**可點擊資料夾段落，並以箭頭選單列出子資料夾。
 - 右側為**資產清單或網格**，底部列顯示選取路徑與圖示大小滑桿。
-- **Create**（`+`）按鈕與下拉選單、**Back**／**Forward** 歷史按鈕（`Ctrl+[`／`Ctrl+]`）、**Favorite** 切換、**Asset Marker** 調色盤、**Tags** 按鈕，以及 lilEditorToolbox 的 **Unitypackage** 選擇器。
+- **Create**（`+`）按鈕與下拉選單、**Back**／**Forward** 歷史按鈕（`Ctrl+[`／`Ctrl+]`）、**Favorite** 切換、**Asset Marker** 調色盤與 **Tags** 按鈕。
 - **搜尋**欄位、清除按鈕與進階 Search 視窗按鈕。搜尋範圍包含 **All**、**In Packages**、**In Assets** 與 **Selected Folder**；可組合類型、標籤與匯入記錄篩選，並可儲存搜尋。
 - **隱藏套件**顯示切換與隱藏套件數量。狀態與資料夾樹寬度依專案儲存。
 
@@ -36,8 +36,9 @@ Favorites 讀取 Unity 原生儲存搜尋樹（All Materials、All Models、All 
 - **Asset Markers** 使用依專案儲存的色彩為清單列與網格圖示著色。工具列標記調色盤提供預設色票與可開啟 Unity Color Picker 的自訂色彩方塊；**Apply** 套用到選取的資產／資料夾，**Remove Marker** 清除標記。
 - **Project Tags** 可建立具名稱與色彩（色彩選擇器／十六進位值）的標籤、指派或移除選取資產／資料夾的標籤，並刪除標籤。標籤會以彩色徽章顯示在資產列上，也會列於資料夾樹的 **Tags** 區塊；選取標籤會將右側篩選為其資產。
 - **Prefab Info Badges** 顯示一般／變體類型與父物件；材質列會顯示 **Material Variant**、**Render Queue**（`Q: ...`）與 **Shader** 徽章。
-- **Folder Content Overlay**、**Custom Icon Overlays**（lilEditorToolbox 資料）、**Alternating Row Backgrounds**、**Folder & Subasset Hierarchy Lines**、**Unitypackage Import Highlight** 與 **Show File Suffix** 皆可在[偏好設定](./Preferences.md)切換。
-- 重寫啟用時，lilEditorToolbox 自身的 Project Extension IMGUI 繪製與 asset-marker／unitypackage 工具列按鈕會替換為 UI Toolkit 版本。
+- **Folder Content Overlay**、**Custom Icon Overlays**（安裝 lilEditorToolbox 時讀取其 Icon Overlay 資料）、**Alternating Row Backgrounds**、**Folder & Subasset Hierarchy Lines**、**Unitypackage Import Highlight** 與 **Show File Suffix** 皆可在[偏好設定](./Preferences.md)切換。
+- 安裝 [lilEditorToolbox](https://github.com/lilxyzw/lilEditorToolbox) 時，其 Unitypackage 選擇器會以相同圖示、匯入記錄與彈出選單行為的 UI Toolkit 工具列按鈕呈現；未安裝 lilEditorToolbox 時不會顯示此按鈕。
+- 安裝 lilEditorToolbox 時，重寫啟用期間會隱藏其自身的 Project Extension IMGUI 繪製與 asset-marker／unitypackage 工具列按鈕，避免重複繪製；自訂專案擴充回呼仍會運作。
 
 ## 操作與快捷鍵
 

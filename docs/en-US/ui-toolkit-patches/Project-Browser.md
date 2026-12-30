@@ -11,7 +11,7 @@ Enable **Rewrite Project Browser (Trial)** in [Preferences](./Preferences.md). I
 - **Folder tree** on the left with Favorites, Tags, Assets and Packages sections.
 - **Breadcrumb bar** with clickable folder segments and arrow menus for subfolders.
 - **Asset list or grid** on the right, with the selected path in the bottom bar and an icon-size slider.
-- **Create** (`+`) button with its dropdown, **Back**/**Forward** history buttons (`Ctrl+[` / `Ctrl+]`), **Favorite** toggle, **Asset Marker** palette, **Tags** button and the lilEditorToolbox **Unitypackage** selector.
+- **Create** (`+`) button with its dropdown, **Back**/**Forward** history buttons (`Ctrl+[` / `Ctrl+]`), **Favorite** toggle, **Asset Marker** palette and **Tags** button.
 - **Search** field, clear button and advanced Search window button. Search scopes: **All**, **In Packages**, **In Assets** and **Selected Folder**; type, label and import-log filters can be combined, and a search can be saved.
 - **Hidden packages** visibility toggle with the hidden package count. The state and the folder tree width are stored per project.
 
@@ -36,8 +36,9 @@ Search uses `AssetDatabase.FindAssets`; clicking a folder while searching exits 
 - **Asset Markers** tint list rows and grid icons with a per-project color. The toolbar marker palette opens preset swatches and a custom color square opening Unity's Color Picker; **Apply** sets markers for the selected assets/folders and **Remove Marker** clears them.
 - **Project Tags** create named tags with a color picker/hex value, assign or remove them on selected assets/folders, and delete them. Tags appear as colored badges on asset rows and in a **Tags** section of the folder tree; selecting a tag filters the right pane to its assets.
 - **Prefab Info Badges** show regular/variant type and parent; **Material Variant**, **Render Queue** (`Q: ...`) and **Shader** badges appear on material rows.
-- **Folder Content Overlay**, **Custom Icon Overlays** (lilEditorToolbox data), **Alternating Row Backgrounds**, **Folder & Subasset Hierarchy Lines**, **Unitypackage Import Highlight** and **Show File Suffix** can be toggled in [Preferences](./Preferences.md).
-- While the rewrite is active, lilEditorToolbox's own Project Extension IMGUI drawing and asset-marker/unitypackage toolbar buttons are replaced by the UI Toolkit equivalents.
+- **Folder Content Overlay**, **Custom Icon Overlays** (reads lilEditorToolbox Icon Overlay data when installed), **Alternating Row Backgrounds**, **Folder & Subasset Hierarchy Lines**, **Unitypackage Import Highlight** and **Show File Suffix** can be toggled in [Preferences](./Preferences.md).
+- When [lilEditorToolbox](https://github.com/lilxyzw/lilEditorToolbox) is installed, its Unitypackage selector appears as a UI Toolkit toolbar button with the same icon, import history and popup behavior; it is not shown when lilEditorToolbox is not installed.
+- When lilEditorToolbox is installed, its own Project Extension IMGUI drawing and asset-marker/unitypackage toolbar buttons are hidden while the rewrite is active to avoid duplicate drawing, while custom project extension callbacks keep working.
 
 ## Actions and shortcuts
 

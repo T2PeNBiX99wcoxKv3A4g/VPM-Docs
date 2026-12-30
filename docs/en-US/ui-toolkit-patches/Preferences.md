@@ -30,9 +30,9 @@ These options apply to the [Project Browser](./Project-Browser.md) rewrite.
 | Alternating Row Backgrounds | On | Alternates row shading in the folder tree and asset list/grid. |
 | Folder & Subasset Hierarchy Lines | On | Draws tree guide lines connecting folders and subassets. |
 | Folder Content Overlay | On | Overlays a small icon of the dominant file type on folder icons. |
-| Custom Icon Overlays | On | Draws per-asset overlay textures from the project's Icon Overlay data. |
+| Custom Icon Overlays | On | With lilEditorToolbox installed, draws per-asset overlay textures from its Icon Overlay data. |
 | Asset Marker Colors | On | Uses Asset Marker colors to tint list rows and grid icons. |
-| Unitypackage Import Highlight | On | Highlights assets imported from the selected Unitypackage, including folder edge markers. |
+| Unitypackage Import Highlight | On | With lilEditorToolbox installed, highlights assets imported from its selected Unitypackage, including folder edge markers. |
 | Prefab Info Badges | On | Shows prefab type badges after prefab names (Regular, Variant, Variant: parent). |
 | Material Variant Badge | On | Shows the parent material name as a Variant badge on material variants. |
 | Material Render Queue Badge | On | Shows each material's render queue value (`Q: ...`). |
